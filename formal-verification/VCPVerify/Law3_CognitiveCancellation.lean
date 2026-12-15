@@ -1,6 +1,6 @@
 /-
   Law3_CognitiveCancellation.lean
-  Foundational Monograph SSOT: H:\系统科学\认知对消定律：复杂系统中认知内耗废热的生成机制与走通即最优正交收敛证明.md
+  Foundational Monograph Root (SSRN 7688779): 认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡正交收敛证明
 
   Machine-checked proofs of:
   1. Eq (1)-(2) (`cancellation_nonneg_4` & `strict_cancellation_iff_opposing_signs`):

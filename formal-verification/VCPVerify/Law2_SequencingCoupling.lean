@@ -1,6 +1,6 @@
 /-
   Law2_SequencingCoupling.lean
-  Foundational Monograph SSOT: H:\系统科学\排序耦合定律：产销协同中KPI冲突的生成机制与正交治理.md
+  Foundational Monograph Root (SSRN 7640758): 排序耦合定律：共用资源网络中静态优先级跨期锁死与KPI耦合原理
 
   Machine-checked proofs of:
   1. Theorem 1 (`priority_kitting_inversion_cross_mismatch`):

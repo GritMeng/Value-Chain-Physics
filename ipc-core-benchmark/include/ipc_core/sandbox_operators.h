@@ -121,7 +121,7 @@ struct CodpPositioningResult {
 
     double unit_reduction_pct = 0.0;
     double capital_reduction_pct = 0.0;
-    double phi_shadow_value_capital = 0.0; // 二阶修宪 Φ 将 CODP 上移释放的常态资金
+    double phi_shadow_value_capital = 0.0; // 元层规则重构 Φ 将 CODP 上移释放的常态资金
     std::string chosen_codp_node;
 };
 
@@ -278,6 +278,89 @@ std::vector<int> trace_network_where_used(
     const std::vector<NetworkEdgeDef>& edges,
     int target_child_id
 );
+
+// =========================================================================
+// 7. 跨组孤腿盘活与禁混凑纯组原子置换 + LBL 计划单上限封顶守恒
+// =========================================================================
+struct CrossGroupLegSwapInput {
+    double kit_order_qty = 100.0;    // 禁混成套目标单 (仅接受纯 G1: A1+B1 或纯 G2: A2+B2)
+    double flex_donor_qty = 100.0;   // 兼容供体单 (已锁 B1@G1, 但 BOM 允许等量换绑 B2@G2)
+    double free_a1_g1 = 100.0;       // 库房剩余孤腿 A1@Group1
+    double free_b1_g1 = 0.0;         // B1@Group1 已被供体单锁定
+    double free_a2_g2 = 0.0;         // A2@Group2 无现货
+    double free_b2_g2 = 100.0;       // 库房剩余孤腿 B2@Group2
+    double lbl_po_ceiling = 0.0;     // 冻结期内 LBL 计划单新增上限
+    bool donor_compatible_b2 = true; // 供体单是否兼容 B2@G2 且不发生时间倒流
+};
+
+struct CrossGroupLegSwapResult {
+    double legacy_kitted_qty = 0.0;
+    double legacy_shortage_qty = 0.0;
+    double legacy_stranded_legs = 0.0;
+
+    bool swap_executed = false;
+    double swapped_leg_qty = 0.0;
+    double ipc_kitted_qty = 0.0;
+    double ipc_shortage_qty = 0.0;
+    double ipc_stranded_legs = 0.0;
+    double new_po_created = 0.0;
+    double lbl_ceiling_excess = 0.0;
+};
+
+CrossGroupLegSwapResult evaluate_cross_group_stranded_leg_swap(const CrossGroupLegSwapInput& in);
+
+// =========================================================================
+// 8. 全链路 Non-IID 同源强耦合一盘棋传导模型 (组替代/ECN/共用台架RCPSP/周现金壁/红队门禁)
+// =========================================================================
+struct CoupledEnterpriseInput {
+    double base_demand_qty = 100.0;         // 主力机型基础订单量
+    double rush_order_qty = 0.0;            // 突发高优急单增量
+    double g1_sunk_oh_qty = 100.0;          // 老套片长板沉没现货量
+    double g1_sunk_unit_cost = 1100.0;      // 老套片历史账面单价 (元)
+    double g1_short_leg_unit_cost = 100.0;  // 老套片配套短板补齐单价 (元)
+    double g2_new_kit_unit_cost = 1200.0;   // 新套片整套采购单价 (元)
+
+    bool ecn_immediate_hard_cut = false;    // false=软切清尾, true=立即硬切报废老料
+    double dedicated_mold_orig_wan = 60.0;  // 专用模具原值 (万元)
+    double mold_remaining_ratio = 0.50;     // 专模剩余未摊销冲次占比
+    double retool_capex_wan = 18.0;         // 新版改模投资 (万元)
+    int ecn_test_rig_days = 4;              // ECN 占用共用测试台架复测天数
+
+    int eto_alpha_es = 6;                   // ETO 项目 Alpha 台架工序最早开始日
+    int eto_alpha_dur = 6;                  // ETO 项目 Alpha 台架占用天数
+    int eto_beta_es = 8;                    // ETO 项目 Beta 台架工序无约束最早开始日
+    double beta_daily_penalty_wan = 1.5;    // Beta 跨项目顺延日违约金 (万元/天)
+
+    double opening_cash_wan = 620.0;        // 集团资金池期初现金 (万元)
+    double bank_credit_wan = 300.0;         // 银行可用循环授信 (万元)
+    double weekly_fixed_opex_wan = 120.0;   // 周固定刚性运营支出 (万元)
+    double min_cash_barrier_wan = 250.0;    // 集团非负自由现金流吸收壁红线 (万元)
+
+    double ai_attempt_fake_supply_qty = 0.0; // AI Agent 是否试图虚构供给绕过缺料
+};
+
+struct CoupledEnterpriseResult {
+    double g1_absorbed_qty = 0.0;
+    double g2_new_buy_qty = 0.0;
+    double procurement_cash_out_wan = 0.0;
+
+    double ecn_oh_scrap_wan = 0.0;
+    double ecn_mold_writeoff_wan = 0.0;
+    double ecn_rig_penalty_wan = 0.0;
+    double ecn_total_bill_wan = 0.0;
+
+    int rcpsp_beta_leveled_es = 0;
+    int rcpsp_beta_slip_days = 0;
+
+    double ending_liquidity_wan = 0.0;
+    double cash_headroom_wan = 0.0;
+    bool cash_barrier_breached = false;
+
+    bool ai_redteam_blocked = false;
+    bool requires_triad_blind_signoff = false;
+};
+
+CoupledEnterpriseResult evaluate_coupled_enterprise_chain(const CoupledEnterpriseInput& in);
 
 } // namespace ipc_core
 

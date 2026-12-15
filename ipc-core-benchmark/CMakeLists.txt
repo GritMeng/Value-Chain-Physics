@@ -36,3 +36,6 @@ target_link_libraries(stress_benchmark_2m PRIVATE ipc_core_static)
 if(WIN32)
     target_link_libraries(stress_benchmark_2m PRIVATE psapi)
 endif()
+
+add_executable(test_coupled_enterprise_chain benchmarks/test_coupled_enterprise_chain.cpp)
+target_link_libraries(test_coupled_enterprise_chain PRIVATE ipc_core_static)

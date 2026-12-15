@@ -1,6 +1,6 @@
 /-
   Law1_5DCompleteness.lean
-  Foundational Monograph SSOT: H:\系统科学\五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理.md
+  Foundational Monograph Root (SSRN 7751519): 五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理
 
   Machine-checked proofs of:
   1. Theorem 1A (`multi_demand_lineage_not_invertible` & `single_demand_invertible_boundary`):

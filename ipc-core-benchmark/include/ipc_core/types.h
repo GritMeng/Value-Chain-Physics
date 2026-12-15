@@ -6,7 +6,7 @@
 
 namespace ipc_core {
 
-// 物料-站点广义节点 (ODM: odm_sku_node)
+// 物料-站点广义节点 (ODM 客观业务状态层)
 struct SkuNodeRecord {
     uint32_t part_id = 0;
     std::string sku_code;
@@ -20,7 +20,7 @@ struct SkuNodeRecord {
     bool untagged_generic = true;
 };
 
-// 有向 BOM 拓扑边与替代规则 (ODM: odm_bom_edge)
+// 有向 BOM 拓扑边与替代规则 (ODM 客观业务状态层)
 struct BomEdgeRecord {
     uint32_t parent_id = 0;
     uint32_t child_id = 0;
@@ -32,7 +32,7 @@ struct BomEdgeRecord {
     double lot_size = 1.0;          // 最小包装倍数 (MPQ)
 };
 
-// 独立需求单 (ODM: odm_demand_order)
+// 独立需求单 (ODM 客观业务状态层)
 struct DemandOrderRecord {
     uint32_t demand_id = 0;
     uint32_t part_id = 0;
@@ -45,7 +45,7 @@ struct DemandOrderRecord {
     uint16_t region_code = 0;       // 可选离散区域编码（非 0 时走纯整数快速打包）
 };
 
-// 工作中心日产能记录 (ODM: odm_workcenter_capacity)
+// 工作中心日产能记录 (ODM 客观业务状态层)
 struct CapacityRecord {
     std::string work_center;
     int day = 0;
@@ -53,7 +53,7 @@ struct CapacityRecord {
     double allocated_hours = 0.0;
 };
 
-// 供给水位节点 (ODM: odm_stock_onhand / odm_intransit_supply)
+// 供给水位节点 (ODM 客观业务状态层)
 struct ATPSupplyNode {
     std::string supply_code;
     std::string supply_type;        // "On-Hand", "Intransit_PO", "Planned_Order"
@@ -64,7 +64,7 @@ struct ATPSupplyNode {
     uint64_t priority = 99999ULL;
 };
 
-// 配额防波堤键 (CDM: cdm_quota_firewall)
+// 配额防波堤键 (CDM 控制边界层)
 struct QuotaFirewallKey {
     int day = 0;
     uint32_t family_id = 0;
@@ -87,13 +87,13 @@ struct QuotaFirewallKeyHash {
     }
 };
 
-// 配额防波堤状态 (DDM: ddm_quota_valve_ledger)
+// 配额防波堤状态 (DDM 确定性决策涌现层)
 struct QuotaFirewallState {
     double total_quota = 0.0;
     double consumed_qty = 0.0;
 };
 
-// 替代分派账本记录 (DDM: ddm_sub_dispatch_ledger)
+// 替代分派账本记录 (DDM 确定性决策涌现层)
 struct SubDispatchRecord {
     uint32_t day = 0;
     uint32_t parent_part_id = 0;
@@ -103,7 +103,7 @@ struct SubDispatchRecord {
     uint8_t alt_class = 0;
 };
 
-// 计划补货单 (DDM: ddm_replenish_plan)
+// 计划补货单 (DDM 确定性决策涌现层)
 struct ReplenishPlanRecord {
     uint32_t order_id = 0;
     uint32_t part_id = 0;

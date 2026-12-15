@@ -84,6 +84,7 @@ docs/run_standalone_tests.bat
 *.tmp
 ipc.db.tmp/
 dist/
+releases/
 data/
 IPC/x64/
 IPC/Debug/

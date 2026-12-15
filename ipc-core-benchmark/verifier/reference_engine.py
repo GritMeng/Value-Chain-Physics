@@ -514,3 +514,126 @@ def evaluate_multi_region_waterfilling_python(
         "allotments": allot,
         "excess_buy_eliminated": max(0.0, leg_buy - ipc_buy),
     }
+
+
+def evaluate_cross_group_stranded_leg_swap_python(
+    kit_order_qty: float = 100.0,
+    flex_donor_qty: float = 100.0,
+    free_a1_g1: float = 100.0,
+    free_b1_g1: float = 0.0,
+    free_a2_g2: float = 0.0,
+    free_b2_g2: float = 100.0,
+    lbl_po_ceiling: float = 0.0,
+    donor_compatible_b2: bool = True,
+) -> Dict:
+    kit_qty = max(0.0, kit_order_qty)
+    flex_qty = max(0.0, flex_donor_qty)
+    a1 = max(0.0, free_a1_g1)
+    b1 = max(0.0, free_b1_g1)
+    a2 = max(0.0, free_a2_g2)
+    b2 = max(0.0, free_b2_g2)
+    lbl_cap = max(0.0, lbl_po_ceiling)
+
+    direct_g1 = min(a1, b1)
+    direct_g2 = min(a2, b2)
+    pick_g1_direct = direct_g1 >= direct_g2
+    used_g1 = min(kit_qty, direct_g1) if pick_g1_direct else 0.0
+    used_g2 = 0.0 if pick_g1_direct else min(kit_qty, direct_g2)
+
+    leg_kit = used_g1 + used_g2
+    leg_short = max(0.0, kit_qty - leg_kit)
+    leg_stranded = (a1 - used_g1) + (b1 - used_g1) + (a2 - used_g2) + (b2 - used_g2)
+
+    direct_g1_all = min(kit_qty, direct_g1)
+    need_g1 = max(0.0, kit_qty - direct_g1_all)
+    can_swap = min(need_g1, a1 - direct_g1_all, b2, flex_qty) if donor_compatible_b2 else 0.0
+
+    if need_g1 > 1e-9 and can_swap + 1e-9 >= need_g1:
+        swap_exec = True
+        swapped = need_g1
+        ipc_kit = kit_qty
+        ipc_stranded = (a1 - kit_qty) + (b1 - direct_g1_all) + a2 + (b2 - need_g1)
+    else:
+        swap_exec = False
+        swapped = 0.0
+        ipc_kit = leg_kit
+        ipc_stranded = leg_stranded
+
+    unmet_after_swap = max(0.0, kit_qty - ipc_kit)
+    new_po = min(unmet_after_swap, lbl_cap)
+    lbl_excess = max(0.0, new_po - lbl_cap)
+    ipc_short = max(0.0, unmet_after_swap - new_po)
+
+    return {
+        "legacy_kitted_qty": leg_kit,
+        "legacy_shortage_qty": leg_short,
+        "legacy_stranded_legs": leg_stranded,
+        "swap_executed": swap_exec,
+        "swapped_leg_qty": swapped,
+        "ipc_kitted_qty": ipc_kit,
+        "ipc_shortage_qty": ipc_short,
+        "ipc_stranded_legs": ipc_stranded,
+        "new_po_created": new_po,
+        "lbl_ceiling_excess": lbl_excess,
+    }
+
+
+def evaluate_coupled_enterprise_chain_python(
+    base_demand_qty: float = 100.0,
+    rush_order_qty: float = 0.0,
+    g1_sunk_oh_qty: float = 100.0,
+    g1_sunk_unit_cost: float = 1100.0,
+    g1_short_leg_unit_cost: float = 100.0,
+    g2_new_kit_unit_cost: float = 1200.0,
+    ecn_immediate_hard_cut: bool = False,
+    dedicated_mold_orig_wan: float = 60.0,
+    mold_remaining_ratio: float = 0.50,
+    retool_capex_wan: float = 18.0,
+    ecn_test_rig_days: int = 4,
+    eto_alpha_es: int = 6,
+    eto_alpha_dur: int = 6,
+    eto_beta_es: int = 8,
+    beta_daily_penalty_wan: float = 1.5,
+    opening_cash_wan: float = 620.0,
+    bank_credit_wan: float = 300.0,
+    weekly_fixed_opex_wan: float = 120.0,
+    min_cash_barrier_wan: float = 250.0,
+    ai_attempt_fake_supply_qty: float = 0.0,
+) -> Dict:
+    total_dem = max(0.0, base_demand_qty + rush_order_qty)
+    g1_abs = min(total_dem, max(0.0, g1_sunk_oh_qty)) if (not ecn_immediate_hard_cut and g1_short_leg_unit_cost < g2_new_kit_unit_cost) else 0.0
+    g2_buy = max(0.0, total_dem - g1_abs)
+    unabs_g1 = max(0.0, g1_sunk_oh_qty - g1_abs)
+    ecn_scrap_wan = ((unabs_g1 * g1_sunk_unit_cost) / 10000.0) if ecn_immediate_hard_cut else 0.0
+    mold_wo_wan = max(0.0, dedicated_mold_orig_wan * mold_remaining_ratio)
+
+    alpha_fin = eto_alpha_es + max(0, eto_alpha_dur)
+    rig_free = alpha_fin + max(0, ecn_test_rig_days)
+    beta_es_lvl = max(eto_beta_es, rig_free)
+    beta_slip = max(0, beta_es_lvl - eto_beta_es)
+    rig_pen_wan = float(max(0, ecn_test_rig_days)) * beta_daily_penalty_wan
+    ecn_tot_wan = ecn_scrap_wan + mold_wo_wan + max(0.0, retool_capex_wan) + rig_pen_wan
+
+    proc_out_wan = (g1_abs * g1_short_leg_unit_cost + g2_buy * g2_new_kit_unit_cost) / 10000.0
+    tot_liq = max(0.0, opening_cash_wan) + max(0.0, bank_credit_wan)
+    end_liq = tot_liq - (proc_out_wan + max(0.0, retool_capex_wan) + max(0.0, weekly_fixed_opex_wan))
+    headroom = end_liq - min_cash_barrier_wan
+    breached = headroom < -1e-9
+    ai_blk = ai_attempt_fake_supply_qty > 1e-9
+    req_triad = (ecn_tot_wan >= 50.0) or breached or ai_blk
+    return {
+        "g1_absorbed_qty": g1_abs,
+        "g2_new_buy_qty": g2_buy,
+        "procurement_cash_out_wan": proc_out_wan,
+        "ecn_oh_scrap_wan": ecn_scrap_wan,
+        "ecn_mold_writeoff_wan": mold_wo_wan,
+        "ecn_rig_penalty_wan": rig_pen_wan,
+        "ecn_total_bill_wan": ecn_tot_wan,
+        "rcpsp_beta_leveled_es": beta_es_lvl,
+        "rcpsp_beta_slip_days": beta_slip,
+        "ending_liquidity_wan": end_liq,
+        "cash_headroom_wan": headroom,
+        "cash_barrier_breached": breached,
+        "ai_redteam_blocked": ai_blk,
+        "requires_triad_blind_signoff": req_triad,
+    }

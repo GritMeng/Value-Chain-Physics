@@ -7,7 +7,7 @@ authors:
     given-names: "Grit (Fanchun)"
     email: "gritmeng@outlook.com"
     orcid: "https://orcid.org/0009-0003-8603-119X"
-    affiliation: "Independent Scholar in Value Chain Physics and Systems & Complexity Science | Creator of the Intelligent Planning & Control (IPC) Engine | Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global Supply Chain"
+    affiliation: "Independent Scholar in Value Chain Physics and Systems & Complexity Science | Creator of the IPC Orchestration Compute Engine | Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global Supply Chain"
 year: 2026
 date-released: 2026-11-27
 license-url: "https://github.com/GritMeng/Value-Chain-Physics/blob/main/LICENSE"
@@ -60,5 +60,6 @@ keywords:
   - "Systems and Complexity Science"
   - "Open Complex Giant Systems"
   - "Non-IID Dynamics"
-  - "Intelligent Planning and Control (IPC)"
+  - "Deterministic Orchestration Computing"
+  - "IPC Orchestration Compute Engine"
   - "One Plan Supply Chain"

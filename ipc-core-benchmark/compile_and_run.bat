@@ -5,7 +5,7 @@ setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
 echo ================================================================
-echo   IPC Core Open Benchmarks v2.2 - Build and Verify Suite (7 Suites)
+echo   IPC Core Open Benchmarks v2.3 - Build and Verify Suite (8 Suites)
 echo ================================================================
 
 set COMPILER_KIND=
@@ -47,16 +47,16 @@ if not exist bin mkdir bin
 
 echo [1/4] Compiling clean-room C++17 modules via %COMPILER_KIND%...
 if "%COMPILER_KIND%"=="MSVC" (
-    cl /std:c++17 /EHsc /O2 /W1 /I include /c src\substitution_engine.cpp src\atp_ctp_engine.cpp src\itp_iop_alignment.cpp src\sandbox_operators.cpp /Fobuild\ /utf-8 >build\compile.log 2>&1
+    cl /std:c++17 /EHsc /O2 /MT /W1 /I include /c src\substitution_engine.cpp src\atp_ctp_engine.cpp src\itp_iop_alignment.cpp src\sandbox_operators.cpp /Fobuild\ /utf-8 >build\compile.log 2>&1
     if !errorlevel! neq 0 (
         echo [ERROR] MSVC compilation failed. Check build\compile.log
         type build\compile.log
         exit /b 1
     )
     set OBJS=build\substitution_engine.obj build\atp_ctp_engine.obj build\itp_iop_alignment.obj build\sandbox_operators.obj
-    echo [2/4] Linking 7 benchmark executables...
-    for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m) do (
-        cl /std:c++17 /EHsc /O2 /I include benchmarks\%%T.cpp !OBJS! psapi.lib /Fe:bin\%%T.exe /utf-8 /Fo:build\ >>build\compile.log 2>&1
+    echo [2/4] Linking 8 benchmark executables...
+    for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m test_coupled_enterprise_chain) do (
+        cl /std:c++17 /EHsc /O2 /MT /I include benchmarks\%%T.cpp !OBJS! psapi.lib /Fe:bin\%%T.exe /utf-8 /Fo:build\ >>build\compile.log 2>&1
         if !errorlevel! neq 0 (
             echo [ERROR] Linking %%T failed.
             type build\compile.log
@@ -76,8 +76,8 @@ if "%COMPILER_KIND%"=="MSVC" (
         )
     )
     set OBJS=build\substitution_engine.o build\atp_ctp_engine.o build\itp_iop_alignment.o build\sandbox_operators.o
-    echo [2/4] Linking 7 benchmark executables...
-    for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m) do (
+    echo [2/4] Linking 8 benchmark executables...
+    for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m test_coupled_enterprise_chain) do (
         !CXX_BIN! -std=c++17 -O3 -Wall -I include benchmarks\%%T.cpp !OBJS! -lpsapi -o bin\%%T.exe >>build\compile.log 2>&1
         if !errorlevel! neq 0 (
             echo [ERROR] Linking %%T failed.
@@ -87,8 +87,8 @@ if "%COMPILER_KIND%"=="MSVC" (
     )
 )
 
-echo [3/4] Running all 7 C++17 benchmarks...
-for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m) do (
+echo [3/4] Running all 8 C++17 benchmarks...
+for %%T in (test_delivery_precision test_substitution_rules test_codp_positioning test_push_pull_router test_itp_iop_alignment test_two_stage_iop_network stress_benchmark_2m test_coupled_enterprise_chain) do (
     echo.
     bin\%%T.exe
     if !errorlevel! neq 0 (
@@ -98,13 +98,20 @@ for %%T in (test_delivery_precision test_substitution_rules test_codp_positionin
 )
 
 echo.
-echo [4/4] Running Python Independent Mathematical Cross-Validator (11 Deterministic Checks)...
-python verifier\cross_validator.py
-if !errorlevel! neq 0 (
-    echo [FAILED] Python Cross-Validator failed.
-    exit /b 1
+where python >nul 2>&1
+if !errorlevel! equ 0 (
+    echo [4/4] Running Python Independent Mathematical Cross-Validator ^(13 Deterministic Checks^)...
+    python verifier\cross_validator.py
+    if !errorlevel! neq 0 (
+        echo [FAILED] Python Cross-Validator failed.
+        exit /b 1
+    )
+    echo ================================================================
+    echo   [ALL PASSED] 8 C++17 Suites + 13/13 Python Cross-Checks Verified.
+    echo ================================================================
+) else (
+    echo [4/4] Python not found in PATH - skipped optional Python cross-validator after 8/8 native C++17 suites passed.
+    echo ================================================================
+    echo   [ALL PASSED] 8 C++17 Native Suites Verified.
+    echo ================================================================
 )
-
-echo ================================================================
-echo   [ALL PASSED] 7 C++17 Suites + 11/11 Python Cross-Checks Verified.
-echo ================================================================

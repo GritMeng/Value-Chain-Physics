@@ -1,6 +1,6 @@
 /-
   Law4_OrthogonalPruning.lean
-  Foundational Monograph SSOT: H:\系统科学\正交剪枝定律：广延流与刚性容量分步消纳及对偶建造原理.md
+  Foundational Monograph Root (SSRN 7704718): 正交剪枝定律：结转资源与易逝容量分步消纳及对偶建造原理
 
   Machine-checked proofs of:
   1. Theorem 1(2) (`forward_persistence_zero_backtracking`):

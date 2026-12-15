@@ -1,6 +1,6 @@
 /-
   Law6_ConscienceBraking.lean (Foundational Monograph Root Layer)
-  Foundational Monograph SSOT: H:\系统科学\良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅张量共生原理.md
+  Foundational Monograph Root (SSRN 7754781): 良知制动定律：二阶重界五维心智的非补偿性木桶极小值与双层正交耦合原理
 
   Machine-checked proofs aligned 1:1 with the Monograph Root SSOT:
   1. Theorem 1A (`compact_support_variance_ceiling` & `compact_support_tight_witness`):

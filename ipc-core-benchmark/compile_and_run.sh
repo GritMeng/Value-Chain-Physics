@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "================================================================"
-echo "  IPC Core Open Benchmarks v2.2 - POSIX Build & Verify (7 Suites)"
+echo "  IPC Core Open Benchmarks v2.3 - POSIX Build & Verify (8 Suites)"
 echo "================================================================"
 
 CXX_BIN="${CXX:-}"
@@ -28,7 +28,7 @@ done
 
 OBJS="build/substitution_engine.o build/atp_ctp_engine.o build/itp_iop_alignment.o build/sandbox_operators.o"
 
-echo "[2/4] Linking 7 benchmark executables..."
+echo "[2/4] Linking 8 benchmark executables..."
 SUITES=(
   test_delivery_precision
   test_substitution_rules
@@ -37,13 +37,14 @@ SUITES=(
   test_itp_iop_alignment
   test_two_stage_iop_network
   stress_benchmark_2m
+  test_coupled_enterprise_chain
 )
 
 for t in "${SUITES[@]}"; do
   "$CXX_BIN" -std=c++17 -O3 -I include "benchmarks/${t}.cpp" $OBJS -o "bin/${t}"
 done
 
-echo "[3/4] Running all 7 C++17 benchmarks..."
+echo "[3/4] Running all 8 C++17 benchmarks..."
 for t in "${SUITES[@]}"; do
   echo ""
   "./bin/${t}"
@@ -56,6 +57,6 @@ command -v python3 >/dev/null 2>&1 || PYTHON_BIN="python"
 "$PYTHON_BIN" verifier/cross_validator.py
 
 echo "================================================================"
-echo "  [ALL PASSED] 7 C++17 Suites + Python Cross-Validator Verified."
+echo "  [ALL PASSED] 8 C++17 Suites + 13/13 Python Cross-Checks Verified."
 echo "================================================================"
 

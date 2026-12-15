@@ -169,15 +169,16 @@ evaluate_codp_two_layer_positioning(const CodpPositioningInput &in) {
                 r.plan_a_fg_capital * 100.0
           : 0.0;
 
-  // 二阶修宪 Φ：移点影子收益
+  // 元层规则重构 Φ：移点影子收益
   r.phi_shadow_value_capital =
       std::max(0.0, r.plan_a_fg_capital - r.plan_b_bare_capital);
 
   if (r.bare_passes_gate2 && r.plan_b_bare_capital < r.plan_a_fg_capital) {
-    r.chosen_codp_node = "SEMI_BARE (Sandglass Waist · codp_decoupling_flag=1)";
+    r.chosen_codp_node =
+        "SEMI_BARE (Sandglass Waist · Decoupling_Point_Active)";
   } else {
     r.chosen_codp_node =
-        "FG_COUNTRY_POOL (MTS Fallback · Trigger Phi Amendment #122)";
+        "FG_COUNTRY_POOL (MTS Fallback · Trigger Meta-Rule Restructuring Phi)";
   }
   return r;
 }
@@ -474,6 +475,116 @@ std::vector<int> trace_network_where_used(
   }
   std::sort(roots.begin(), roots.end());
   return roots;
+}
+
+CrossGroupLegSwapResult evaluate_cross_group_stranded_leg_swap(
+    const CrossGroupLegSwapInput &in) {
+  CrossGroupLegSwapResult out{};
+  const double kit_qty = std::max(0.0, in.kit_order_qty);
+  const double flex_qty = std::max(0.0, in.flex_donor_qty);
+  const double a1 = std::max(0.0, in.free_a1_g1);
+  const double b1 = std::max(0.0, in.free_b1_g1);
+  const double a2 = std::max(0.0, in.free_a2_g2);
+  const double b2 = std::max(0.0, in.free_b2_g2);
+  const double lbl_cap = std::max(0.0, in.lbl_po_ceiling);
+
+  // Pure-group homogeneity: target order accepts EITHER pure G1 OR pure G2
+  const double direct_g1 = std::min(a1, b1);
+  const double direct_g2 = std::min(a2, b2);
+  const bool pick_g1_direct = (direct_g1 >= direct_g2);
+  const double used_g1 = pick_g1_direct ? std::min(kit_qty, direct_g1) : 0.0;
+  const double used_g2 = pick_g1_direct ? 0.0 : std::min(kit_qty, direct_g2);
+
+  out.legacy_kitted_qty = used_g1 + used_g2;
+  out.legacy_shortage_qty = std::max(0.0, kit_qty - out.legacy_kitted_qty);
+  out.legacy_stranded_legs =
+      (a1 - used_g1) + (b1 - used_g1) + (a2 - used_g2) + (b2 - used_g2);
+
+  // 1-Hop Partner-Leg Atomic All-or-Nothing SWAP into Pure Group 1
+  const double direct_g1_all = std::min(kit_qty, direct_g1);
+  const double need_g1 = std::max(0.0, kit_qty - direct_g1_all);
+  const double can_swap =
+      in.donor_compatible_b2
+          ? std::min({need_g1, a1 - direct_g1_all, b2, flex_qty})
+          : 0.0;
+
+  if (need_g1 > 1e-9 && can_swap + 1e-9 >= need_g1) {
+    out.swap_executed = true;
+    out.swapped_leg_qty = need_g1;
+    out.ipc_kitted_qty = kit_qty;
+    out.ipc_stranded_legs =
+        (a1 - kit_qty) + (b1 - direct_g1_all) + a2 + (b2 - need_g1);
+  } else {
+    out.swap_executed = false;
+    out.swapped_leg_qty = 0.0;
+    out.ipc_kitted_qty = out.legacy_kitted_qty;
+    out.ipc_stranded_legs = out.legacy_stranded_legs;
+  }
+
+  const double unmet_after_swap = std::max(0.0, kit_qty - out.ipc_kitted_qty);
+  out.new_po_created = std::min(unmet_after_swap, lbl_cap);
+  out.lbl_ceiling_excess = std::max(0.0, out.new_po_created - lbl_cap);
+  out.ipc_shortage_qty = std::max(0.0, unmet_after_swap - out.new_po_created);
+  return out;
+}
+
+CoupledEnterpriseResult evaluate_coupled_enterprise_chain(
+    const CoupledEnterpriseInput &in) {
+  CoupledEnterpriseResult out{};
+  const double total_dem = std::max(0.0, in.base_demand_qty + in.rush_order_qty);
+
+  // 1. Group Substitution Sunk-Cost Depletion vs Immediate Hard-Cut ECN
+  if (!in.ecn_immediate_hard_cut &&
+      in.g1_short_leg_unit_cost < in.g2_new_kit_unit_cost) {
+    out.g1_absorbed_qty = std::min(total_dem, std::max(0.0, in.g1_sunk_oh_qty));
+  } else {
+    out.g1_absorbed_qty = 0.0;
+  }
+  out.g2_new_buy_qty = std::max(0.0, total_dem - out.g1_absorbed_qty);
+
+  const double unabsorbed_g1 =
+      std::max(0.0, in.g1_sunk_oh_qty - out.g1_absorbed_qty);
+  out.ecn_oh_scrap_wan =
+      in.ecn_immediate_hard_cut ? (unabsorbed_g1 * in.g1_sunk_unit_cost) / 10000.0
+                                : 0.0;
+  out.ecn_mold_writeoff_wan =
+      std::max(0.0, in.dedicated_mold_orig_wan * in.mold_remaining_ratio);
+
+  // 2. Shared Test-Rig SGS RCPSP (Alpha rank 1 -> ECN requal -> Beta rank 2)
+  const int alpha_finish = in.eto_alpha_es + std::max(0, in.eto_alpha_dur);
+  const int rig_free_after_ecn =
+      alpha_finish + std::max(0, in.ecn_test_rig_days);
+  out.rcpsp_beta_leveled_es = std::max(in.eto_beta_es, rig_free_after_ecn);
+  out.rcpsp_beta_slip_days =
+      std::max(0, out.rcpsp_beta_leveled_es - in.eto_beta_es);
+  out.ecn_rig_penalty_wan =
+      static_cast<double>(std::max(0, in.ecn_test_rig_days)) *
+      in.beta_daily_penalty_wan;
+
+  out.ecn_total_bill_wan = out.ecn_oh_scrap_wan + out.ecn_mold_writeoff_wan +
+                           std::max(0.0, in.retool_capex_wan) +
+                           out.ecn_rig_penalty_wan;
+
+  // 3. Group Treasury Weekly Cash Absorbing Barrier
+  out.procurement_cash_out_wan =
+      (out.g1_absorbed_qty * in.g1_short_leg_unit_cost +
+       out.g2_new_buy_qty * in.g2_new_kit_unit_cost) /
+      10000.0;
+  const double total_liquidity =
+      std::max(0.0, in.opening_cash_wan) + std::max(0.0, in.bank_credit_wan);
+  const double total_cash_out = out.procurement_cash_out_wan +
+                                std::max(0.0, in.retool_capex_wan) +
+                                std::max(0.0, in.weekly_fixed_opex_wan);
+  out.ending_liquidity_wan = total_liquidity - total_cash_out;
+  out.cash_headroom_wan = out.ending_liquidity_wan - in.min_cash_barrier_wan;
+  out.cash_barrier_breached = (out.cash_headroom_wan < -1e-9);
+
+  // 4. Human-AI Constitutional Guardrails
+  out.ai_redteam_blocked = (in.ai_attempt_fake_supply_qty > 1e-9);
+  out.requires_triad_blind_signoff =
+      (out.ecn_total_bill_wan >= 50.0 || out.cash_barrier_breached ||
+       out.ai_redteam_blocked);
+  return out;
 }
 
 } // namespace ipc_core

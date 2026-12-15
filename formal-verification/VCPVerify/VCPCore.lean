@@ -1,6 +1,6 @@
 /-
   VCPCore.lean — Cross-Volume Canonical Type & Axiom Kernel
-  Single Source of Truth Root: H:\系统科学\六大原创定律总纲_6字4词标准冠名与全息导读.md
+  Single Source of Truth Root: 六大原创定律总纲（五维完备 · 排序耦合 · 认知对消 · 正交剪枝 · 因果残差 · 良知制动）
 
   Enforces at the Dependent-Type-Theory compiler level:
   1. Non-IID Incommensurable Physical Dimensions:

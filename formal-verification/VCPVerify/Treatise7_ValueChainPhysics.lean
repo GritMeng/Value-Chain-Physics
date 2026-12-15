@@ -1,7 +1,7 @@
 /-
   Treatise7_ValueChainPhysics.lean
-  Foundational Monograph SSOT:
-    H:\系统科学\价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究.md
+  Foundational Monograph Root (SSRN 7442100):
+    价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究
 
   Machine-checked proofs of Value Chain Physics Synthesis & Theorem 4 (Qian Xuesen's 3 OCGS Principles):
   1. Theorem 1 (`l1_unit_basis_zero_artifact` & `roic_erosion_under_cancellation`):

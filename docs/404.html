@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="notranslate" translate="no">
 <head>
-  <meta name="description" content="价值链物理学与开放复杂巨系统科学官方网站。系统性阐述强耦合非独立同分布（Non-IID）系统如何通过五维完备划界、排序耦合正交解耦、两阶段正交剪枝与二阶元认知修宪实现 >95% 人在环外自主决策闭环。" />
-  <meta name="keywords" content="价值链物理学, 六大原创定律, 排序耦合定律, 开放复杂巨系统, 系统与复杂性科学, 非独立同分布, Non-IID, 智能计划与控制, IPC引擎, One Plan, 孟凡淳, Grit Meng" />
   <meta charset="UTF-8">
+  <meta name="description" content="价值链物理学与开放复杂巨系统科学官方网站。系统性阐述强耦合非独立同分布（Non-IID）系统如何通过五维完备划界、排序耦合正交解耦、两阶段正交剪枝与元层规则重构实现 >95% 人在环外自主决策闭环。" />
+  <meta name="keywords" content="价值链物理学, 六大原创定律, 排序耦合定律, 开放复杂巨系统, 系统与复杂性科学, 非独立同分布, Non-IID, 统御计算, Orchestration Computing, IPC统御计算引擎, IPC全链路One Plan, 孟凡淳, Grit Meng" />
   <link rel="canonical" href="https://gritmeng.github.io/Value-Chain-Physics/" />
   <title>系统与复杂性科学 · 价值链物理学 | Grit Meng</title>
   
@@ -38,8 +38,7 @@
   </script>
 
   <meta name="google" content="notranslate">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/dark.css">
   
   <!-- KaTeX CSS -->
@@ -202,11 +201,14 @@
       background-color: rgba(210, 153, 34, 0.3) !important;
       color: #ffffff !important;
     }
+  
+    /* Extracted utility styles (no-inline-styles) */
+    .vcp-s-1 { padding: 20px; font-family: sans-serif; }
   </style>
 </head>
 <body class="notranslate" translate="no">
   <div id="app" class="notranslate" translate="no">
-    <div style="padding: 20px; font-family: sans-serif;">
+    <div class="vcp-s-1">
       <h1>系统与复杂性科学 · 价值链物理学 - GritMeng 官方网站</h1>
       <p>欢迎访问系统与复杂性科学（System & Complexity Science）与价值链物理学（Value Chain Physics）官方研究站点。本站致力于探索开放复杂巨系统的物理学宪法，推动千亿级工业生态与复杂系统从经验走向物理科学。</p>
       
@@ -216,12 +218,12 @@
         <li><a href="六大原创定律总纲_6字4词标准冠名与全息导读.pdf">01. 六大原创定律总纲（五维完备 · 排序耦合 · 认知对消 · 正交剪枝 · 因果残差 · 良知制动）</a></li>
         <li><a href="元科学体系三部曲全息架构纲领_公理_活体_投影.pdf">02. 元科学体系三部曲拓扑架构纲领（公理 · 活体 · 投影）</a></li>
         <li><a href="价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究.pdf">03. 价值链物理学（中英双语 PDF）</a></li>
-        <li><a href="../demo/index.html">04. IPC 九大无菌交互验证沙盘（免安装实测）</a></li>
-        <li><a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark">05. C++17 开源压测与双发验证套件</a></li>
+        <li><a href="../demo/index.html">04. IPC 十一大无菌交互验证沙盘（免安装实测）</a></li>
+        <li><a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark">05. C++17 八套件开源压测与双发验证套件</a></li>
       </ul>
       
       <h2>关于作者（孟凡淳 / Grit Meng）</h2>
-      <p>孟凡淳（Grit Meng），价值链物理学、系统与复杂性科学独立学者 | IPC 智能计划与控制引擎缔造者 | 前联想全球供应链集成计划方案（IPS）系统负责人兼总设计师。</p>
+      <p>孟凡淳（Grit Meng），价值链物理学、系统与复杂性科学独立学者 | IPC 统御计算引擎缔造者 | 前联想全球供应链集成计划方案（IPS）系统负责人兼总设计师。</p>
       
       <p>正在努力加载数据页面，请稍候...</p>
     </div>
@@ -268,8 +270,13 @@
           });
 
           hook.afterEach(function(html) {
-            // Bypass Docsify .md router for static PDF/HTML/DOCX files and C++ benchmark sources
-            html = html.replace(/href="#\/?([^"]*ipc-core-benchmark\/[^"]+)"/gi, 'href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/$1" target="_blank" rel="noopener"');
+            // Bypass Docsify .md router for static PDF/HTML/DOCX files, LICENSE/BibTeX/CFF, Lean 4 proofs, and C++ benchmark sources
+            html = html.replace(/href="#\/?(?:\.\.\/)*((?:ipc-core-benchmark|formal-verification)\/[^"]+)"/gi, function(_, p) {
+              var clean = p.replace(/\/+$/, '');
+              var kind = /\.[a-z0-9]+$/i.test(clean) ? 'blob' : 'tree';
+              return 'href="https://github.com/GritMeng/Value-Chain-Physics/' + kind + '/main/' + clean + '" target="_blank" rel="noopener"';
+            });
+            html = html.replace(/href="#\/?(?:\.\.\/)*(LICENSE|CITATION\.cff|GritMeng_Research_Outputs\.bib)"/gi, 'href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/$1" target="_blank" rel="noopener"');
             html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|html|mp4|mp3))"/gi, 'href="$1" target="_blank" rel="noopener"');
             // Wrap all <table> elements in a responsive container and force notranslate
             return html.replace(/<table>/g, '<div class="table-container notranslate" translate="no"><table>')

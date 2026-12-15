@@ -1,6 +1,6 @@
 /-
   Law5_CausalResidual.lean
-  Foundational Monograph SSOT: H:\系统科学\因果残差定律：携带因果血缘的残差对偶回溯与二阶修宪判决.md
+  Foundational Monograph Root (SSRN 7751598): 因果残差定律：携带因果血缘的残差对偶回溯与元层规则重构判决原理
 
   Machine-checked proofs of:
   1. Theorem 1(i) (`scalar_error_non_invertible_100_servers`):

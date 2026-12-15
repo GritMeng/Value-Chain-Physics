@@ -8,13 +8,13 @@
   * <a href="docs/The_Law_of_5D_Completeness.pdf" target="_blank" rel="noopener">1. The Law of 5D Completeness (EN PDF · SSRN 7751519)</a>
   * <a href="docs/排序耦合定律：产销协同中KPI冲突的生成机制与正交治理.pdf" target="_blank" rel="noopener">2. 排序耦合定律 (中文 PDF · 3分钟破局入口)</a>
   * <a href="docs/The%20Law%20of%20Sequencing%20Coupling%20——%20Genesis%20Mechanism%20and%20Orthogonal%20Governance%20of%20KPI%20Conflicts%20in%20S&amp;OP.pdf" target="_blank" rel="noopener">2. The Law of Sequencing Coupling (EN PDF · SSRN 7640758)</a>
-  * <a href="docs/认知对消定律：复杂系统中认知内耗废热的生成机制与走通即最优正交收敛证明.pdf" target="_blank" rel="noopener">3. 认知对消定律 (中文 PDF)</a>
+  * <a href="docs/%E8%AE%A4%E7%9F%A5%E5%AF%B9%E6%B6%88%E5%AE%9A%E5%BE%8B%EF%BC%9A%E5%A4%8D%E6%9D%82%E7%B3%BB%E7%BB%9F%E4%B8%AD%E8%AE%A4%E7%9F%A5%E5%86%85%E8%80%97%E5%BA%9F%E7%83%AD%E7%9A%84%E7%94%9F%E6%88%90%E6%9C%BA%E5%88%B6%E4%B8%8E%E8%B5%B0%E9%80%9A%E5%8D%B3%E6%9C%80%E4%BC%98%E6%AD%A3%E4%BA%A4%E6%94%B6%E6%95%9B%E8%AF%81%E6%98%8E.pdf" target="_blank" rel="noopener">3. 认知对消定律 (中文 PDF)</a>
   * <a href="docs/The_Law_of_Cognitive_Cancellation.pdf" target="_blank" rel="noopener">3. The Law of Cognitive Cancellation (EN PDF · SSRN 7688779)</a>
-  * <a href="docs/正交剪枝定律：广延流与刚性容量分步消纳及对偶建造原理.pdf" target="_blank" rel="noopener">4. 正交剪枝定律 (中文 PDF)</a>
+  * <a href="docs/%E6%AD%A3%E4%BA%A4%E5%89%AA%E6%9E%9D%E5%AE%9A%E5%BE%8B%EF%BC%9A%E5%B9%BF%E5%BB%B6%E6%B5%81%E4%B8%8E%E5%88%9A%E6%80%A7%E5%AE%B9%E9%87%8F%E5%88%86%E6%AD%A5%E6%B6%88%E7%BA%B3%E5%8F%8A%E5%AF%B9%E5%81%B6%E5%BB%BA%E9%80%A0%E5%8E%9F%E7%90%86.pdf" target="_blank" rel="noopener">4. 正交剪枝定律 (中文 PDF)</a>
   * <a href="docs/The_Law_of_Orthogonal_Pruning.pdf" target="_blank" rel="noopener">4. The Law of Orthogonal Pruning (EN PDF · SSRN 7704718)</a>
-  * <a href="docs/因果残差定律：携带因果血缘的残差对偶回溯与二阶修宪判决.pdf" target="_blank" rel="noopener">5. 因果残差定律 (中文 PDF)</a>
+  * <a href="docs/%E5%9B%A0%E6%9E%9C%E6%AE%8B%E5%B7%AE%E5%AE%9A%E5%BE%8B%EF%BC%9A%E6%90%BA%E5%B8%A6%E5%9B%A0%E6%9E%9C%E8%A1%80%E7%BC%98%E7%9A%84%E6%AE%8B%E5%B7%AE%E5%AF%B9%E5%81%B6%E5%9B%9E%E6%BA%AF%E4%B8%8E%E4%BA%8C%E9%98%B6%E4%BF%AE%E5%AE%AA%E5%88%A4%E5%86%B3.pdf" target="_blank" rel="noopener">5. 因果残差定律 (中文 PDF)</a>
   * <a href="docs/The_Law_of_Causal_Residual.pdf" target="_blank" rel="noopener">5. The Law of Causal Residual (EN PDF · SSRN 7751598)</a>
-  * <a href="docs/良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅张量共生原理.pdf" target="_blank" rel="noopener">6. 良知制动定律 (中文 PDF)</a>
+  * <a href="docs/%E8%89%AF%E7%9F%A5%E5%88%B6%E5%8A%A8%E5%AE%9A%E5%BE%8B%EF%BC%9A%E4%BA%8C%E9%98%B6%E9%87%8D%E7%95%8C%E4%BA%94%E7%BB%B4%E5%BF%83%E6%99%BA%E7%9A%84%E9%9D%9E%E8%A1%A5%E5%81%BF%E6%80%A7%E6%9C%A8%E6%A1%B6%E6%9E%81%E5%B0%8F%E5%80%BC%E4%B8%8E%E7%A2%B3%E7%A1%85%E5%BC%A0%E9%87%8F%E5%85%B1%E7%94%9F%E5%8E%9F%E7%90%86.pdf" target="_blank" rel="noopener">6. 良知制动定律 (中文 PDF)</a>
   * <a href="docs/The_Law_of_Conscience_Braking.pdf" target="_blank" rel="noopener">6. The Law of Conscience Braking (EN PDF · SSRN 7754781)</a>
 
 * **二、系统与复杂性科学元科学总论体系 (Meta-Science Suites)**
@@ -34,9 +34,9 @@
 
 * **三、IPC 开源压测与可复现验证 (Interactive Sandbox & Benchmarks)**
   * <a href="docs/One_Plan_IPC_企业级白皮书_公开版.pdf" target="_blank" rel="noopener">One Plan（IPC）企业级白皮书（公开版 PDF）</a>
-  * <a href="demo/index.html" target="_blank" rel="noopener">IPC 九大无菌交互验证沙盘（免安装实测）</a>
+  * <a href="demo/index.html" target="_blank" rel="noopener">IPC 十一大无菌交互验证沙盘（免安装实测）</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/releases" target="_blank" rel="noopener">免编译一键压测包与 8 集高清实机视频 (Releases)</a>
-  * [C++17 开源压测与双发验证套件 (`ipc-core-benchmark`)](/ipc-core-benchmark/README.md)
-  * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/scripts/reproduce_5d_mind_mc.py" target="_blank" rel="noopener">五维心智蒙特卡洛复现脚本 (`reproduce_5d_mind_mc.py`)</a>
+  * [C++17 八套件开源压测与双发验证套件 (`ipc-core-benchmark`)](/ipc-core-benchmark/README.md)
+  * <a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification" target="_blank" rel="noopener">Lean 4 强量纲类型形式化证明验证套件 (`formal-verification/`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/GritMeng_Research_Outputs.bib" target="_blank" rel="noopener">12 篇论著完整 BibTeX (`GritMeng_Research_Outputs.bib`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/CITATION.cff" target="_blank" rel="noopener">标准学术引用元数据 (`CITATION.cff`)</a>
