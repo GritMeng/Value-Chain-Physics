@@ -5,7 +5,7 @@ setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
 echo ================================================================
-echo   IPC Core Open Benchmarks v2.3 - Build and Verify Suite (8 Suites)
+echo   IPC Core Open Benchmarks v2.4 - Build and Verify Suite (8 Suites)
 echo ================================================================
 
 set COMPILER_KIND=
