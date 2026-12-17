@@ -1,13 +1,13 @@
 """
 Build and clean-room verify the zero-dependency Windows x64 Portable Release bundle:
-  releases/IPC_Core_Open_Benchmarks_v2.3_Win64_Portable.zip
+  releases/IPC_Core_Open_Benchmarks_v2.4_Win64_Portable.zip
 
 Guarantees:
   1. All 8 C++17 benchmark executables are statically linked (/MT) with zero VC++ Redistributable DLL dependency.
-  2. Offline 11-scenario HTML interactive sandbox (demo/index.html + images/*.png) works with zero broken assets.
+  2. Offline 13-scenario HTML interactive sandbox (demo/index.html + Excel test kit + images/*.png) works with zero broken assets.
   3. Clean-room verification passes under:
      - Persona A: Portable ZIP on bare Windows (only C:/Windows/System32 in PATH: NO C++ compiler, NO Python).
-     - Persona B: Source-only Download ZIP without bin/*.exe and without C++ compiler (auto-fallback to Python 13/13 checks).
+     - Persona B: Source-only Download ZIP without bin/*.exe and without C++ compiler (auto-fallback to Python 15/15 checks).
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BENCH_DIR = REPO_ROOT / "ipc-core-benchmark"
 RELEASE_DIR = REPO_ROOT / "releases"
-BUNDLE_NAME = "IPC_Core_Open_Benchmarks_v2.3_Win64_Portable"
+BUNDLE_NAME = "IPC_Core_Open_Benchmarks_v2.4_Win64_Portable"
 ZIP_PATH = RELEASE_DIR / f"{BUNDLE_NAME}.zip"
 
 SUITES = [
@@ -106,6 +106,7 @@ def build_portable_zip() -> None:
         portable_readme = (
             portable_readme.replace("(../LICENSE)", "(LICENSE)")
             .replace("(../RUN_DEMO.bat)", "(RUN_BENCHMARK.bat)")
+            .replace("(../demo/", "(demo/")
             .replace(
                 "(../docs/One_Plan_IPC_企业级白皮书_公开版.pdf)",
                 "(https://gritmeng.github.io/Value-Chain-Physics/docs/One_Plan_IPC_%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%99%BD%E7%9A%AE%E4%B9%A6_%E5%85%AC%E5%BC%80%E7%89%88.pdf)",
@@ -113,10 +114,18 @@ def build_portable_zip() -> None:
         )
         zf.writestr(f"{root_prefix}README.md", portable_readme)
 
-        # License + Offline 11-Scenario Browser Sandbox + Blueprint PNG assets
+        # License + Offline 13-Scenario Browser Sandbox + Native-Formula Excel Test Kit + PNG assets
         zf.write(REPO_ROOT / "LICENSE", f"{root_prefix}LICENSE")
         zf.write(REPO_ROOT / "demo" / "index.html", f"{root_prefix}demo/index.html")
-        for img_name in ["ipc_vs_apics_blueprint.png", "ipc_vs_apics_mobile.png"]:
+        xlsx_p = REPO_ROOT / "demo" / "IPC_十行数据早会验真试金题_带公式版.xlsx"
+        if xlsx_p.exists():
+            zf.write(xlsx_p, f"{root_prefix}demo/{xlsx_p.name}")
+        for img_name in [
+            "ipc_vs_apics_blueprint.png",
+            "ipc_vs_apics_mobile.png",
+            "ipc_v01_v14_showcase_grid.png",
+            "ipc_control_tower_dual_engine_zero_diff.png",
+        ]:
             img_p = REPO_ROOT / "images" / img_name
             if img_p.exists():
                 zf.write(img_p, f"{root_prefix}images/{img_name}")
@@ -190,11 +199,11 @@ def build_portable_zip() -> None:
             encoding="utf-8",
             errors="replace",
         )
-        if r_src.returncode != 0 or "[ALL 13/13 PASSED]" not in r_src.stdout:
+        if r_src.returncode != 0 or "[ALL 15/15 PASSED]" not in r_src.stdout:
             print(r_src.stdout)
             print(r_src.stderr)
             raise RuntimeError("Zero-compiler source Download-ZIP fallback test failed!")
-    print("  -> [PASS] Persona B (Source Download-ZIP without C++ compiler) seamlessly ran [MODE B] 13/13 Python checks.")
+    print("  -> [PASS] Persona B (Source Download-ZIP without C++ compiler) seamlessly ran [MODE B] 15/15 Python checks.")
     print("[ALL PORTABLE & DOWNLOAD-AND-EXECUTE CHECKS PASSED]")
 
 

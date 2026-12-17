@@ -34,8 +34,9 @@
 
 * **三、IPC 开源压测与可复现验证 (Interactive Sandbox & Benchmarks)**
   * <a href="One_Plan_IPC_企业级白皮书_公开版.pdf" target="_blank" rel="noopener">One Plan（IPC）企业级白皮书（公开版 PDF）</a>
-  * <a href="../demo/index.html" target="_blank" rel="noopener">IPC 十一大无菌交互验证沙盘（免安装实测）</a>
-  * <a href="https://github.com/GritMeng/Value-Chain-Physics/releases" target="_blank" rel="noopener">免编译一键压测包与 8 集高清实机视频 (Releases)</a>
+  * <a href="../demo/index.html" target="_blank" rel="noopener">IPC 十三大交互验证沙盘（浏览器免安装实测）</a>
+  * <a href="../demo/IPC_十行数据早会验真试金题_带公式版.xlsx" target="_blank" rel="noopener">十行数据早会验真试金题（带公式 Excel）</a>
+  * <a href="https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos" target="_blank" rel="noopener">v2.4 免编译一键包与 14 集高清实机视频 (Releases)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark" target="_blank" rel="noopener">C++17 八套件开源压测与双发验证套件 (`ipc-core-benchmark`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification" target="_blank" rel="noopener">Lean 4 强量纲类型形式化证明验证套件 (`formal-verification/`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/GritMeng_Research_Outputs.bib" target="_blank" rel="noopener">12 篇论著完整 BibTeX (`GritMeng_Research_Outputs.bib`)</a>

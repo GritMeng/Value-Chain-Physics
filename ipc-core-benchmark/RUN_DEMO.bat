@@ -46,11 +46,11 @@ if !errorlevel! equ 0 (
 if "%NO_BROWSER%"=="0" (
     if exist "..\demo\index.html" (
         echo.
-        echo [SANDBOX] Launching offline 11-scenario interactive browser sandbox...
+        echo [SANDBOX] Launching offline 13-scenario interactive browser sandbox...
         start "" "..\demo\index.html"
     ) else if exist "demo\index.html" (
         echo.
-        echo [SANDBOX] Launching offline 11-scenario interactive browser sandbox...
+        echo [SANDBOX] Launching offline 13-scenario interactive browser sandbox...
         start "" "demo\index.html"
     )
 )

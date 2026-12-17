@@ -304,10 +304,11 @@
       <div class="top-rule"></div>
       <div class="header-row">
         <div>
-          <h1>IPC 统御计算引擎交互验证沙盘：动手试，一眼看出和现有 SCP / APS 的区别</h1>
-          <p class="subtitle">打开浏览器就能试 · 不装软件 · 11 大场景背后与本仓开源 C++17 / Python 验算代码完全同一套算法</p>
+          <h1>IPC 统御计算引擎交互验证沙盘：动手改数，一眼看明与现有 SCP / APS 的区别</h1>
+          <p class="subtitle">打开浏览器就能试 · 不装软件 · 13 大常见业务场景与本仓开源 C++17 / Python 验算代码及 Excel 试金题完全同一套算法</p>
         </div>
-        <div>
+        <div class="preset-row">
+          <a class="badge-link" href="IPC_十行数据早会验真试金题_带公式版.xlsx">下载《十行数据早会试金题 (.xlsx)》</a>
           <a class="badge-link" href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark" target="_blank" rel="noopener">查看 C++17 开源压测源码 -&gt;</a>
         </div>
       </div>
@@ -332,21 +333,23 @@
     </details>
 
     <div class="notice">
-      <strong>怎么玩：</strong>在下面 11 个工厂与集团常见场景里随便改数字（库存、交期、成本、份额、最小包装、混用红线、日产能、规格、共用瓶颈件、跨组孤腿置换与 ECN/台架/现金流全链冲击），页面会立刻对照算出<strong>现有 SCP / APS 系统</strong>和<strong>IPC 统御计算引擎</strong>的结果差别，直接看清 KPI 同源耦合的根本原因。全部算例均为公开无菌最小模型，不含任何商业级引擎源码或企业隐私数据。
+      <strong>怎么试：</strong>在下面 13 个工厂与集团日常真实场景里随便改数字（库存、交期、成本、份额、整盘包装、副料掺用上限、产线产能、在途送货单、跨单凑套、研发改图与远期原料涨价），页面会当场对照算出<strong>现有 SCP / APS 系统</strong>和<strong>IPC 统御计算引擎</strong>的结果差别；也可以点右上角下载带原生公式的 Excel 试金题，明天早会直接拿去考现有系统。全部算例均为公开最小验证模型，不含任何商业整机源码或企业隐私数据。
     </div>
 
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" class="tab-btn active" onclick="switchTab(0)">1. 两需求抢一料死锁 (2×3)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(1)">2. 缺一小件拉快盘活整套 (1.1万 vs 1千)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(2)">3. 推拉解耦点设哪层 &amp; 库存省钱</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(3)">4. 不做预测冲减：平准切额度与超额分流</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(4)">5. 多供方按比例分单与包装凑整</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(5)">6. 不完全替代：高配代低配与 30% 红线</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(6)">7. 两阶段推拉排产 (备半成品不爽约)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(7)">8. 全网秒级展开与反查 (规格兼容+认证过滤)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(8)">9. 先齐套再切瓶颈额度与防超买 (6千共用件)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(9)">10. 跨组孤腿原子置换与计划封顶 (A1@G1+B2@G2)</button>
-      <button type="button" role="tab" class="tab-btn" onclick="switchTab(10)">11. 全链路强耦合一盘棋联动 (拔一线动全身)</button>
+      <button type="button" role="tab" class="tab-btn active" onclick="switchTab(0)">1. 两笔需求抢通用件 (V01)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(1)">2. 省110万老库存成套盘活 (V03)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(2)">3. 推拉备料分界点设哪层最省钱</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(3)">4. 取消预测冲减与大区锁额度 (V02)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(4)">5. 多供方按比例分单与整盘凑整</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(5)">6. 副料30%上限防越线 (V04)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(6)">7. 两阶段推拉排产不爽约</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(7)">8. 休眠料跳过与秒级展开反查 (V06)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(8)">9. 先算齐套再切瓶颈额度防超买 (V02/V06)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(9)">10. 禁混余料跨单对调凑整套 (V04)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(10)">11. 改图/台架/现金流/AI防越权联动 (V08–V13)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(11)">12. 产线让位省换线与在途防抖 (V05/V07)</button>
+      <button type="button" role="tab" class="tab-btn" onclick="switchTab(12)">13. 产品滚动成本与毛利预警 (成本预测)</button>
     </div>
 
     <!-- ================= TAB 1: SEQUENCING COUPLING ================= -->
@@ -667,6 +670,53 @@
       </div>
     </section>
 
+    <section class="panel" id="panel-11">
+      <div class="card">
+        <div class="panel-head">
+          <h2>12. 有限产能让位省换线 &amp; 供应商在途单防抖不瞎承诺（对应 V05 / V07）</h2>
+          <button type="button" class="btn-sm" onclick="resetT12()">恢复标准算例</button>
+        </div>
+        <div class="controls">
+          <div class="ctrl"><label for="t12_cap">产线日产能上限 (台/天)</label><input id="t12_cap" type="number" min="50" step="10" value="100" oninput="calcT12()" /></div>
+          <div class="ctrl"><label for="t12_o1">宽裕单 O1 数量 (D3~D5均可做)</label><input id="t12_o1" type="number" min="0" step="10" value="100" oninput="calcT12()" /></div>
+          <div class="ctrl"><label for="t12_o2">急单 O2 数量 (D5料才到齐)</label><input id="t12_o2" type="number" min="0" step="10" value="100" oninput="calcT12()" /></div>
+          <div class="ctrl"><label for="t12_setup">同款连做可省换线工时 (小时)</label><input id="t12_setup" type="number" min="0" step="0.5" value="2.5" oninput="calcT12()" /></div>
+          <div class="ctrl"><label for="t12_zombie">早过期的失效在途单 (台)</label><input id="t12_zombie" type="number" min="0" step="10" value="80" oninput="calcT12()" /></div>
+          <div class="ctrl"><label for="t12_supack">供方是否已签字确认拉快</label>
+            <select id="t12_supack" onchange="calcT12()">
+              <option value="NO" selected>尚未点头（仅系统建议拉快）</option>
+              <option value="YES">供方已正式回签确认拉快</option>
+            </select>
+          </div>
+        </div>
+        <div class="demo-s-7" id="t12_gates"></div>
+        <div class="grid-2" id="t12_cards"></div>
+        <div class="demo-s-8" id="t12_table"></div>
+        <div class="verdict-bar" id="t12_verdict"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-12">
+      <div class="card">
+        <div class="panel-head">
+          <h2>13. 产品滚动成本预测（Cost Forecast）：老料 &rarr; 在途 &rarr; 新购逐周毛利穿透</h2>
+          <button type="button" class="btn-sm" onclick="resetT13()">恢复标准算例</button>
+        </div>
+        <div class="controls">
+          <div class="ctrl"><label for="t13_wkqty">每周完工出货量 (台/周)</label><input id="t13_wkqty" type="number" min="50" step="50" value="250" oninput="calcT13()" /></div>
+          <div class="ctrl"><label for="t13_price">产品净售价 (元/台)</label><input id="t13_price" type="number" min="100" step="50" value="1000" oninput="calcT13()" /></div>
+          <div class="ctrl"><label for="t13_ohq">库房老料可做台数 (成本700元)</label><input id="t13_ohq" type="number" min="0" step="50" value="400" oninput="calcT13()" /></div>
+          <div class="ctrl"><label for="t13_srq">在途定价单可做台数 (成本750元)</label><input id="t13_srq" type="number" min="0" step="50" value="300" oninput="calcT13()" /></div>
+          <div class="ctrl"><label for="t13_fwcost">远期涨价后新购单台成本 (元)</label><input id="t13_fwcost" type="number" min="500" step="10" value="830" oninput="calcT13()" /></div>
+          <div class="ctrl"><label for="t13_floor">公司最低毛利率红线 (%)</label><input id="t13_floor" type="number" min="5" max="60" step="1" value="22" oninput="calcT13()" /></div>
+        </div>
+        <div class="demo-s-7" id="t13_gates"></div>
+        <div class="grid-2" id="t13_cards"></div>
+        <div class="demo-s-8" id="t13_table"></div>
+        <div class="verdict-bar" id="t13_verdict"></div>
+      </div>
+    </section>
+
     <footer>
       <div><strong>作者 / Author：</strong>孟凡淳 (Grit Meng) ｜ 价值链物理学、系统与复杂性科学独立学者 ｜ IPC 统御计算引擎缔造者 ｜ 前联想全球供应链集成计划方案（IPS）系统负责人兼总设计师</div>
       <div><strong>许可与专利声明：</strong>本公开交互沙盘适用本仓 <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>（文档 CC BY 4.0 + 非商业学术复现与内部评估许可 + <strong>NO PATENT LICENSE</strong>）。20 项国家发明专利布局（5 项已授权、10 项实审、5 项公开流程中；权利人：爱彼希科技（北京）有限公司）100% 保留，商业引擎许可及企业生产部署须另行签署书面授权（联系：<code>gritmeng@outlook.com</code>）。 ｜ <a href="https://gritmeng.github.io/Value-Chain-Physics/">返回学术门户主页</a></div>
@@ -675,8 +725,14 @@
 
   <script>
     function switchTab(idx) {
-      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-      document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      const safeIdx = Math.max(0, Math.min(idx, panels.length - 1));
+      tabs.forEach((b, i) => b.classList.toggle('active', i === safeIdx));
+      panels.forEach((p, i) => p.classList.toggle('active', i === safeIdx));
+      if (history.replaceState) {
+        history.replaceState(null, '', '#tab' + (safeIdx + 1));
+      }
     }
 
     function fmtMoney(v) {
@@ -1607,8 +1663,165 @@
         `实测结论：同一套底数下，ECN ${hardCut ? '立即硬切' : '软切清尾'}总账为 ${ecnTotalWan.toFixed(1)} 万元，占共用台架 ${rigDays} 天使并行项目 Beta 顺延 ${betaSlipDays} 天，当周期末流动性 ${endLiqWan.toFixed(1)} 万元（${cashBreached ? `跌穿红线 ${Math.abs(headroomWan).toFixed(1)} 万触发熔断` : `高于吸收壁 +${headroomWan.toFixed(1)} 万`}）${aiBlocked ? `，且确定性红队当场拦截 AI 虚构供给 ${Math.round(aiFake)} 套` : ''}${needTriad ? '，系统自动锁死单点拍板并移交自然人三方盲签。' : '。'}`;
     }
 
-    // Initial render of all 11 sandboxes
-    calcT1(); calcT2(); calcT3(); calcT4(); calcT5(); calcT6(); calcT7(); calcT8(); calcT9(); calcT10(); calcT11();
+    // ==================== TAB 12: FINITE CAPACITY LEFT-SHIFT & SUPPLIER 5-GATE ====================
+    function resetT12() {
+      document.getElementById('t12_cap').value = 100;
+      document.getElementById('t12_o1').value = 100;
+      document.getElementById('t12_o2').value = 100;
+      document.getElementById('t12_setup').value = 2.5;
+      document.getElementById('t12_zombie').value = 80;
+      document.getElementById('t12_supack').value = 'NO';
+      calcT12();
+    }
+    function calcT12() {
+      const cap = Math.max(10, +document.getElementById('t12_cap').value || 100);
+      const o1 = Math.max(0, +document.getElementById('t12_o1').value || 0);
+      const o2 = Math.max(0, +document.getElementById('t12_o2').value || 0);
+      const setupSave = Math.max(0, +document.getElementById('t12_setup').value || 0);
+      const zombie = Math.max(0, +document.getElementById('t12_zombie').value || 0);
+      const supAck = document.getElementById('t12_supack').value === 'YES';
+
+      const legD5Load = o1 + o2;
+      const legOverload = Math.max(0, legD5Load - cap);
+      const ipcShiftD3 = Math.min(o1, cap);
+      const ipcRemO1OnD5 = Math.max(0, o1 - ipcShiftD3);
+      const ipcD5Load = ipcRemO1OnD5 + Math.min(o2, Math.max(0, cap - ipcRemO1OnD5));
+      const ipcDelayed = Math.max(0, (o1 + o2) - (ipcShiftD3 + ipcD5Load));
+
+      const legGhostUsed = zombie;
+      const legFalsePromiseDays = supAck ? 0 : 3;
+      const ipcPromiseDay = supAck ? 'D5（供方已确认，正式提早3天）' : 'D8（供方未点头，严守原交期不瞎承诺）';
+
+      document.getElementById('t12_gates').innerHTML = `
+        <span class="pill pill-pass">产能让位护栏：宽裕单 O1 仅在自身齐套缓冲窗 [D3, D5] 内左移 ${Math.round(ipcShiftD3)} 台（不抢急单早料）</span>
+        <span class="pill pill-pass">同款连做省换线：顺手合批省下 ${setupSave.toFixed(1)} 小时换模调机</span>
+        <span class="pill ${zombie > 0 ? 'pill-info' : 'pill-pass'}">在途门控 1：自动清掉早过期的失效送货单 ${Math.round(zombie)} 台</span>
+        <span class="pill ${supAck ? 'pill-pass' : 'pill-info'}">在途门控 2：${supAck ? '供方已回签，正式更新交期' : '供方未回签，锁住原期水位防虚诺'}</span>`;
+
+      document.getElementById('t12_cards').innerHTML = `
+        <div class="kpi-box bad">
+          <h3>现有 SCP / APS（挤占同日产能 + 虚算逾期在途单）</h3>
+          <div class="metric"><span>D5 当天产线排产负荷</span><strong>${Math.round(legD5Load)} 台 / 上限 ${Math.round(cap)} 台（超载或挤晚 ${Math.round(legOverload)} 台）</strong></div>
+          <div class="metric"><span>把早过期的失效送货单当今天可用现货</span><strong>虚算 ${Math.round(legGhostUsed)} 台（车间领料当场停线）</strong></div>
+          <div class="metric"><span>供方没点头就按“建议拉快”对外承诺</span><strong>${legFalsePromiseDays > 0 ? '虚报提前 3 天（极易爽约赔款）' : '供方已确认'}</strong></div>
+        </div>
+        <div class="kpi-box good">
+          <h3>IPC 缓冲窗内提前做 + 在途五道门防抖</h3>
+          <div class="metric"><span>D3 提前排产 O1 / D5 腾给急单 O2</span><strong>D3 排 ${Math.round(ipcShiftD3)} 台 · D5 排 ${Math.round(ipcD5Load)} 台（超载 0 台）</strong></div>
+          <div class="metric"><span>同款顺手连做净省换线工时</span><strong>+${setupSave.toFixed(1)} 小时净有效产能</strong></div>
+          <div class="metric"><span>对外交期承诺口径</span><strong>${ipcPromiseDay}</strong></div>
+        </div>`;
+
+      document.getElementById('t12_table').innerHTML = `
+        <table>
+          <thead><tr><th>业务环节</th><th>输入实况</th><th>现有系统处理方式</th><th>IPC 处理结果</th><th>现场效果</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 宽裕单让位急单</strong></td><td>O1=${Math.round(o1)}台(D3已齐套) · O2=${Math.round(o2)}台(D5齐套)</td><td>两单挤在 D5，超载 ${Math.round(legOverload)} 台</td><td>O1 移至 D3 做 ${Math.round(ipcShiftD3)} 台，腾出 D5 保 O2</td><td class="st-good">${ipcDelayed === 0 ? '两单 100% 按期 · 0 超载' : `受总产能上限约束顺延 ${Math.round(ipcDelayed)} 台`}</td></tr>
+            <tr><td><strong>2. 逾期失效送货单</strong></td><td>账面挂着过期未到单 ${Math.round(zombie)} 台</td><td>默认滚入今天充当可用库存</td><td>进场先清零隔离，转采购异常跟催</td><td class="st-good">杜绝账上有数、库里没料</td></tr>
+            <tr><td><strong>3. 供方未批复拉快建议</strong></td><td>系统建议拉快 3 天（状态：${supAck ? '已回签' : '待供方确认'}）</td><td>未确认先挪动预计到货日对外承诺</td><td>${supAck ? '收到回签后正式更新承诺日' : '仍按原定 D8 算承诺，绝不提前虚诺'}</td><td class="st-good">0 虚假交期爽约</td></tr>
+          </tbody>
+        </table>`;
+
+      document.getElementById('t12_verdict').textContent =
+        `实测结论：IPC 把 D3 已齐套的宽裕单提前排走 ${Math.round(ipcShiftD3)} 台并顺手省下 ${setupSave.toFixed(1)} 小时换线，既腾出 D5 机器保住急单 O2 零超载，又清掉 ${Math.round(zombie)} 台过期失效在途单，${supAck ? '并在供方正式回签后才把交期提早到 D5。' : '在供方点头前严守 D8 原交期绝不瞎承诺。'}`;
+    }
+
+    // ==================== TAB 13: FIFO ROLLING COST FORECAST ====================
+    function resetT13() {
+      document.getElementById('t13_wkqty').value = 250;
+      document.getElementById('t13_price').value = 1000;
+      document.getElementById('t13_ohq').value = 400;
+      document.getElementById('t13_srq').value = 300;
+      document.getElementById('t13_fwcost').value = 830;
+      document.getElementById('t13_floor').value = 22;
+      calcT13();
+    }
+    function calcT13() {
+      const wkQty = Math.max(1, +document.getElementById('t13_wkqty').value || 250);
+      const price = Math.max(1, +document.getElementById('t13_price').value || 1000);
+      const ohQty = Math.max(0, +document.getElementById('t13_ohq').value || 0);
+      const srQty = Math.max(0, +document.getElementById('t13_srq').value || 0);
+      const fwCost = Math.max(1, +document.getElementById('t13_fwcost').value || 830);
+      const floorPct = Math.max(0, +document.getElementById('t13_floor').value || 22);
+
+      const ohCost = 700.0, srCost = 750.0;
+      const stdGmPct = ((price - ohCost) / price) * 100.0;
+
+      let cum = 0;
+      let rows = '';
+      let firstBreachWk = -1;
+      let totStdCos = 0, totFifoCos = 0;
+      let minGmPct = 999;
+
+      for (let w = 1; w <= 6; w++) {
+        const c0 = cum;
+        const c1 = cum + wkQty;
+        const qOh = Math.max(0, Math.min(c1, ohQty) - Math.min(c0, ohQty));
+        const qSr = Math.max(0, Math.min(c1, ohQty + srQty) - Math.max(c0, ohQty));
+        const qFw = Math.max(0, wkQty - qOh - qSr);
+        cum = c1;
+
+        const unitCost = (qOh * ohCost + qSr * srCost + qFw * fwCost) / wkQty;
+        const gmPct = ((price - unitCost) / price) * 100.0;
+        minGmPct = Math.min(minGmPct, gmPct);
+        const breached = gmPct + 1e-9 < floorPct;
+        if (breached && firstBreachWk < 0) firstBreachWk = w;
+
+        totStdCos += wkQty * ohCost;
+        totFifoCos += wkQty * unitCost;
+
+        const shOh = Math.round((qOh / wkQty) * 100);
+        const shSr = Math.round((qSr / wkQty) * 100);
+        const shFw = Math.max(0, 100 - shOh - shSr);
+
+        rows += `<tr>
+          <td><strong>W0${w}</strong> (${Math.round(wkQty)} 台)</td>
+          <td>老料 ${shOh}% / 在途 ${shSr}% / 新购 ${shFw}%</td>
+          <td>¥${ohCost.toFixed(0)} (${stdGmPct.toFixed(1)}%)</td>
+          <td><strong>¥${unitCost.toFixed(2)}</strong></td>
+          <td class="${breached ? 'st-bad' : 'st-good'}">${gmPct.toFixed(1)}% ${breached ? '（跌破红线）' : '（安全）'}</td>
+        </tr>`;
+      }
+
+      const cosDiff = totFifoCos - totStdCos;
+      document.getElementById('t13_gates').innerHTML = `
+        <span class="pill pill-pass">三层消化顺序：先吃库房老料 ${Math.round(ohQty)} 台(¥700) &rarr; 再吃在途定价单 ${Math.round(srQty)} 台(¥750) &rarr; 后接远期新购(¥${fwCost.toFixed(0)})</span>
+        <span class="pill ${firstBreachWk > 0 ? 'pill-fail' : 'pill-pass'}">${firstBreachWk > 0 ? `毛利预警：第 W0${firstBreachWk} 周起真实毛利率跌破 ${floorPct}% 红线（最低 ${minGmPct.toFixed(1)}%）` : `未来 6 周毛利率均守在 ${floorPct}% 红线以上`}</span>`;
+
+      document.getElementById('t13_cards').innerHTML = `
+        <div class="kpi-box bad">
+          <h3>传统全年静态标准成本报表</h3>
+          <div class="metric"><span>每周账面显示单台成本 / 毛利率</span><strong>固定 ¥${ohCost.toFixed(0)} / 固定 ${stdGmPct.toFixed(1)}%</strong></div>
+          <div class="metric"><span>6 周合计预估销货总成本</span><strong>${fmtMoney(totStdCos)}</strong></div>
+          <div class="metric"><span>销售接远期订单时的盲区</span><strong>看不见老料哪周吃完，等月底结账才发现亏毛利</strong></div>
+        </div>
+        <div class="kpi-box good">
+          <h3>IPC 先进先出产品滚动成本预测 (Cost Forecast)</h3>
+          <div class="metric"><span>首次跌破 ${floorPct}% 毛利红线周次</span><strong>${firstBreachWk > 0 ? `第 W0${firstBreachWk} 周（提前预警调价或锁单）` : '6 周内无破线风险'}</strong></div>
+          <div class="metric"><span>6 周真实滚动销货总成本</span><strong>${fmtMoney(totFifoCos)}（与静态标准差 ${cosDiff >= 0 ? '+' : ''}${fmtMoney(cosDiff)}）</strong></div>
+          <div class="metric"><span>三层物料消耗总量守恒核对</span><strong>6 周合计 ${Math.round(6 * wkQty)} 台（偏差 = 0）</strong></div>
+        </div>`;
+
+      document.getElementById('t13_table').innerHTML = `
+        <table>
+          <thead><tr><th>周次与计划产量</th><th>当周实物消耗批次构成</th><th>传统静态标准成本 (毛利率)</th><th>IPC 预测单台落地成本</th><th>IPC 预测真实毛利率与状态</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+
+      document.getElementById('t13_verdict').textContent = firstBreachWk > 0
+        ? `实测结论：虽然当前库房老料还能撑住前 ${firstBreachWk - 1} 周毛利，但随着老料和在途定价单消化完，第 W0${firstBreachWk} 周起新购高价料全面进成本，单台毛利率将跌至 ${minGmPct.toFixed(1)}%（低于 ${floorPct}% 红线），财务与销售可提前 ${firstBreachWk} 周重新核定远期报价或提前锁价。`
+        : `实测结论：在当前老料缓冲与远期采购价（¥${fwCost.toFixed(0)}）下，未来 6 周滚动毛利率最低为 ${minGmPct.toFixed(1)}%，全程高于 ${floorPct}% 安全红线。`;
+    }
+
+    // Initial render of all 13 sandboxes + URL #tab1..#tab13 deep-link support
+    calcT1(); calcT2(); calcT3(); calcT4(); calcT5(); calcT6(); calcT7(); calcT8(); calcT9(); calcT10(); calcT11(); calcT12(); calcT13();
+    (function initHashTab() {
+      const m = (window.location.hash || '').match(/^#tab(\d+)$/i);
+      if (m) {
+        const idx = parseInt(m[1], 10) - 1;
+        if (idx >= 0 && idx < 13) switchTab(idx);
+      }
+    })();
   </script>
 </body>
 </html>

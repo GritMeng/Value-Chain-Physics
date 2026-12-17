@@ -637,3 +637,65 @@ def evaluate_coupled_enterprise_chain_python(
         "ai_redteam_blocked": ai_blk,
         "requires_triad_blind_signoff": req_triad,
     }
+
+
+def evaluate_capacity_leftshift_and_sr_5gate_python(
+    daily_cap: float = 100.0,
+    flex_o1_qty: float = 100.0,
+    urgent_o2_qty: float = 100.0,
+    setup_hours_saved: float = 2.5,
+    overdue_zombie_po_qty: float = 80.0,
+    supplier_confirmed_pullin: bool = False,
+) -> Dict:
+    leg_d5_load = max(0.0, flex_o1_qty) + max(0.0, urgent_o2_qty)
+    leg_overload = max(0.0, leg_d5_load - daily_cap)
+    ipc_shift_d3 = min(max(0.0, flex_o1_qty), max(0.0, daily_cap))
+    rem_o1_d5 = max(0.0, flex_o1_qty - ipc_shift_d3)
+    ipc_d5_load = rem_o1_d5 + min(max(0.0, urgent_o2_qty), max(0.0, daily_cap - rem_o1_d5))
+    ipc_delayed = max(0.0, leg_d5_load - (ipc_shift_d3 + ipc_d5_load))
+    return {
+        "legacy_d5_overload": leg_overload,
+        "ipc_d3_shifted_qty": ipc_shift_d3,
+        "ipc_d5_load": ipc_d5_load,
+        "ipc_delayed_qty": ipc_delayed,
+        "setup_hours_saved": max(0.0, setup_hours_saved),
+        "stripped_zombie_po_qty": max(0.0, overdue_zombie_po_qty),
+        "promised_day": 5 if supplier_confirmed_pullin else 8,
+    }
+
+
+def evaluate_fifo_rolling_cost_forecast_python(
+    weekly_qty: float = 250.0,
+    sell_price: float = 1000.0,
+    oh_qty: float = 400.0,
+    oh_cost: float = 700.0,
+    sr_qty: float = 300.0,
+    sr_cost: float = 750.0,
+    fwd_cost: float = 830.0,
+    margin_floor_pct: float = 22.0,
+    weeks: int = 6,
+) -> Dict:
+    cum = 0.0
+    unit_costs = []
+    gm_pcts = []
+    first_breach_week = -1
+    tot_consumed = 0.0
+    for w in range(1, weeks + 1):
+        c0, c1 = cum, cum + weekly_qty
+        q_oh = max(0.0, min(c1, oh_qty) - min(c0, oh_qty))
+        q_sr = max(0.0, min(c1, oh_qty + sr_qty) - max(c0, oh_qty))
+        q_fw = max(0.0, weekly_qty - q_oh - q_sr)
+        cum = c1
+        tot_consumed += (q_oh + q_sr + q_fw)
+        uc = (q_oh * oh_cost + q_sr * sr_cost + q_fw * fwd_cost) / max(1e-9, weekly_qty)
+        gm = ((sell_price - uc) / max(1e-9, sell_price)) * 100.0
+        unit_costs.append(round(uc, 4))
+        gm_pcts.append(round(gm, 2))
+        if gm + 1e-9 < margin_floor_pct and first_breach_week < 0:
+            first_breach_week = w
+    return {
+        "weekly_unit_costs": unit_costs,
+        "weekly_gm_pcts": gm_pcts,
+        "first_breach_week": first_breach_week,
+        "conservation_diff": abs(tot_consumed - weekly_qty * weeks),
+    }

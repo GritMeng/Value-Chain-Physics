@@ -1,17 +1,17 @@
 # IPC Core Open Benchmarks v2.4：无菌决策质量与算力开源验证套件
 
-> **面向 IPC 统御计算引擎（IPC Orchestration Compute Engine）的零依赖、可审计、洁净室原生 C++17 核心算法微内核与八大可复现验证套件（附 Python 13 项独立交叉对账与十一大免安装网页交互沙盘）**
+> **面向 IPC 统御计算引擎（IPC Orchestration Compute Engine）的零依赖、可审计、洁净室原生 C++17 核心算法微内核与八大可复现验证套件（附 Python 15 项独立交叉对账、十三大免安装网页交互沙盘与带公式 Excel 早会试金题）**
 
 [![License](https://img.shields.io/badge/License-Non--Commercial_Reproducibility_%7C_No_Patent_Grant-b03a2e.svg)](../LICENSE)
 [![C++ Standard](https://img.shields.io/badge/C%2B%2B-17-2ea043.svg)](https://en.cppreference.com/w/cpp/17)
-[![Interactive Demo](https://img.shields.io/badge/Online_Sandbox-11_Live_Scenarios-0969da.svg)](https://gritmeng.github.io/Value-Chain-Physics/demo/)
+[![Interactive Demo](https://img.shields.io/badge/Online_Sandbox-13_Live_Scenarios-0969da.svg)](https://gritmeng.github.io/Value-Chain-Physics/demo/)
 
 ---
 
 > [!IMPORTANT]
 > **关于开源边界、知识产权保护与验证目的的正式声明**
 >
-> 1. **四种零门槛验真路径**：不熟悉 C++ 编译的管理者、学者与同行，可直接打开 [**免安装浏览器十一大交互沙盘 (`demo/index.html`)**](https://gritmeng.github.io/Value-Chain-Physics/demo/) 实时改数对比，或在下载仓库 ZIP 后直接双击 [`RUN_DEMO.bat`](../RUN_DEMO.bat)（无编译器自动降级为 Python 零依赖 13 项数学验真并弹出本地沙盘），或下载 [**《One Plan（IPC）企业级白皮书（公开版 PDF）》**](../docs/One_Plan_IPC_企业级白皮书_公开版.pdf)，或前往 [**GitHub Releases**](https://github.com/GritMeng/Value-Chain-Physics/releases) 下载免装编译器 Windows x64 一键实测包（内含静态编译 8 套 `.exe` 与 8 集 1080p 实机演示视频）。
+> 1. **五种零门槛验真路径**：不熟悉 C++ 编译的管理者、学者与同行，可直接打开 [**免安装浏览器十三大交互沙盘 (`demo/index.html`)**](https://gritmeng.github.io/Value-Chain-Physics/demo/) 实时改数对比，或直接下载 [**《十行数据早会验真试金题（带公式 .xlsx）》**](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) 在 Excel 内核对，或在下载仓库 ZIP 后直接双击 [`RUN_DEMO.bat`](../RUN_DEMO.bat)（无编译器自动降级为 Python 零依赖 15 项数学验真并弹出本地沙盘），或下载 [**《One Plan（IPC）企业级白皮书（公开版 PDF）》**](../docs/One_Plan_IPC_企业级白皮书_公开版.pdf)，或前往 [**GitHub Releases (`v2.4-video-demos`)**](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos) 下载免装编译器 Windows x64 一键实测包（内含静态编译 8 套 `.exe`、带公式 Excel 试金题与 `V01–V14` 全套 14 集 1080p 实机演示视频）。
 > 2. **严格的商业机密与专利隔离边界**：本目录仅公开脱敏后的最小完备数学模型与 C++17 可审计微内核，**不包含**生产级 IPC 统御计算引擎第 2 层确定性内存计算核底层结构、第 1 层透明业务底座完整物理表、并发沙箱源码或企业工作台平台。20 项国家发明专利布局（5 项已授权、10 项实审、5 项公开流程中；权利人：爱彼希科技（北京）有限公司）100% 保留（详见仓库根目录 [`LICENSE`](../LICENSE)）。
 > 3. **开源验证目的**：向全球学者、审稿人、架构师与制造业同行证明，IPC 统御计算引擎（统御计算 / Orchestration Computing）的核心决策质量（排序耦合解耦、组替代盘活、跨组孤腿原子置换与计划单上限封顶、CODP 两层定位、零预测冲减三态路由、先齐套再切瓶颈配额与逆向重展防超买、跨 CODP 两阶段推拉排产、价值链网络先序区间与维度规划、全链路强耦合一盘棋传导）与大规模线性/准线性算力响应在数学与工程上 100% 可复现、可审计。
 
@@ -34,8 +34,8 @@
 
 ## 一键本地运行、免编译器验真与双发对账 (Quick Start: Zero External Dependencies)
 
-- **免编译器双击即跑（推荐 GitHub `Download ZIP` 用户）**：在仓库根目录或本目录直接运行 `RUN_DEMO.bat`（Linux/macOS 运行 `./run_demo.sh`）。脚本优先运行预编译 `bin\*.exe`，若未带二进制则自动探测本机 `MSVC cl.exe / MinGW g++ / clang++` 编译并执行全部 8 组套件；本机未装 C++ 编译器时自动无缝切换至零依赖 Python 13 项数学对账并打开本地 11 场景交互沙盘。
-- **预编译独立便携包**：前往 [GitHub Releases](https://github.com/GritMeng/Value-Chain-Physics/releases) 下载 `IPC_Core_Open_Benchmarks_v2.3_Win64_Portable.zip`，解压后无需安装任何编译器或运行库，双击 `RUN_BENCHMARK.bat` 即可运行全部 8 套原生 x64 压测程序。
+- **免编译器双击即跑（推荐 GitHub `Download ZIP` 用户）**：在仓库根目录或本目录直接运行 `RUN_DEMO.bat`（Linux/macOS 运行 `./run_demo.sh`）。脚本优先运行预编译 `bin\*.exe`，若未带二进制则自动探测本机 `MSVC cl.exe / MinGW g++ / clang++` 编译并执行全部 8 组套件；本机未装 C++ 编译器时自动无缝切换至零依赖 Python 15 项数学对账并打开本地 13 场景交互沙盘。
+- **预编译独立便携包**：前往 [GitHub Releases (`v2.4-video-demos`)](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos) 下载 `IPC_Core_Open_Benchmarks_v2.4_Win64_Portable.zip`，解压后无需安装任何编译器或运行库，双击 `RUN_BENCHMARK.bat` 即可运行全部 8 套原生 x64 压测程序。
 
 ### Windows 一键运行（自动兼容预编译 / 本机编译 / 零编译器 Python 验真）
 
@@ -43,7 +43,7 @@
 .\RUN_DEMO.bat
 ```
 
-### Windows 开发者强制重新编译并运行全部 8 组套件 + Python 13 项交叉对账
+### Windows 开发者强制重新编译并运行全部 8 组套件 + Python 15 项交叉对账
 
 ```cmd
 .\compile_and_run.bat

@@ -218,8 +218,9 @@
         <li><a href="六大原创定律总纲_6字4词标准冠名与全息导读.pdf">01. 六大原创定律总纲（五维完备 · 排序耦合 · 认知对消 · 正交剪枝 · 因果残差 · 良知制动）</a></li>
         <li><a href="元科学体系三部曲全息架构纲领_公理_活体_投影.pdf">02. 元科学体系三部曲拓扑架构纲领（公理 · 活体 · 投影）</a></li>
         <li><a href="价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究.pdf">03. 价值链物理学（中英双语 PDF）</a></li>
-        <li><a href="../demo/index.html">04. IPC 十一大无菌交互验证沙盘（免安装实测）</a></li>
-        <li><a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark">05. C++17 八套件开源压测与双发验证套件</a></li>
+        <li><a href="../demo/index.html">04. IPC 十三大交互验证沙盘（浏览器免安装实测）</a></li>
+        <li><a href="../demo/IPC_十行数据早会验真试金题_带公式版.xlsx">05. 十行数据早会验真试金题（带公式 Excel）</a></li>
+        <li><a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark">06. C++17 八套件开源压测与双发验证套件</a></li>
       </ul>
       
       <h2>关于作者（孟凡淳 / Grit Meng）</h2>
@@ -277,7 +278,7 @@
               return 'href="https://github.com/GritMeng/Value-Chain-Physics/' + kind + '/main/' + clean + '" target="_blank" rel="noopener"';
             });
             html = html.replace(/href="#\/?(?:\.\.\/)*(LICENSE|CITATION\.cff|GritMeng_Research_Outputs\.bib)"/gi, 'href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/$1" target="_blank" rel="noopener"');
-            html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|html|mp4|mp3))"/gi, 'href="$1" target="_blank" rel="noopener"');
+            html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|xlsx|zip|html|mp4|mp3))"/gi, 'href="$1" target="_blank" rel="noopener"');
             // Wrap all <table> elements in a responsive container and force notranslate
             return html.replace(/<table>/g, '<div class="table-container notranslate" translate="no"><table>')
                        .replace(/<\/table>/g, '</table></div>');
