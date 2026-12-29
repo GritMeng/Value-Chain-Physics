@@ -16,15 +16,15 @@
 Independent Scholar in Value Chain Physics and Systems & Complexity Science | Creator of the IPC Orchestration Compute Engine  
 Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global Supply Chain  
 
-[![License](https://img.shields.io/badge/License-CC_BY_4.0_(Docs)_%7C_Non--Commercial_Eval_(Code)_%7C_No_Patent_Grant-b03a2e?style=flat-square)](../LICENSE)
-[![SSRN Preprints](https://img.shields.io/badge/Elsevier_SSRN-12_Registered_Papers-1f6feb?style=flat-square)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640758)
-[![Complexity Proof](https://img.shields.io/badge/Time_Complexity-O(K%20%C2%B7%20N%20log%20N)%20%E2%88%88%20P-2ea043?style=flat-square)](Formal%20Proof%20of%20%27Living%20Expression%27%20and%20%27Self-Consistent%20Computability%27%20in%20Open%20Complex%20Giant%20Systems.pdf)
-[![Empirical Baseline](https://img.shields.io/badge/Longitudinal_Baseline-Lenovo_IPS_(2008--2026)-d29922?style=flat-square)](Value%20Chain%20Physics%20——%20Formal%20Proof%20of%20Open%20Complex%20Giant%20Systems%20and%20Full-Domain%20Computability%20Based%20on%20Non-IID%20Dynamics.pdf)
-[![Industrial Scale](https://img.shields.io/badge/Industrial_Scale-500K_Orders_%C2%B7_20--Level_BOM_%C2%B7_2M_Nodes_%C2%B7_%3E95%25_Closed--Loop-8957e5?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
-[![Invention Patents](https://img.shields.io/badge/Invention_Patents-20_Coupled_Patents_(5_Granted_%C2%B7_15_in_Exam%2FPub)-0969da?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
-[![Open Benchmark](https://img.shields.io/badge/Code_Verification-C%2B%2B17_8--Suite_Benchmark-f78166?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
-[![Formal Proofs](https://img.shields.io/badge/Lean_4_%2B_Z3-14_Modules_%C2%B7_167_Theorems_%C2%B7_0_sorry-0e8a16?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification)
-[![Interactive Sandbox](https://img.shields.io/badge/Try_Live-3D_Sandboxes_%C2%B7_16_Videos_%C2%B7_5_Atlases-b03a2e?style=flat-square)](https://gritmeng.github.io/Value-Chain-Physics/map/)
+[![License](../images/badges/license.svg)](../LICENSE)
+[![SSRN Preprints](../images/badges/ssrn.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640758)
+[![Complexity Proof](../images/badges/complexity.svg)](Formal%20Proof%20of%20%27Living%20Expression%27%20and%20%27Self-Consistent%20Computability%27%20in%20Open%20Complex%20Giant%20Systems.pdf)
+[![Empirical Baseline](../images/badges/empirical.svg)](Value%20Chain%20Physics%20——%20Formal%20Proof%20of%20Open%20Complex%20Giant%20Systems%20and%20Full-Domain%20Computability%20Based%20on%20Non-IID%20Dynamics.pdf)
+[![Industrial Scale](../images/badges/scale.svg)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
+[![Invention Patents](../images/badges/patents.svg)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
+[![Open Benchmark](../images/badges/benchmark.svg)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
+[![Formal Proofs](../images/badges/formal-proofs.svg)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification)
+[![Interactive Sandbox](../images/badges/interactive.svg)](https://gritmeng.github.io/Value-Chain-Physics/map/)
 
 **官方门户 / Official Portal：** [https://gritmeng.github.io/Value-Chain-Physics/](https://gritmeng.github.io/Value-Chain-Physics/) · [**English Portal (`/en/`)**](https://gritmeng.github.io/Value-Chain-Physics/en/)  
 **跨学科同构对照库 / Cross-Domain Map：** [https://gritmeng.github.io/systems-cross-domain-map/](https://gritmeng.github.io/systems-cross-domain-map/)（哲学·宗教·科学 × 60 条系统与复杂性科学规律 · 455 条核验原典）  

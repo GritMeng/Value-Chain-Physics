@@ -39,10 +39,10 @@
 
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/dark.css">
+  <link rel="stylesheet" href="../vendor/docsify/dark.css">
   
-  <!-- KaTeX CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <!-- KaTeX CSS (self-hosted, zero external CDN) -->
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   
   <style>
     :root {
@@ -282,7 +282,7 @@
               var kind = /\.[a-z0-9]+$/i.test(clean) ? 'blob' : 'tree';
               return 'href="https://github.com/GritMeng/Value-Chain-Physics/' + kind + '/main/' + clean + '" target="_blank" rel="noopener"';
             });
-            html = html.replace(/href="#\/?(?:\.\.\/)*(LICENSE|CITATION\.cff|GritMeng_Research_Outputs\.bib)"/gi, 'href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/$1" target="_blank" rel="noopener"');
+            html = html.replace(/href="#\/?(?:\.\.\/)*(LICENSE|CITATION\.cff|GritMeng_Research_Outputs\.bib)"/gi, 'href="https://gritmeng.github.io/Value-Chain-Physics/$1" target="_blank" rel="noopener"');
             html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|xlsx|zip|html|mp4|mp3|gif|png))"/gi, 'href="$1" target="_blank" rel="noopener"');
             // Wrap all <table> elements in a responsive container and force notranslate
             return html.replace(/<table>/g, '<div class="table-container notranslate" translate="no"><table>')
@@ -301,17 +301,17 @@
     }
   </script>
   
-  <!-- Docsify v4 -->
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <!-- Docsify v4 (self-hosted, zero external CDN) -->
+  <script src="../vendor/docsify/docsify.min.js"></script>
   
-  <!-- KaTeX (LaTeX engine) -->
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- KaTeX (LaTeX engine, self-hosted) -->
+  <script src="../vendor/katex/katex.min.js"></script>
   
-  <!-- docsify-latex 核心集成插件 -->
-  <script src="https://cdn.jsdelivr.net/npm/docsify-latex@0"></script>
+  <!-- docsify-latex 核心集成插件 (self-hosted) -->
+  <script src="../vendor/docsify-latex/docsify-latex.min.js"></script>
   
-  <!-- Docsify 搜索插件 -->
-  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <!-- Docsify 搜索插件 (self-hosted) -->
+  <script src="../vendor/docsify/search.min.js"></script>
 
 </body>
 </html>

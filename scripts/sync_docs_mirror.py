@@ -49,6 +49,8 @@ def transform_for_docs_html(txt: str) -> str:
     out = out.replace('href="docs/', 'href="')
     for ch in CHANNEL_DIRS:
         out = out.replace(f'href="{ch}/', f'href="../{ch}/')
+    out = out.replace('href="vendor/', 'href="../vendor/')
+    out = out.replace('src="vendor/', 'src="../vendor/')
     return out
 
 
