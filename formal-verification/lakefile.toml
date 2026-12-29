@@ -1,0 +1,7 @@
+name = "VCPVerify"
+version = "0.1.0"
+defaultTargets = ["VCPVerify"]
+
+[[lean_lib]]
+name = "VCPVerify"
+

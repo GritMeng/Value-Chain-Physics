@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从线性与 MECE 到系统科学：S&amp;OP、主计划与执行计划的范式革新（离线交互演示）</title>
+  <style>
+    :root {
+      --bg: #f7f9fc; --card: #ffffff; --soft: #f1f5f9; --border: #cbd5e1;
+      --navy: #0e3a63; --ink: #0f172a; --muted: #475569;
+      --ok: #0f766e; --ok-br: #10b981; --ok-bg: #ecfdf5;
+      --warn: #b45309; --warn-br: #f59e0b; --warn-bg: #fffbeb;
+      --err: #be123c; --err-br: #e11d48; --err-bg: #fff1f2;
+      --blue: #1d4ed8; --blue-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: var(--bg); color: var(--ink); font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: var(--blue-bg); border: 1px solid #bfdbfe; border-radius: 999px; padding: 3px 10px; }
+    .header h1 { margin: 7px 0 3px; font-size: 21px; color: var(--navy); }
+    .header p { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { font-family: inherit; cursor: pointer; border-radius: 9px; font-size: 13px; font-weight: 700; padding: 8px 13px; border: 1px solid var(--border); background: var(--card); color: var(--ink); transition: all 0.2s; }
+    button:hover { opacity: 0.88; }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .controls { display: grid; grid-template-columns: 3fr 1.25fr; gap: 12px; }
+    @media (max-width: 1020px) { .controls, .stage, .kpi-grid, .act5-grid { grid-template-columns: 1fr !important; } }
+    .act-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+    .act-btn { text-align: left; padding: 10px 10px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--card); display: flex; flex-direction: column; gap: 2px; }
+    .act-btn.active { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); background: var(--blue-bg); }
+    .act-k { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .act-t { font-size: 13px; color: var(--ink); font-weight: 700; }
+    .act-s { font-size: 11px; color: var(--muted); font-weight: 400; }
+    .mover-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 11px; padding: 10px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
+    .mover-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .mover-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .stage { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; }
+    .act5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .panel-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .pill { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--border); white-space: nowrap; }
+    .pill-ok { color: var(--ok); border-color: var(--ok-br); background: var(--ok-bg); }
+    .pill-blue { color: var(--blue); border-color: var(--blue); background: var(--blue-bg); }
+    .pill-err { color: var(--err); border-color: var(--err-br); background: var(--err-bg); }
+    .pill-warn { color: var(--warn); border-color: var(--warn-br); background: var(--warn-bg); }
+    .callout { border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.55; border: 1.5px solid var(--border); background: var(--bg); font-weight: 600; }
+    .gantt-box { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .day-hdr { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .cutoff { position: absolute; top: 36px; bottom: 40px; left: 75%; border-left: 2.5px dashed var(--err-br); pointer-events: none; z-index: 5; }
+    .cutoff span { position: absolute; top: -2px; transform: translateX(-50%); background: var(--err-br); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .track-row { display: flex; flex-direction: column; gap: 4px; }
+    .track-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .track-lane { position: relative; height: 36px; background: var(--card); border: 1px solid #e2e8f0; border-radius: 8px; }
+    .win-band { position: absolute; top: 1px; bottom: 1px; left: 0.3%; width: 49.4%; background: var(--blue-bg); border: 1.5px dashed var(--blue); border-radius: 6px; pointer-events: none; z-index: 1; }
+    .due-pin { position: absolute; top: 4px; bottom: 4px; left: 50.8%; width: 23.4%; background: var(--ok-bg); border: 1px solid var(--ok-br); color: var(--ok); border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 1; }
+    .gantt-blk { position: absolute; top: 3px; bottom: 3px; width: 23.5%; border-radius: 6px; border: 2px solid var(--ok-br); background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 2; transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s, border-color 0.35s, color 0.35s; }
+    .sum-box { background: var(--bg); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 8px 6px; }
+    .tile-k { font-size: 12px; color: var(--muted); }
+    .tile-v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .kpi-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.35s; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; }
+    .bar-bg { height: 9px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--border); }
+    th { background: var(--soft); color: var(--navy); font-weight: 700; }
+    .diag-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fecdd3; background: var(--err-bg); font-size: 13px; }
+    .diag-tag { background: #fff; border: 1.5px solid var(--err-br); color: var(--err); font-weight: 700; padding: 3px 10px; border-radius: 8px; white-space: nowrap; }
+    .paradigm-row { display: grid; grid-template-columns: 140px 1fr 40px 1.05fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .p-dim { background: var(--blue-bg); border: 1.5px solid var(--navy); color: var(--navy); font-weight: 700; border-radius: 10px; padding: 16px 10px; text-align: center; font-size: 15px; }
+    .p-old { background: #fff7f8; border: 1.5px solid #fda4af; color: var(--ink); border-radius: 10px; padding: 16px 14px; font-size: 14px; }
+    .p-arr { text-align: center; font-size: 22px; font-weight: 700; color: var(--ok-br); }
+    .p-new { background: var(--ok-bg); border: 2px solid var(--ok-br); color: var(--navy); font-weight: 700; border-radius: 10px; padding: 16px 14px; font-size: 14px; }
+    .paradigm-banner { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; border-left: 8px solid var(--ok-br); text-align: center; }
+    .paradigm-banner h2 { margin: 8px 0 6px; font-size: 22px; }
+    .paradigm-banner p { margin: 0; font-size: 14px; color: #cbd5e1; }
+    .hidden { display: none !important; }
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    @keyframes shakeNode { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+    @keyframes pulseRing { 0% { r: 22; opacity: 0.85; stroke-width: 3; } 100% { r: 46; opacity: 0; stroke-width: 0.5; } }
+    .edge-shock { stroke-dasharray: 8 6; animation: dashFlow 0.55s linear infinite; }
+    .edge-calm { stroke-dasharray: 5 5; animation: dashFlow 2.2s linear infinite; }
+    .node-oscillate { animation: shakeNode 0.48s ease-in-out 2; }
+    .shock-ring { animation: pulseRing 1.2s ease-out infinite; }
+  </style>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="树状可积分系统 vs 高共用强耦合网络 · 六步推演交互演示"/>
+<meta property="og:description" content="3 笔需求 × 300 套共用料 × 3 期资源：直观对比线性拆解失灵与两阶段正交解耦。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/3d/tree-vs-coupled.html"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/spatio_temporal_3d_loop.gif"/>
+
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <span class="tag">S&amp;OP（月） · 主计划（周） · 执行计划（天）通用（离线免联网版）</span>
+        <h1>从“线性与 MECE”升维到“系统科学”：高共用耦合网与范式革新</h1>
+        <p>3 笔跨配置需求（需求 1 优先级最高） · 300 套共用物料 · 3 期共用资源（每期 = 天/周/月） · 第 4 期交付截线：高优需求交期不动，只在最早最晚窗内挪动共用物料和资源。</p>
+      </div>
+      <div class="btn-row">
+        <button id="btnAuto" class="btn-primary">自动播放六步动画</button>
+        <button id="btnReset">回到第一步</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="act-grid">
+        <button class="act-btn active" data-act="1"><span class="act-k">第一步</span><span class="act-t">少品种树</span><span class="act-s">线性与 MECE 成立</span></button>
+        <button class="act-btn" data-act="2"><span class="act-k">第二步</span><span class="act-t">高共用网</span><span class="act-s">高优放最晚第3期</span></button>
+        <button class="act-btn" data-act="3"><span class="act-k">第三步</span><span class="act-t">高优挪料</span><span class="act-s">抢占最早第2期</span></button>
+        <button class="act-btn" data-act="4"><span class="act-k">第四步</span><span class="act-t">不可积分</span><span class="act-s">三层计划同账对账</span></button>
+        <button class="act-btn" data-act="5"><span class="act-k">第五步</span><span class="act-t">升维系统科学</span><span class="act-s">MECE失效→整网愈合</span></button>
+        <button class="act-btn" data-act="6"><span class="act-k">第六步</span><span class="act-t">范式革新</span><span class="act-s">四维底层切换</span></button>
+      </div>
+      <div class="mover-card">
+        <div class="mover-top"><span>手动试拨：高优需求 1 的共用料/资源</span><span style="color:var(--ok);">交期第 4 期不动</span></div>
+        <div class="mover-btns">
+          <button id="btnD3" class="btn-primary">最晚第 3 期（顺序 A）</button>
+          <button id="btnD2">最早第 2 期（高优抢占）</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);">需求 1 优先级最高，老办法先占最早第 2 期；在窗内挪动共用料/资源直接撞乱其他需求。</div>
+      </div>
+    </div>
+
+    <!-- ACTS 1..4 MAIN STAGE -->
+    <div id="stage14" class="stage">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="topoTitle" class="panel-title">第一步 · 少品种树状独立：窗内挪料互不影响，线性与 MECE 成立</h2>
+            <p id="topoSub" class="panel-sub">各自用各自的物料和资源，互相独立</p>
+          </div>
+          <span id="topoPill" class="pill pill-ok">互相独立 · 线性可加总</span>
+        </div>
+
+        <svg id="svg" viewBox="0 0 640 344" style="width:100%;height:auto;display:block;user-select:none;">
+          <defs>
+            <marker id="arCalm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" /></marker>
+            <marker id="arOk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+            <marker id="arErr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" /></marker>
+          </defs>
+          <text x="14" y="20" font-size="12" font-weight="600" fill="#64748b">三笔需求（S&amp;OP 预测、主计划或执行实单通用；每笔均绑着交期、库存、成本几笔账）</text>
+          <text id="midLbl" x="14" y="186" font-size="12" font-weight="600" fill="#64748b">各自料和资源</text>
+          <text x="14" y="334" font-size="12" font-weight="600" fill="#64748b">各自专属配套料</text>
+          <g id="gEdges"></g><g id="gPulses"></g>
+
+          <g transform="translate(105,88)">
+            <rect x="-88" y="-44" width="176" height="88" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2" />
+            <rect x="28" y="-53" width="56" height="18" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+            <text x="56" y="-40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">优先级高</text>
+            <text x="0" y="-20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">需求 1 · 配置 A</text>
+            <text x="0" y="-2" text-anchor="middle" font-size="12" fill="#475569">100 套 · 交期第 4 期不变</text>
+            <text id="sO1" x="0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">用料/资源在第 3 期 · 窗内合规</text>
+            <text x="0" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">自己交期和几项指标没动</text>
+          </g>
+          <g transform="translate(320,88)">
+            <circle id="rO2" cx="0" cy="0" r="24" fill="none" stroke="#e11d48" opacity="0" />
+            <rect id="bO2" x="-88" y="-44" width="176" height="88" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2" />
+            <text x="0" y="-20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">需求 2 · 配置 B（急需）</text>
+            <text x="0" y="-2" text-anchor="middle" font-size="12" fill="#475569">100 套 · 交期第 2 期（次优）</text>
+            <text id="sO2" x="0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">排在第 2 期 · 准时齐套</text>
+            <text id="dO2" x="0" y="34" text-anchor="middle" font-size="12" fill="#475569">延误 0 期 · 压仓 0 万</text>
+          </g>
+          <g transform="translate(535,88)">
+            <circle id="rO3" cx="0" cy="0" r="24" fill="none" stroke="#e11d48" opacity="0" />
+            <rect id="bO3" x="-88" y="-44" width="176" height="88" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2" />
+            <text x="0" y="-20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">需求 3 · 配置 A（赶截期）</text>
+            <text x="0" y="-2" text-anchor="middle" font-size="12" fill="#475569">100 套 · 第 4 期交付截线</text>
+            <text id="sO3" x="0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">排在第 4 期 · 准时赶截期</text>
+            <text id="dO3" x="0" y="34" text-anchor="middle" font-size="12" fill="#475569">延误 0 期 · 加急 0 万</text>
+          </g>
+          <g id="gMid"></g>
+          <g transform="translate(105,300)">
+            <rect x="-78" y="-17" width="156" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="0" y="3" text-anchor="middle" font-size="12" fill="#475569">配置 A 专属料（100 套）</text>
+          </g>
+          <g transform="translate(320,300)">
+            <rect id="bPB" x="-80" y="-17" width="160" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+            <text id="tPB" x="0" y="3" text-anchor="middle" font-size="12" fill="#475569">配置 B 专属料（6 万在库）</text>
+          </g>
+          <g transform="translate(535,300)">
+            <rect id="bPA3" x="-80" y="-17" width="160" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+            <text id="tPA3" x="0" y="3" text-anchor="middle" font-size="12" fill="#475569">配置 A 专属料（6 万在库）</text>
+          </g>
+        </svg>
+
+        <div id="callout" class="callout"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">各节点最早最晚窗与排产变化</h2>
+            <p id="rpSub" class="panel-sub">三条独立树各跑各的料和资源 · 每期可为天/周/月</p>
+          </div>
+          <span id="rpPill" class="pill" style="background:var(--soft);color:var(--muted);">各自用料和资源，互不干扰</span>
+        </div>
+
+        <div class="gantt-box">
+          <div class="day-hdr"><div>第 2 天/周/月</div><div>第 3 天/周/月</div><div>第 4 天/周/月</div><div style="color:var(--err);">第 5 天/周/月</div></div>
+          <div class="cutoff"><span>需求 3 交付截线</span></div>
+
+          <div class="track-row">
+            <div class="track-meta"><span style="color:var(--warn);">高优需求 1（料/资源窗：最早第 2 期 ～ 最晚第 3 期）</span><span id="gT1" style="color:var(--ok);">用料/资源第 3 期 · 交期第 4 期不动</span></div>
+            <div class="track-lane"><div class="win-band"></div><div class="due-pin">交期第 4 期不动</div><div id="gB1" class="gantt-blk" style="left:25.8%;">料/资源 · 第 3 期</div></div>
+          </div>
+          <div class="track-row">
+            <div class="track-meta"><span>次优需求 2（配置 B · 交期第 2 期）</span><span id="gT2" style="color:var(--ok);">第 2 期 · 准时</span></div>
+            <div class="track-lane"><div id="gB2" class="gantt-blk" style="left:0.8%;">需求 2 · 准时</div></div>
+          </div>
+          <div class="track-row">
+            <div class="track-meta"><span>需求 3（配置 A · 第 4 期交付截线）</span><span id="gT3" style="color:var(--ok);">第 4 期 · 赶截期</span></div>
+            <div class="track-lane"><div id="gB3" class="gantt-blk" style="left:50.8%;">需求 3 · 赶截期</div></div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:var(--muted);font-weight:700;">资源换产</span>
+            <span id="chSeq" style="font-weight:700;color:var(--ok);">三套资源各自独立 · 不用换产</span>
+          </div>
+        </div>
+
+        <div id="sumBox" class="sum-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:700;">三笔需求合在一起看总账</span>
+            <span id="igPill" class="pill pill-ok">按每个面都能加总</span>
+          </div>
+          <div class="tiles">
+            <div class="tile"><div class="tile-k">总延误</div><div id="sumDelay" class="tile-v" style="color:var(--ok);">0 期</div></div>
+            <div class="tile"><div class="tile-k">压仓呆滞</div><div id="sumIdle" class="tile-v" style="color:var(--ok);">0 万</div></div>
+            <div class="tile"><div class="tile-k">多花成本</div><div id="sumCost" class="tile-v" style="color:var(--ok);">0 万</div></div>
+          </div>
+          <div id="eqTxt" style="font-size:12px;font-weight:700;color:var(--ok);border-top:1px solid var(--border);padding-top:7px;">
+            高优需求 1 料/资源在窗内挪动，另外两笔需求不受影响，按面可加总
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTS 1..3 KPI CARDS -->
+    <div id="kpiGrid" class="kpi-grid">
+      <div id="card1" class="kpi-card" style="border-color:var(--ok-br);">
+        <div class="panel-head"><span style="font-weight:700;">需求 1 的几笔账（高优 · 配置 A）</span><span class="pill pill-ok">自己指标全没动</span></div>
+        <div class="bar-row"><div class="bar-meta"><span>交期延误</span><strong style="color:var(--ok);">0 期</strong></div><div class="bar-bg"><div class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>配套料压仓呆滞</span><strong style="color:var(--ok);">0 万</strong></div><div class="bar-bg"><div class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>违约 / 换产 / 加急损失</span><strong style="color:var(--ok);">0 万</strong></div><div class="bar-bg"><div class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+      </div>
+      <div id="card2" class="kpi-card">
+        <div class="panel-head"><span style="font-weight:700;">需求 2 的几笔账（次优 · 配置 B）</span><span id="pCard2" class="pill pill-ok">准时齐套</span></div>
+        <div class="bar-row"><div class="bar-meta"><span>交期延误</span><strong id="v2d">0 期</strong></div><div class="bar-bg"><div id="f2d" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>配套料压仓（配置 B 专属料）</span><strong id="v2i">0 万</strong></div><div class="bar-bg"><div id="f2i" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>违约 + 跨配置换产损失</span><strong id="v2c">0 万</strong></div><div class="bar-bg"><div id="f2c" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+      </div>
+      <div id="card3" class="kpi-card">
+        <div class="panel-head"><span style="font-weight:700;">需求 3 的几笔账（赶截期）</span><span id="pCard3" class="pill pill-ok">准时赶截期</span></div>
+        <div class="bar-row"><div class="bar-meta"><span>交期延误</span><strong id="v3d">0 期</strong></div><div class="bar-bg"><div id="f3d" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>配套料压仓（配置 A 专属料）</span><strong id="v3i">0 万</strong></div><div class="bar-bg"><div id="f3i" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>错过截期加急履约多花</span><strong id="v3c">0 万</strong></div><div class="bar-bg"><div id="f3c" class="bar-fill" style="width:4%;background:var(--ok-br);"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ACT 4 PROOF TABLE -->
+    <div id="proofCard" class="panel hidden" style="border-color:var(--navy);">
+      <div class="panel-head">
+        <h3 class="panel-title" style="color:var(--navy);">S&amp;OP（月）/ 主计划（周）/ 执行计划（天）通用：同样 300 套共用料、3 期共用资源，只挪高优占位对账</h3>
+        <span class="pill pill-blue">下一步：点第五步看为何线性与 MECE 失效 →</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>对账项</th><th>第一步 · 少品种树状独立</th><th>占位 A（高优共用料放最晚第 3 期）</th><th style="color:var(--err);">占位 B（高优共用料挪最早第 2 期）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>高优需求 1</strong></td><td style="color:var(--ok);">窗内挪动料/资源，交期第 4 期不变</td><td style="color:var(--ok);">共用料在第 3 期，交期第 4 期不变</td><td style="color:var(--ok);">高优挪占第 2 期，交期第 4 期照样不变</td></tr>
+          <tr><td><strong>需求 2 和 3</strong></td><td style="color:var(--ok);">料和资源互相独立，完全不受影响</td><td style="color:var(--ok);">需求 2 准时 · 需求 3 连产赶截期</td><td style="color:var(--err);font-weight:700;">需求 2 延误 1 期 · 需求 3 错期掉到第 5 期</td></tr>
+          <tr><td><strong>全厂总账</strong></td><td style="color:var(--ok);font-weight:700;">0 期延误 · 0 压仓 · 0 额外花销</td><td style="color:var(--ok);font-weight:700;">0 期延误 · 0 压仓 · 0 额外花销</td><td style="color:var(--err);font-weight:700;">+2 期延误 · 12 万压仓 · 多花 11.5 万真金白银</td></tr>
+          <tr><td><strong>背后的道理</strong></td><td style="color:var(--muted);">各分支相互独立，按面线性可积分</td><td style="color:var(--navy);font-weight:700;">先算清各节点窗、再整体协同排产</td><td style="color:var(--err);font-weight:700;">高优抢最早撞乱他点，整体不再可积分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ACT 5: MECE BREAK -> SYSTEMS SCIENCE LIVE HEAL -->
+    <div id="stageAct5" class="act5-grid hidden">
+      <div class="panel" style="border-color:var(--err-br);">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">旧管理方法：线性加总 + MECE 切块分治</h2>
+            <p class="panel-sub">MECE 依赖“相互独立、互不重叠”，高共用节点直接穿透每一道切口</p>
+          </div>
+          <span class="pill pill-err">高共用网 · 物理失效</span>
+        </div>
+        <svg viewBox="0 0 600 260" style="width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:11px;">
+          <path d="M 105 78 C 105 118, 195 118, 205 148" fill="none" stroke="#e11d48" stroke-width="2.4" class="edge-shock"/>
+          <path d="M 140 78 C 215 122, 345 115, 375 148" fill="none" stroke="#e11d48" stroke-width="2.4" class="edge-shock"/>
+          <path d="M 235 148 C 255 118, 285 118, 295 78" fill="none" stroke="#e11d48" stroke-width="2.4" class="edge-shock"/>
+          <path d="M 385 148 C 355 118, 325 118, 315 78" fill="none" stroke="#e11d48" stroke-width="2.4" class="edge-shock"/>
+          <path d="M 425 148 C 455 118, 485 118, 495 78" fill="none" stroke="#e11d48" stroke-width="2.4" class="edge-shock"/>
+          <circle cx="215" cy="176" r="24" fill="none" stroke="#e11d48" class="shock-ring"/>
+          <circle cx="395" cy="176" r="24" fill="none" stroke="#e11d48" class="shock-ring"/>
+          <line x1="215" y1="18" x2="215" y2="218" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 5"/>
+          <line x1="395" y1="18" x2="395" y2="218" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 5"/>
+          <rect x="167" y="8" width="96" height="20" rx="8" fill="#e11d48"/><text x="215" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MECE 切分线</text>
+          <rect x="347" y="8" width="96" height="20" rx="8" fill="#e11d48"/><text x="395" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MECE 切分线</text>
+          <rect x="32" y="34" width="146" height="44" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="105" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">需求 1 · 高优</text><text x="105" y="70" text-anchor="middle" font-size="11" fill="#0f766e">交期第 4 期不动</text>
+          <rect x="227" y="34" width="146" height="44" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="300" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">需求 2 · 延误 1 期</text><text x="300" y="70" text-anchor="middle" font-size="11" fill="#be123c">压仓 6 万 · 换产 3.5 万</text>
+          <rect x="422" y="34" width="146" height="44" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="495" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">需求 3 · 错过截期</text><text x="495" y="70" text-anchor="middle" font-size="11" fill="#be123c">压仓 6 万 · 加急 8 万</text>
+          <rect x="128" y="148" width="174" height="52" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2.4"/><text x="215" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">共用物料（跨配置）</text><text x="215" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">被 MECE 切线硬穿过</text>
+          <rect x="308" y="148" width="174" height="52" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2.4"/><text x="395" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">共用资源（跨配置）</text><text x="395" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">被 MECE 切线硬穿过</text>
+          <rect x="38" y="218" width="524" height="32" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6"/>
+          <text x="300" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#be123c">共用节点穿透边界：MECE 赖以成立的“相互独立”在物理上已不存在</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="diag-item"><span class="diag-tag">拆部门考核</span><span>销售冲量、制造保效率、采购降库存，拿独立切块硬管同一张耦合网</span></div>
+          <div class="diag-item"><span class="diag-tag">高优抢最早</span><span>按老习惯给高优占最早料和产能，局部没动却撞崩其他需求交期与成本</span></div>
+          <div class="diag-item"><span class="diag-tag">越切越失控</span><span>月度 S&amp;OP、周度主计划、日度执行计划各算各的，全靠人工天天救火</span></div>
+        </div>
+      </div>
+
+      <div id="sysPanel" class="panel" style="border-color:var(--ok-br);">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" style="color:var(--navy);">新管理方法：系统科学 · 整体耦合与窗内协同</h2>
+            <p class="panel-sub">不再硬切共用节点，把整张网看作一个整体，在 [最早, 最晚] 窗内协同排产</p>
+          </div>
+          <button id="btnHealToggle" class="btn-ok">点此看系统科学回调愈合</button>
+        </div>
+        <div class="gantt-box" style="border-color:var(--navy);">
+          <div class="day-hdr"><div>第 2 天/周/月</div><div>第 3 天/周/月</div><div>第 4 天/周/月</div><div style="color:var(--err);">第 5 天/周/月</div></div>
+          <div class="cutoff"><span>需求 3 交付截线</span></div>
+          <div class="track-row">
+            <div class="track-meta"><span style="color:var(--warn);">高优需求 1（窗：最早第 2 期 ～ 最晚第 3 期）</span><span id="hT1" style="color:var(--ok);">窗内放回第 3 期 · 交期第 4 期不动</span></div>
+            <div class="track-lane"><div class="win-band"></div><div class="due-pin">交期第 4 期不动</div><div id="hB1" class="gantt-blk" style="left:25.8%;">料/资源 · 第 3 期</div></div>
+          </div>
+          <div class="track-row">
+            <div class="track-meta"><span>次优需求 2（配置 B · 交期第 2 期）</span><span id="hT2" style="color:var(--ok);">回到第 2 期 · 准时齐套</span></div>
+            <div class="track-lane"><div id="hB2" class="gantt-blk" style="left:0.8%;">需求 2 · 准时</div></div>
+          </div>
+          <div class="track-row">
+            <div class="track-meta"><span>需求 3（配置 A · 第 4 期交付截线）</span><span id="hT3" style="color:var(--ok);">回到第 4 期 · 赶上截期</span></div>
+            <div class="track-lane"><div id="hB3" class="gantt-blk" style="left:50.8%;">需求 3 · 赶截期</div></div>
+          </div>
+        </div>
+        <div id="healBox" class="sum-box" style="background:var(--ok-bg);border-color:var(--ok-br);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:700;">系统科学整网实时总账</span>
+            <span id="hPill" class="pill pill-ok">整网瞬间愈合 · 全盘 0 损失</span>
+          </div>
+          <div class="tiles">
+            <div class="tile"><div class="tile-k">全盘总延误</div><div id="hDelay" class="tile-v" style="color:var(--ok);">0 期</div></div>
+            <div class="tile"><div class="tile-k">配套料压仓</div><div id="hIdle" class="tile-v" style="color:var(--ok);">0 万</div></div>
+            <div class="tile"><div class="tile-k">额外真金损失</div><div id="hCost" class="tile-v" style="color:var(--ok);">0 万</div></div>
+          </div>
+          <div id="hNote" style="font-size:13px;font-weight:700;color:var(--ok);text-align:center;">
+            高优需求 1 交期 100% 保住，需求 2 与需求 3 同步归零，系统科学实现全盘同向共赢
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 6: PARADIGM SHIFT -->
+    <div id="stageAct6" class="panel hidden" style="border-color:var(--navy);">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" style="color:var(--navy);font-size:18px;">第六步 · 从 S&amp;OP 到执行计划：底层正在经历一场范式革新</h2>
+          <p class="panel-sub">过去六十年沿着线性拆分的路已经走到边界，四条底层切换同步发生</p>
+        </div>
+        <span class="pill pill-ok">四维范式切换</span>
+      </div>
+      <div>
+        <div class="paradigm-row">
+          <div class="p-dim">底层结构</div>
+          <div class="p-old">少品种大批量 · 近似独立的树 · 各指标按面线性可积分</div>
+          <div class="p-arr">→</div>
+          <div class="p-new">多品种跨配置高共用耦合网 · 整体指标强依赖占位与排产顺序</div>
+        </div>
+        <div class="paradigm-row">
+          <div class="p-dim">管理方法</div>
+          <div class="p-old">MECE 切块分治 · 按部门和产品拆开考核、局部最优相加</div>
+          <div class="p-arr">→</div>
+          <div class="p-new">系统科学一盘棋 · 不切共用节点 · 算清全网各节点 [最早, 最晚] 窗</div>
+        </div>
+        <div class="paradigm-row">
+          <div class="p-dim">排产机理</div>
+          <div class="p-old">高优需求抢占最早料和产能 · 撞乱他点 · 陷入零和拉扯</div>
+          <div class="p-arr">→</div>
+          <div class="p-new">高优交期硬锁底线 · 窗内挪动共用物料与资源不碰他点 · 同向共赢</div>
+        </div>
+        <div class="paradigm-row" style="margin-bottom:4px;">
+          <div class="p-dim">适用跨度</div>
+          <div class="p-old">月度 S&amp;OP、周度主计划、日度执行计划各算各的、层层脱节</div>
+          <div class="p-arr">→</div>
+          <div class="p-new">按月 S&amp;OP、按周主计划、按天执行计划贯通同一套底层规律</div>
+        </div>
+      </div>
+      <div class="paradigm-banner">
+        <span class="pill" style="background:var(--ok);border-color:var(--ok-br);color:#fff;">终局定性 · 范式革新</span>
+        <h2>从“线性加总与 MECE 切块”，升维到“系统科学整体协同”</h2>
+        <p>高共用网络改变了底层结构。按月 S&amp;OP、按周主计划、按天执行计划的贯通，正是一场真正的范式革新。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const st = { act: 1, o1: 3, healed: true, timer: null };
+    const meta = {
+      1: ['第一步 · 少品种树状独立：窗内挪料互不影响，线性与 MECE 成立', '任何需求都能算出各节点料和资源的最早、最晚时间，互相独立时窗内挪动互不影响', '互相独立 · 线性可加总', 'pill-ok',
+          '对任何需求都能算出各节点料和资源的最早、最晚时间。互相独立时在窗内挪动互不牵连，线性加总与 MECE 成立。'],
+      2: ['第二步 · 多品种跨配置高共用：高优共用料放最晚第 3 期（顺序 A）', '3 笔需求、300 套共用物料、3 期共用资源不变，换成跨配置共用物料和共用资源', '跨配置高共用 · 顺序 A', 'pill-blue',
+          '需求 1 优先级最高、交期在第 4 期。共用后把它的料和资源放在最晚第 3 期（顺序 A），全准时、零压仓。'],
+      3: ['第三步 · 需求 1 优先级高，窗内挪占最早第 2 期，撞乱其他需求', '高优需求 1 第 4 期交期不变，仅在最早最晚窗内把共用料和资源挪占到第 2 期，撞乱需求 2 和需求 3', '高优交期不动 · 撞乱其他需求', 'pill-err',
+          '需求 1 优先级最高、交期不动，仅在最早最晚窗内把共用物料和资源挪占到第 2 期，就把需求 2 撞延误，又把需求 3 挤过截期。'],
+      4: ['第四步 · S&OP、主计划、执行计划通用：只挪占位，整体不可积分', '无论按月 S&OP、按周主计划还是按天执行计划，只因高优共用资源占位不同，总账差出 2 期延误和 11.5 万亏空', '占位不同结果不同 · 不可积分', 'pill-err',
+          '无论月度 S&OP、周度主计划还是日度执行计划，高优在窗内挪动共用资源都会牵动全网，整体不再可积分。']
+    };
+    function el(tag, attrs) { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; }
+    function drawMid() {
+      const gE = document.getElementById('gEdges'), gP = document.getElementById('gPulses'), gM = document.getElementById('gMid');
+      gE.innerHTML = ''; gP.innerHTML = ''; gM.innerHTML = '';
+      const coupled = st.act !== 1, shock = coupled && st.o1 === 2;
+      document.getElementById('midLbl').textContent = coupled ? '共用料和资源' : '各自料和资源';
+      if (!coupled) {
+        [[105,'独享物料 A + 资源 1','各跑各的 · 先进先出'], [320,'独享物料 B + 资源 2','各跑各的 · 先进先出'], [535,'独享物料 A2 + 资源 3','各跑各的 · 先进先出']].forEach(([x,t,s]) => {
+          const g = el('g', { transform: `translate(${x},222)` });
+          g.appendChild(el('rect', { x:-84, y:-24, width:168, height:48, rx:10, fill:'#fff', stroke:'#10b981', 'stroke-width':1.8 }));
+          const t1 = el('text', { x:0, y:-4, 'text-anchor':'middle', 'font-size':12, 'font-weight':700, fill:'#0f172a' }); t1.textContent = t;
+          const t2 = el('text', { x:0, y:14, 'text-anchor':'middle', 'font-size':12, fill:'#0f766e' }); t2.textContent = s;
+          g.appendChild(t1); g.appendChild(t2); gM.appendChild(g);
+          gE.appendChild(el('path', { d:`M ${x} 132 L ${x} 196`, fill:'none', stroke:'#10b981', 'stroke-width':2.2, class:'edge-calm', 'marker-end':'url(#arOk)' }));
+          gE.appendChild(el('path', { d:`M ${x} 246 L ${x} 280`, fill:'none', stroke:'#cbd5e1', 'stroke-width':1.5 }));
+        });
+      } else {
+        [[215,'共用物料（配置 A / B 共用）', shock ? '第2期料被高优挪占 · 需求2断料' : '第 2 / 3 / 4 期各到 100 套'],
+         [425,'共用资源（配置 A / B 共用）', shock ? 'A→B→A 换产两次挤过截期' : 'B→A→A 同配置连产省换产']].forEach(([x,t,s]) => {
+          const g = el('g', { transform:`translate(${x},222)` });
+          g.appendChild(el('rect', { x:-98, y:-28, width:196, height:56, rx:12, fill: shock ? '#fff1f2' : '#eff6ff', stroke: shock ? '#e11d48' : '#1d4ed8', 'stroke-width': shock ? 2.6 : 2 }));
+          const t1 = el('text', { x:0, y:-6, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill: shock ? '#be123c' : '#0e3a63' }); t1.textContent = t;
+          const t2 = el('text', { x:0, y:14, 'text-anchor':'middle', 'font-size':11.5, fill: shock ? '#be123c' : '#475569' }); t2.textContent = s;
+          g.appendChild(t1); g.appendChild(t2); gM.appendChild(g);
+        });
+        const paths = [['M 105 132 C 105 166, 185 166, 195 194', shock, 0],['M 145 132 C 215 169, 360 164, 390 194', shock, 0],['M 235 194 C 255 166, 300 166, 310 132', shock, 0.35],['M 405 194 C 375 166, 340 166, 330 132', shock, 0.35],['M 260 194 C 350 159, 480 164, 515 132', false, 0],['M 455 194 C 485 166, 525 166, 535 132', shock, 0.7]];
+        paths.forEach(([d, isS, delay]) => {
+          gE.appendChild(el('path', { d, fill:'none', stroke: isS ? '#e11d48' : '#64748b', 'stroke-width': isS ? 2.8 : 1.7, class: isS ? 'edge-shock' : 'edge-calm', 'marker-end': isS ? 'url(#arErr)' : 'url(#arCalm)' }));
+          if (isS) { const c = el('circle', { r:5.5, fill:'#e11d48' }); c.appendChild(el('animateMotion', { dur:'1.15s', begin:`${delay}s`, repeatCount:'indefinite', path:d })); gP.appendChild(c); }
+        });
+        [105,320,535].forEach((x, idx) => { const w = shock && idx > 0; gE.appendChild(el('path', { d:`M ${x} 280 L ${x} 254`, fill:'none', stroke: w ? '#f59e0b' : '#cbd5e1', 'stroke-width': w ? 2 : 1.3, 'stroke-dasharray': w ? '4 3' : '' })); });
+      }
+    }
+    function shake(id) { const n = document.getElementById(id); n.classList.remove('node-oscillate'); void n.offsetWidth; n.classList.add('node-oscillate'); }
+    function setBlk(id, left, txt, err) {
+      const b = document.getElementById(id); b.style.left = left; b.textContent = txt;
+      b.style.background = err ? 'var(--err-bg)' : 'var(--ok-bg)'; b.style.borderColor = err ? 'var(--err-br)' : 'var(--ok-br)'; b.style.color = err ? 'var(--err)' : 'var(--ok)';
+    }
+    function renderAct5() {
+      const h = st.healed;
+      document.getElementById('btnHealToggle').textContent = h ? '切回“高优占第 2 期”对比看冲击' : '点此用系统科学回调放回第 3 期';
+      document.getElementById('btnHealToggle').className = h ? '' : 'btn-ok';
+      document.getElementById('hB1').style.left = h ? '25.8%' : '0.8%';
+      document.getElementById('hB1').textContent = h ? '料/资源 · 第 3 期' : '料/资源 · 第 2 期';
+      document.getElementById('hT1').textContent = h ? '窗内放回第 3 期 · 交期第 4 期不动' : '高优挪占第 2 期 · 交期第 4 期不动';
+      setBlk('hB2', h ? '0.8%' : '25.8%', h ? '需求 2 · 准时' : '需求 2 · 延误 1 期', !h);
+      setBlk('hB3', h ? '50.8%' : '75.8%', h ? '需求 3 · 赶截期' : '需求 3 · 错截期', !h);
+      document.getElementById('hT2').textContent = h ? '回到第 2 期 · 准时齐套' : '被撞到第 3 期 · 延误 1 期';
+      document.getElementById('hT2').style.color = h ? 'var(--ok)' : 'var(--err)';
+      document.getElementById('hT3').textContent = h ? '回到第 4 期 · 赶上截期' : '挤到第 5 期 · 错期加急';
+      document.getElementById('hT3').style.color = h ? 'var(--ok)' : 'var(--err)';
+      document.getElementById('sysPanel').style.borderColor = h ? 'var(--ok-br)' : 'var(--err-br)';
+      document.getElementById('healBox').style.background = h ? 'var(--ok-bg)' : 'var(--err-bg)';
+      document.getElementById('healBox').style.borderColor = h ? 'var(--ok-br)' : 'var(--err-br)';
+      document.getElementById('hPill').textContent = h ? '整网瞬间愈合 · 全盘 0 损失' : '高优占第 2 期 · 全盘亏 11.5 万';
+      document.getElementById('hPill').className = 'pill ' + (h ? 'pill-ok' : 'pill-err');
+      document.getElementById('hDelay').textContent = h ? '0 期' : '+2 期'; document.getElementById('hDelay').style.color = h ? 'var(--ok)' : 'var(--err)';
+      document.getElementById('hIdle').textContent = h ? '0 万' : '12 万'; document.getElementById('hIdle').style.color = h ? 'var(--ok)' : 'var(--warn)';
+      document.getElementById('hCost').textContent = h ? '0 万' : '11.5 万'; document.getElementById('hCost').style.color = h ? 'var(--ok)' : 'var(--err)';
+      document.getElementById('hNote').textContent = h ? '高优需求 1 交期 100% 保住，需求 2 与需求 3 同步归零，系统科学实现全盘同向共赢' : '旧法只看高优优先占最早第 2 期，全盘立刻出现 2 期延误、12 万压仓和 11.5 万真金损失';
+      document.getElementById('hNote').style.color = h ? 'var(--ok)' : 'var(--err)';
+    }
+    function render() {
+      document.querySelectorAll('.act-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.act) === st.act));
+      const is14 = st.act <= 4;
+      document.getElementById('stage14').classList.toggle('hidden', !is14);
+      document.getElementById('kpiGrid').classList.toggle('hidden', st.act > 3);
+      document.getElementById('proofCard').classList.toggle('hidden', st.act !== 4);
+      document.getElementById('stageAct5').classList.toggle('hidden', st.act !== 5);
+      document.getElementById('stageAct6').classList.toggle('hidden', st.act !== 6);
+      if (st.act === 5) { renderAct5(); return; }
+      if (st.act === 6) { return; }
+
+      const coupled = st.act !== 1, shock = coupled && st.o1 === 2, m = meta[st.act];
+      document.getElementById('btnD3').className = st.o1 === 3 ? 'btn-primary' : '';
+      document.getElementById('btnD2').className = st.o1 === 2 ? 'btn-primary' : '';
+      document.getElementById('btnD2').style.background = (st.o1 === 2 && shock) ? 'var(--err)' : '';
+      document.getElementById('btnD2').style.borderColor = (st.o1 === 2 && shock) ? 'var(--err)' : '';
+      document.getElementById('topoTitle').textContent = m[0]; document.getElementById('topoSub').textContent = m[1];
+      const tp = document.getElementById('topoPill'); tp.textContent = m[2]; tp.className = 'pill ' + m[3];
+      const co = document.getElementById('callout'); co.textContent = m[4];
+      co.style.borderColor = shock ? 'var(--err-br)' : (coupled ? 'var(--blue)' : 'var(--ok-br)');
+      co.style.background = shock ? 'var(--err-bg)' : (coupled ? 'var(--blue-bg)' : 'var(--ok-bg)');
+      co.style.color = shock ? 'var(--err)' : (coupled ? 'var(--navy)' : 'var(--ok)');
+      const pTxt = `第 ${st.o1} 期`;
+      document.getElementById('sO1').textContent = `用料/资源在${pTxt} · 窗内合规`;
+      document.getElementById('gB1').style.left = st.o1 === 2 ? '0.8%' : '25.8%';
+      document.getElementById('gB1').textContent = `料/资源 · ${pTxt}`;
+      document.getElementById('gT1').textContent = `用料/资源${pTxt} · 交期第 4 期不动`;
+      document.getElementById('rpSub').textContent = coupled ? '共用物料第 2/3/4 期各到 100 套 · 每期可为天/周/月' : '三条独立树各跑各的料和资源 · 每期可为天/周/月';
+      document.getElementById('rpPill').textContent = coupled ? '300 套正好够 300 套' : '各自用料和资源，互不干扰';
+      drawMid();
+
+      if (shock) {
+        ['bO2','bO3'].forEach(id => { document.getElementById(id).setAttribute('fill','#fff1f2'); document.getElementById(id).setAttribute('stroke','#e11d48'); });
+        ['rO2','rO3'].forEach(id => { document.getElementById(id).setAttribute('class','shock-ring'); document.getElementById(id).setAttribute('opacity','0.8'); });
+        document.getElementById('sO2').textContent = '被撞到第 3 期 · 延误 1 期'; document.getElementById('sO2').setAttribute('fill','#be123c');
+        document.getElementById('dO2').textContent = '压仓 6 万 · 换产违约 3.5 万';
+        document.getElementById('sO3').textContent = '挤到第 5 期 · 错过截期'; document.getElementById('sO3').setAttribute('fill','#be123c');
+        document.getElementById('dO3').textContent = '压仓 6 万 · 加急履约 8 万';
+        document.getElementById('bPB').setAttribute('fill','#fffbeb'); document.getElementById('bPB').setAttribute('stroke','#f59e0b');
+        document.getElementById('tPB').textContent = '配置 B 专属料（压仓 6 万）'; document.getElementById('tPB').setAttribute('fill','#b45309');
+        document.getElementById('bPA3').setAttribute('fill','#fffbeb'); document.getElementById('bPA3').setAttribute('stroke','#f59e0b');
+        document.getElementById('tPA3').textContent = '配置 A 专属料（压仓 6 万）'; document.getElementById('tPA3').setAttribute('fill','#b45309');
+        setBlk('gB2', '25.8%', '需求 2 · 延误 1 期', true); setBlk('gB3', '75.8%', '需求 3 · 错过截期', true);
+        document.getElementById('gT2').textContent = '被撞到第 3 期 · 延误 1 期'; document.getElementById('gT2').style.color = 'var(--err)';
+        document.getElementById('gT3').textContent = '挤到第 5 期 · 错期加急'; document.getElementById('gT3').style.color = 'var(--err)';
+        document.getElementById('chSeq').textContent = '配置 A → 配置 B → 配置 A · 来回切换多出两次换产'; document.getElementById('chSeq').style.color = 'var(--err)';
+        document.getElementById('igPill').textContent = '合起来算不清 · 不可积分'; document.getElementById('igPill').className = 'pill pill-err';
+        document.getElementById('sumDelay').textContent = '+2 期'; document.getElementById('sumDelay').style.color = 'var(--err)';
+        document.getElementById('sumIdle').textContent = '12 万'; document.getElementById('sumIdle').style.color = 'var(--warn)';
+        document.getElementById('sumCost').textContent = '11.5 万'; document.getElementById('sumCost').style.color = 'var(--err)';
+        document.getElementById('eqTxt').textContent = '高优需求 1 交期没动，全盘却多出 2 期延误、12 万压仓和 11.5 万损失'; document.getElementById('eqTxt').style.color = 'var(--err)';
+        document.getElementById('sumBox').style.borderColor = 'var(--err-br)';
+        document.getElementById('card2').style.borderColor = 'var(--err-br)'; document.getElementById('card3').style.borderColor = 'var(--err-br)';
+        document.getElementById('pCard2').textContent = '被高优挪料撞延误'; document.getElementById('pCard2').className = 'pill pill-err';
+        document.getElementById('pCard3').textContent = '被换产挤过第 4 期截线'; document.getElementById('pCard3').className = 'pill pill-err';
+        [['2d','+1 期（延期违约）','72%','var(--err-br)'],['2i','6 万','75%','var(--warn-br)'],['2c','3.5 万','56%','var(--err-br)'],
+         ['3d','+1 期（错过截期）','85%','var(--err-br)'],['3i','6 万','75%','var(--warn-br)'],['3c','8 万','96%','var(--err-br)']].forEach(([k,v,w,c]) => {
+          document.getElementById('v'+k).textContent = v; document.getElementById('v'+k).style.color = c;
+          document.getElementById('f'+k).style.width = w; document.getElementById('f'+k).style.background = c;
+        });
+        shake('card2'); shake('card3');
+      } else {
+        ['bO2','bO3'].forEach(id => { document.getElementById(id).setAttribute('fill','#ecfdf5'); document.getElementById(id).setAttribute('stroke','#10b981'); });
+        ['rO2','rO3'].forEach(id => { document.getElementById(id).removeAttribute('class'); document.getElementById(id).setAttribute('opacity','0'); });
+        document.getElementById('sO2').textContent = '排在第 2 期 · 准时齐套'; document.getElementById('sO2').setAttribute('fill','#0f766e');
+        document.getElementById('dO2').textContent = '延误 0 期 · 压仓 0 万';
+        document.getElementById('sO3').textContent = '排在第 4 期 · 准时赶截期'; document.getElementById('sO3').setAttribute('fill','#0f766e');
+        document.getElementById('dO3').textContent = '延误 0 期 · 加急 0 万';
+        document.getElementById('bPB').setAttribute('fill','#f1f5f9'); document.getElementById('bPB').setAttribute('stroke','#cbd5e1');
+        document.getElementById('tPB').textContent = '配置 B 专属料（6 万在库）'; document.getElementById('tPB').setAttribute('fill','#475569');
+        document.getElementById('bPA3').setAttribute('fill','#f1f5f9'); document.getElementById('bPA3').setAttribute('stroke','#cbd5e1');
+        document.getElementById('tPA3').textContent = '配置 A 专属料（6 万在库）'; document.getElementById('tPA3').setAttribute('fill','#475569');
+        setBlk('gB2', '0.8%', '需求 2 · 准时', false); setBlk('gB3', '50.8%', '需求 3 · 赶截期', false);
+        document.getElementById('gT2').textContent = '第 2 期 · 准时'; document.getElementById('gT2').style.color = 'var(--ok)';
+        document.getElementById('gT3').textContent = '第 4 期 · 赶截期'; document.getElementById('gT3').style.color = 'var(--ok)';
+        document.getElementById('chSeq').textContent = coupled ? '配置 B → 配置 A → 配置 A · 同配置连产省一次换产' : '三套资源各自独立 · 不用换产';
+        document.getElementById('chSeq').style.color = 'var(--ok)';
+        document.getElementById('igPill').textContent = coupled ? '顺序 A · 没损失' : '按每个面都能加总';
+        document.getElementById('igPill').className = 'pill ' + (coupled ? 'pill-blue' : 'pill-ok');
+        ['sumDelay','sumIdle','sumCost'].forEach((id,i) => { document.getElementById(id).textContent = i===0?'0 期':'0 万'; document.getElementById(id).style.color = 'var(--ok)'; });
+        document.getElementById('eqTxt').textContent = coupled ? '高优需求 1 共用料放最晚第 3 期（顺序 A）：全准时、零压仓' : '高优需求 1 料/资源在窗内挪动，另外两笔需求不受影响，按面可加总';
+        document.getElementById('eqTxt').style.color = coupled ? 'var(--navy)' : 'var(--ok)';
+        document.getElementById('sumBox').style.borderColor = 'var(--border)';
+        document.getElementById('card2').style.borderColor = 'var(--border)'; document.getElementById('card3').style.borderColor = 'var(--border)';
+        document.getElementById('pCard2').textContent = '准时齐套'; document.getElementById('pCard2').className = 'pill pill-ok';
+        document.getElementById('pCard3').textContent = '准时赶截期'; document.getElementById('pCard3').className = 'pill pill-ok';
+        ['2d','2i','2c','3d','3i','3c'].forEach(k => { document.getElementById('v'+k).textContent = k.endsWith('d') ? '0 期' : '0 万'; document.getElementById('v'+k).style.color = 'var(--ok)'; document.getElementById('f'+k).style.width = '4%'; document.getElementById('f'+k).style.background = 'var(--ok-br)'; });
+      }
+    }
+    function stopAuto() { if (st.timer) { clearInterval(st.timer); st.timer = null; document.getElementById('btnAuto').textContent = '自动播放六步动画'; } }
+    document.querySelectorAll('.act-btn').forEach(b => b.onclick = () => { stopAuto(); st.act = Number(b.dataset.act); if (st.act === 2) st.o1 = 3; else if (st.act === 3 || st.act === 4) st.o1 = 2; else if (st.act === 5) { st.healed = false; render(); setTimeout(() => { if (st.act === 5) { st.healed = true; renderAct5(); } }, 1200); return; } render(); });
+    document.getElementById('btnD3').onclick = () => { stopAuto(); st.o1 = 3; if (st.act === 3) st.act = 2; if (st.act === 5) st.healed = true; render(); };
+    document.getElementById('btnD2').onclick = () => { stopAuto(); st.o1 = 2; if (st.act === 2) st.act = 3; if (st.act === 5) st.healed = false; render(); };
+    document.getElementById('btnHealToggle').onclick = () => { stopAuto(); st.healed = !st.healed; renderAct5(); };
+    document.getElementById('btnReset').onclick = () => { stopAuto(); st.act = 1; st.o1 = 3; render(); };
+    document.getElementById('btnAuto').onclick = () => {
+      if (st.timer) { stopAuto(); return; }
+      const seq = [[1,3,true],[1,2,true],[2,3,true],[3,2,true],[4,2,true],[5,2,false],[5,3,true],[6,3,true]]; let idx = 0;
+      document.getElementById('btnAuto').textContent = '停止自动播放';
+      st.act = seq[0][0]; st.o1 = seq[0][1]; st.healed = seq[0][2]; render();
+      st.timer = setInterval(() => { idx++; if (idx >= seq.length) { stopAuto(); return; } st.act = seq[idx][0]; st.o1 = seq[idx][1]; st.healed = seq[idx][2]; render(); }, 3400);
+    };
+    render();
+  </script>
+
+<style>
+.vcp-float-nav {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 25, 34, 0.92); color: #F4F1EA; border: 1px solid #D6A862;
+  border-radius: 999px; padding: 5px 14px; display: flex; align-items: center; gap: 10px;
+  z-index: 99999; font-family: "Microsoft YaHei", sans-serif; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28); backdrop-filter: blur(6px); white-space: nowrap;
+}
+.vcp-float-nav a { color: #FDE68A; text-decoration: none; font-weight: 700; }
+.vcp-float-nav a:hover { text-decoration: underline; }
+.vcp-float-nav button {
+  background: #146C60; color: #FFF; border: none; border-radius: 999px;
+  padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+</style>
+<div class="vcp-float-nav">
+  <a href="index.html">← 返回 3D 交互体验馆</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="../map/">母拓扑总图</a>
+  <span style="opacity:0.4;">|</span>
+  <button id="vcpFloatCopyBtn" onclick="(function(btn){var u='https://gritmeng.github.io/Value-Chain-Physics/3d/tree-vs-coupled.html';if(navigator.clipboard)navigator.clipboard.writeText(u);btn.textContent='✓ 已复制发群链接';setTimeout(function(){btn.textContent='复制本3D沙盘链接';},2000);})(this)">复制本3D沙盘链接</button>
+</div>
+
+</body>
+</html>

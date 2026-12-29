@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时空多层立体网 · 物理强耦合 Non-IID 3D 交互演示</title>
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --panel: rgba(255, 255, 255, 0.90);
+    --border: rgba(14, 58, 99, 0.14);
+    --text: #142230;
+    --muted: #5A6B7C;
+    --accent: #0E3A63;
+    --accent-soft: rgba(14, 58, 99, 0.08);
+    --red: #D93829;
+    --red-soft: rgba(217, 56, 41, 0.10);
+    --green: #12805C;
+    --green-soft: rgba(18, 128, 92, 0.10);
+    --amber: #C97A00;
+    --shadow: 0 8px 28px rgba(15, 30, 50, 0.08);
+  }
+  body.dark {
+    --bg: #0B121D;
+    --panel: rgba(16, 26, 41, 0.88);
+    --border: rgba(125, 175, 230, 0.18);
+    --text: #EAF1F8;
+    --muted: #8FA4BC;
+    --accent: #4DA3FF;
+    --accent-soft: rgba(77, 163, 255, 0.14);
+    --red: #FF5B4D;
+    --red-soft: rgba(255, 91, 77, 0.16);
+    --green: #2AD198;
+    --green-soft: rgba(42, 209, 152, 0.15);
+    --amber: #FFB02E;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  #stage {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+  }
+  #stage:active { cursor: grabbing; }
+
+  /* 顶部标题栏 */
+  .topbar {
+    position: fixed;
+    top: 18px; left: 20px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    max-width: 440px;
+  }
+  .topbar h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .topbar p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* 左侧控制面板 */
+  .controls {
+    position: fixed;
+    top: 108px; left: 20px;
+    width: 268px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .btn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  body.dark button.active {
+    color: #091322;
+  }
+  button.danger {
+    border-color: rgba(217, 56, 41, 0.35);
+    color: var(--red);
+    background: var(--red-soft);
+  }
+  button.danger:hover, button.danger.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  button.success {
+    border-color: rgba(18, 128, 92, 0.35);
+    color: var(--green);
+    background: var(--green-soft);
+  }
+  button.success:hover, button.success.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .sub {
+    font-size: 10px;
+    opacity: 0.78;
+    font-weight: 400;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2px 0;
+  }
+
+  /* 右侧状态读数面板 */
+  .telemetry {
+    position: fixed;
+    top: 18px; right: 20px;
+    width: 300px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12px;
+  }
+  .metric-row:last-of-type { border-bottom: none; }
+  .metric-label { color: var(--muted); }
+  .metric-val { font-weight: 700; }
+  .val-red { color: var(--red); }
+  .val-green { color: var(--green); }
+  .val-amber { color: var(--amber); }
+  .val-blue { color: var(--accent); }
+
+  .insight-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .insight-box.alarm {
+    background: var(--red-soft);
+    border-left-color: var(--red);
+  }
+  .insight-box.ok {
+    background: var(--green-soft);
+    border-left-color: var(--green);
+  }
+
+  /* 右下图例 */
+  .legend {
+    position: fixed;
+    bottom: 18px; right: 20px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 480px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: inline-block;
+  }
+  .hint {
+    position: fixed;
+    bottom: 18px; left: 20px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    z-index: 10;
+  }
+</style>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="从独立树到四层时空立体强耦合网 · 3D 交互沙盘"/>
+<meta property="og:description" content="免安装手指拖拽 360° 观察订单、物料 BOM、易逝机台与多仓物流跨三天强耦合红波穿刺 vs 确定性统御绿流。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/3d/spatio-temporal-net.html"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/spatio_temporal_3d_loop.gif"/>
+
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+
+<div class="topbar">
+  <h1>时空多层立体网 <span class="badge">物理强耦合 Non-IID</span></h1>
+  <p>四层异质资源在物理空间垂直锁死，并沿时间轴 t₁ → t₂ → t₃ 纵深穿刺传导</p>
+</div>
+
+<div class="controls">
+  <div>
+    <div class="section-title">1. 拓扑难度阶梯</div>
+    <div class="btn-col">
+      <button id="btn-chain" onclick="setTopology('chain')">
+        <span>一阶 · 单链</span><span class="sub">线状顺推</span>
+      </button>
+      <button id="btn-tree" onclick="setTopology('tree')">
+        <span>二阶 · 独立树</span><span class="sub">20层BOM无共料</span>
+      </button>
+      <button id="btn-web" onclick="setTopology('web')">
+        <span>三阶 · 平面共料网</span><span class="sub">横向排他抢占</span>
+      </button>
+      <button id="btn-spacetime" class="active" onclick="setTopology('spacetime')">
+        <span>四阶 · 时空多层立体网</span><span class="sub">四层×三拍全耦合</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <div class="section-title">2. 物理动力学实验（点击看动画）</div>
+    <div class="btn-col">
+      <button id="btn-normal" class="active" onclick="setRegime('normal')">
+        <span>● 稳态基线运行</span><span class="sub">资源充裕</span>
+      </button>
+      <button id="btn-chaos" class="danger" onclick="setRegime('chaos')">
+        <span>▲ 无序抢占 · 共料断崖</span><span class="sub">失控死锁与跨天红波</span>
+      </button>
+      <button id="btn-ipc" class="success" onclick="setRegime('ipc')">
+        <span>◆ IPC 统御排序 · 界内秩序</span><span class="sub">齐套保高优 + 替代调拨</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <div class="section-title">3. 视角与显示</div>
+    <div class="btn-grid">
+      <button onclick="setView('iso')"><span>等轴测标准</span></button>
+      <button onclick="setView('front')"><span>正视层叠</span></button>
+      <button onclick="setView('side')"><span>侧视时间轴</span></button>
+      <button id="btn-spin" onclick="toggleSpin()"><span>自动巡展: 关</span></button>
+      <button id="btn-theme" onclick="toggleTheme()" style="grid-column: span 2; justify-content: center;">
+        <span>切换深色演说场 / 浅色建筑风</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="telemetry">
+  <div class="section-title">实时物理状态读数</div>
+  <div class="metric-row">
+    <span class="metric-label">当前拓扑维度</span>
+    <span class="metric-val val-blue" id="m-topo">四阶 · 时空多层立体网</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">共用芯片库存（稀缺点）</span>
+    <span class="metric-val val-amber" id="m-chip">充裕 (200 颗)</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">高优急单 A 齐套状态</span>
+    <span class="metric-val val-green" id="m-orderA">100% 齐套贯通</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">常规订单 B 齐套状态</span>
+    <span class="metric-val val-green" id="m-orderB">100% 齐套贯通</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">瓶颈机台（易逝产能）</span>
+    <span class="metric-val val-green" id="m-cap">满载无空转</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">跨期传导（t1→t2→t3）</span>
+    <span class="metric-val val-blue" id="m-prop">平稳结转</span>
+  </div>
+  <div class="insight-box" id="insight">
+    四张异质透明层（订单、BOM物料、易逝机台、地理物流）在垂直方向刚性齐套锁死，并沿纵深时间轴 t₁ → t₂ → t₃ 连续演进。点击左侧红色按钮观察“缺 1 颗共用芯片如何引爆全局立体断崖”。
+  </div>
+</div>
+
+<div class="hint">
+  电脑鼠标 / 手机单指拖拽 360° 旋转 · 滚轮或双指缩放 · 随时切换“无序抢占”与“IPC 统御”对比
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#0E3A63"></span>正常异质节点 / 物流</div>
+  <div class="legend-item"><span class="dot" style="background:#D97706"></span>共用稀缺芯片（可结转）</div>
+  <div class="legend-item"><span class="dot" style="background:#7C3AED"></span>瓶颈机台（过点蒸发）</div>
+  <div class="legend-item"><span class="dot" style="background:#D93829"></span>排他抢占 / 断崖死锁红波</div>
+  <div class="legend-item"><span class="dot" style="background:#12805C"></span>IPC 统御齐套 / 替代调拨</div>
+</div>
+
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+let W = window.innerWidth, H = window.innerHeight, DPR = window.devicePixelRatio || 1;
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// 状态控制
+const state = {
+  topology: 'spacetime', // chain | tree | web | spacetime
+  regime: 'normal',      // normal | chaos | ipc
+  regimeStart: performance.now(),
+  dark: false,
+  autoSpin: false,
+  // 相机参数（球坐标）
+  yaw: -0.58,
+  pitch: 0.34,
+  targetYaw: -0.58,
+  targetPitch: 0.34,
+  zoom: 1.0,
+  targetZoom: 1.0,
+  panX: 35,
+  panY: 15,
+  targetPanX: 35,
+  targetPanY: 15,
+};
+
+// 鼠标交互
+let dragging = false, dragBtn = 0, lastX = 0, lastY = 0;
+canvas.addEventListener('mousedown', e => {
+  dragging = true; dragBtn = e.button; lastX = e.clientX; lastY = e.clientY;
+  if (state.autoSpin) { state.autoSpin = false; updateSpinBtn(); }
+});
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  if (dragBtn === 2 || e.shiftKey) {
+    state.targetPanX += dx;
+    state.targetPanY += dy;
+  } else {
+    state.targetYaw += dx * 0.0075;
+    state.targetPitch = Math.max(-1.15, Math.min(1.25, state.targetPitch + dy * 0.0075));
+  }
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  state.targetZoom = Math.max(0.55, Math.min(2.1, state.targetZoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+}, { passive: false });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+// 3D 投影数学
+function project(x, y, z) {
+  // 绕 Y 轴旋转（yaw）
+  const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  // 绕 X 轴旋转（pitch）
+  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  // 温和透视投影（高焦距减少畸变，接近建筑模型感）
+  const fov = 1150;
+  const dist = 920;
+  const scale = (fov / (dist + z2)) * state.zoom;
+  return {
+    sx: W * 0.5 + state.panX + x1 * scale,
+    sy: H * 0.5 + state.panY - y2 * scale,
+    depth: z2,
+    scale
+  };
+}
+
+// 配色读取
+function pal() {
+  if (!state.dark) {
+    return {
+      bgTop: '#F7F9FC', bgBot: '#EBF0F6',
+      glassFill: ['rgba(14,58,99,0.055)', 'rgba(201,122,0,0.055)', 'rgba(124,58,237,0.055)', 'rgba(18,128,92,0.055)'],
+      glassStroke: 'rgba(14,58,99,0.22)',
+      gridLine: 'rgba(14,58,99,0.06)',
+      textMain: '#142230',
+      textMuted: '#5A6B7C',
+      nodeBlue: '#0E3A63',
+      nodeAmber: '#D97706',
+      nodePurple: '#7C3AED',
+      nodeRed: '#D93829',
+      nodeGreen: '#12805C',
+      nodeGray: '#9AA7B5',
+      edgeBase: 'rgba(14,58,99,0.38)',
+      labelBg: 'rgba(255,255,255,0.88)',
+    };
+  }
+  return {
+    bgTop: '#0B1320', bgBot: '#070C14',
+    glassFill: ['rgba(77,163,255,0.075)', 'rgba(255,176,46,0.075)', 'rgba(167,139,250,0.075)', 'rgba(42,209,152,0.075)'],
+    glassStroke: 'rgba(130,185,245,0.26)',
+    gridLine: 'rgba(130,185,245,0.07)',
+    textMain: '#EAF1F8',
+    textMuted: '#8CA3BC',
+    nodeBlue: '#4DA3FF',
+    nodeAmber: '#FFB02E',
+    nodePurple: '#A78BFA',
+    nodeRed: '#FF5B4D',
+    nodeGreen: '#2AD198',
+    nodeGray: '#506073',
+    edgeBase: 'rgba(130,185,245,0.42)',
+    labelBg: 'rgba(14,23,36,0.86)',
+  };
+}
+
+// 层的 Y 坐标定义
+const LAYERS = [
+  { id: 'L4', name: 'L4 订单需求层', sub: '异质交期 / 毛利 / 违约契约', y: 150, colorIdx: 0 },
+  { id: 'L3', name: 'L3 物料 BOM 层', sub: '共用芯片抢占 · 库存可结转', y: 50, colorIdx: 1 },
+  { id: 'L2', name: 'L2 机台产能层', sub: '瓶颈 SMT · 易逝过点蒸发', y: -50, colorIdx: 2 },
+  { id: 'L1', name: 'L1 地理物流层', sub: '多厂多仓调拨 · 空间在途', y: -150, colorIdx: 3 },
+];
+
+// 构建当前场景图元（玻璃板 + 节点 + 边）
+function buildScene(now) {
+  const p = pal();
+  const elapsed = (now - state.regimeStart) / 1000;
+  const topo = state.topology;
+  const reg = state.regime;
+
+  // 冲击演进进度（用于动画节奏）
+  const pShock1 = Math.min(1, elapsed / 0.9);              // 0~0.9s: 共料告急 + B 抢走
+  const pShock2 = Math.max(0, Math.min(1, (elapsed - 0.8) / 0.9)); // 0.8~1.7s: A 断崖归零 + 机台空转
+  const pShock3 = Math.max(0, Math.min(1, (elapsed - 1.6) / 1.1)); // 1.6~2.7s: 跨天红波刺穿 t2/t3
+
+  const slices = topo === 'spacetime'
+    ? [{ id: 't1', label: 't₁ 今日排产', z: -210, idx: 0 },
+       { id: 't2', label: 't₂ 明日结转', z: 0, idx: 1 },
+       { id: 't3', label: 't₃ 后日传导', z: 210, idx: 2 }]
+    : [{ id: 't1', label: '当前时刻 t₁', z: 0, idx: 0 }];
+
+  const glassW = topo === 'chain' ? 130 : 210;
+  const glassD = topo === 'spacetime' ? 82 : 120;
+
+  const plates = [];
+  const nodes = [];
+  const edges = [];
+
+  // 可见层
+  const activeLayers = (topo === 'chain' || topo === 'tree' || topo === 'web')
+    ? (topo === 'spacetime' ? LAYERS : [LAYERS[0], LAYERS[1], LAYERS[2]])
+    : LAYERS;
+
+  const layerSubset = topo === 'chain' ? [LAYERS[0], LAYERS[1]] : (topo === 'spacetime' ? LAYERS : [LAYERS[0], LAYERS[1], LAYERS[2]]);
+
+  // 1. 生成玻璃层板
+  for (const sl of slices) {
+    for (const ly of layerSubset) {
+      plates.push({
+        slice: sl, layer: ly,
+        x0: -glassW, x1: glassW,
+        z0: sl.z - glassD, z1: sl.z + glassD,
+        y: ly.y
+      });
+    }
+  }
+
+  // 2. 按拓扑生成每个时间片内的节点与边
+  const nodeMap = {};
+  function addNode(key, x, y, z, label, color, r, meta = {}) {
+    const n = { key, x, y, z, label, color, r, ...meta };
+    nodes.push(n);
+    nodeMap[key] = n;
+    return n;
+  }
+  function addEdge(aKey, bKey, color, width, style = 'solid', flow = 0, meta = {}) {
+    const a = nodeMap[aKey], b = nodeMap[bKey];
+    if (!a || !b) return;
+    edges.push({ a, b, color, width, style, flow, ...meta });
+  }
+
+  for (const sl of slices) {
+    const z = sl.z;
+    const isT1 = sl.idx === 0;
+    const isFutureInfected = reg === 'chaos' && sl.idx > 0 && pShock3 > (sl.idx === 1 ? 0.25 : 0.65);
+
+    if (topo === 'chain') {
+      // 一阶单链：A订单 -> 专属物料 -> 供应商
+      addNode(`${sl.id}_ordA`, 0, 150, z, '单一订单 A', p.nodeBlue, 13);
+      addNode(`${sl.id}_mat1`, 0, 50, z - 35, '专属物料 M1', p.nodeAmber, 11);
+      addNode(`${sl.id}_mat2`, 0, 50, z + 45, '二级来料 M2', p.nodeBlue, 10);
+      addEdge(`${sl.id}_mat2`, `${sl.id}_mat1`, p.nodeBlue, 2.4, 'solid', 1);
+      addEdge(`${sl.id}_mat1`, `${sl.id}_ordA`, p.nodeBlue, 2.8, 'solid', 1);
+      continue;
+    }
+
+    if (topo === 'tree') {
+      // 二阶独立树：单需求 20 层 BOM（用三层分叉树代表）
+      const broken = reg === 'chaos' && pShock2 > 0.3;
+      const topCol = broken ? p.nodeGray : (reg === 'ipc' ? p.nodeGreen : p.nodeBlue);
+      addNode(`${sl.id}_ordA`, 0, 150, z, broken ? '整机 A (齐套归零✕)' : '整机订单 A', topCol, 14, { dead: broken });
+      addNode(`${sl.id}_sub1`, -95, 50, z - 20, '主控板组件', broken ? p.nodeGray : p.nodeBlue, 11);
+      addNode(`${sl.id}_sub2`, 95, 50, z - 20, '电源结构件', p.nodeBlue, 11);
+      addNode(`${sl.id}_leaf1`, -140, -50, z + 20, broken ? '第20层电阻 (缺1颗!)' : '第20层电阻', broken ? p.nodeRed : p.nodeAmber, 11, { pulse: broken });
+      addNode(`${sl.id}_leaf2`, -45, -50, z + 25, '专属电容', p.nodeBlue, 9);
+      addNode(`${sl.id}_leaf3`, 95, -50, z + 20, '专属外壳', p.nodeBlue, 9);
+
+      addEdge(`${sl.id}_leaf1`, `${sl.id}_sub1`, broken ? p.nodeRed : p.nodeBlue, broken ? 3 : 2, broken ? 'dashed' : 'solid', broken ? 0 : 1);
+      addEdge(`${sl.id}_leaf2`, `${sl.id}_sub1`, p.nodeBlue, 1.8, 'solid', 1);
+      addEdge(`${sl.id}_leaf3`, `${sl.id}_sub2`, p.nodeBlue, 1.8, 'solid', 1);
+      addEdge(`${sl.id}_sub1`, `${sl.id}_ordA`, broken ? p.nodeRed : topCol, 2.8, broken ? 'dashed' : 'solid', broken ? 0 : 1);
+      addEdge(`${sl.id}_sub2`, `${sl.id}_ordA`, topCol, 2.2, 'solid', broken ? 0 : 1);
+      continue;
+    }
+
+    // 三阶（平面共料网）& 四阶（时空多层立体网）
+    const aDead = (reg === 'chaos' && (isT1 ? pShock2 > 0.35 : isFutureInfected));
+    const bStolen = (reg === 'chaos' && isT1 && pShock1 > 0.45);
+    const ipcOn = reg === 'ipc';
+
+    // L4 订单层
+    const colA = aDead ? p.nodeGray : (ipcOn ? p.nodeGreen : p.nodeBlue);
+    const colB = bStolen ? p.nodeRed : (isFutureInfected ? p.nodeRed : (ipcOn ? p.nodeGreen : p.nodeBlue));
+
+    addNode(`${sl.id}_ordA`, -115, 150, z,
+      isT1 ? (aDead ? '高优急单 A (断崖归零✕)' : (ipcOn ? '高优急单 A (优先齐套✓)' : '高优急单 A (毛利5000)')) : (aDead ? `A (${sl.id} 连锁缺口)` : `急单 A (${sl.id})`),
+      colA, isT1 ? 14 : 11, { dead: aDead, big: isT1 });
+
+    addNode(`${sl.id}_ordB`, 115, 150, z,
+      isT1 ? (bStolen ? '常规单 B (先抢走共料!)' : (ipcOn ? '常规单 B (走替代齐套✓)' : '常规单 B (毛利200)')) : (isFutureInfected ? `B (${sl.id} 失稳积压)` : `常规单 B (${sl.id})`),
+      colB, isT1 ? 13 : 10, { pulse: bStolen });
+
+    // L3 物料 BOM 层（共用芯片在正中央 x=0！）
+    const chipCol = reg === 'chaos' ? p.nodeRed : (ipcOn ? p.nodeGreen : p.nodeAmber);
+    addNode(`${sl.id}_chip`, 0, 50, z,
+      isT1 ? (reg === 'chaos' ? '共用芯片 (仅剩1颗·排他红线!)' : (ipcOn ? '共用芯片 (锁定给A)' : '共用芯片 (共享稀缺池)')) : (isFutureInfected ? `共用芯片 (${sl.id} 亏空)` : `共用芯片 (${sl.id})`),
+      chipCol, isT1 ? 14 : 11, { pulse: reg === 'chaos' && (isT1 || isFutureInfected), stockBar: true, stockLvl: reg === 'chaos' ? (isT1 ? 0.12 : 0.05) : (ipcOn ? 0.65 : 0.85) });
+
+    addNode(`${sl.id}_specA`, -130, 50, z + 26, isT1 ? 'A 专属壳体' : '', aDead ? p.nodeGray : p.nodeBlue, isT1 ? 9 : 7);
+    addNode(`${sl.id}_specB`, 130, 50, z + 26, isT1 ? (ipcOn ? '替代芯片组 (IPC激活)' : 'B 专属线束') : '', ipcOn ? p.nodeGreen : p.nodeBlue, isT1 ? 10 : 7, { pulse: ipcOn && isT1 });
+
+    // L2 机台产能层（共享瓶颈 SMT，带易逝沙漏环）
+    const smtDead = (reg === 'chaos' && (isT1 ? pShock2 > 0.5 : isFutureInfected));
+    addNode(`${sl.id}_smt`, 0, -50, z - 12,
+      isT1 ? (smtDead ? '共享瓶颈机台 (等料空转蒸发!)' : (ipcOn ? '共享瓶颈机台 (齐套满载)' : '共享瓶颈机台 (易逝产能)')) : (smtDead ? `机台 (${sl.id} 连锁排程错乱)` : `瓶颈机台 (${sl.id})`),
+      smtDead ? p.nodeRed : (ipcOn ? p.nodeGreen : p.nodePurple), isT1 ? 13 : 10, { hourglass: true, wasted: smtDead });
+
+    addNode(`${sl.id}_lineA`, -115, -50, z + 24, isT1 ? '总装线 A' : '', aDead ? p.nodeGray : p.nodePurple, isT1 ? 9 : 7);
+    addNode(`${sl.id}_lineB`, 115, -50, z + 24, isT1 ? '总装线 B' : '', p.nodePurple, isT1 ? 9 : 7);
+
+    // L1 地理物流层（仅四阶立体网）
+    if (topo === 'spacetime') {
+      addNode(`${sl.id}_whSZ`, -115, -150, z, isT1 ? '深圳保税仓' : '', ipcOn ? p.nodeGreen : p.nodeBlue, isT1 ? 10 : 8);
+      addNode(`${sl.id}_facHF`, 0, -150, z + 22, isT1 ? '合肥主制造厂' : '', p.nodeBlue, isT1 ? 11 : 8);
+      addNode(`${sl.id}_whSH`, 115, -150, z, isT1 ? (ipcOn ? '华东备仓 (跨仓调拨)' : '华东区域仓') : '', ipcOn ? p.nodeGreen : p.nodeBlue, isT1 ? 10 : 8);
+
+      // L1 层内物流边
+      addEdge(`${sl.id}_whSZ`, `${sl.id}_facHF`, ipcOn ? p.nodeGreen : p.edgeBase, 2.0, 'solid', 1);
+      addEdge(`${sl.id}_whSH`, `${sl.id}_facHF`, ipcOn ? p.nodeGreen : p.edgeBase, ipcOn ? 2.6 : 1.6, ipcOn ? 'dashed' : 'solid', ipcOn ? 1.4 : 0.6);
+      // L1 -> L2 垂直供给柱
+      addEdge(`${sl.id}_facHF`, `${sl.id}_smt`, ipcOn ? p.nodeGreen : p.edgeBase, 2.0, 'solid', 1);
+      if (ipcOn) {
+        // IPC 激活华东备仓直供替代芯片组
+        addEdge(`${sl.id}_whSH`, `${sl.id}_specB`, p.nodeGreen, 2.2, 'dashed', 1.3);
+      }
+    }
+
+    // L2 -> L3 -> L4 垂直与交叉耦合连线
+    // 共用芯片 -> 订单 A（关键断崖边！）
+    if (reg === 'chaos') {
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, aDead ? p.nodeRed : p.nodeAmber, aDead ? 2.6 : 2.2, 'dashed', 0, { blocked: aDead });
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeRed, 3.2, 'solid', isT1 ? 1.5 : 0.8);
+    } else if (ipcOn) {
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.nodeGreen, 3.2, 'solid', 1.4);
+      addEdge(`${sl.id}_specB`, `${sl.id}_ordB`, p.nodeGreen, 2.8, 'dashed', 1.3);
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.edgeBase, 1.0, 'dotted', 0);
+    } else {
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.nodeAmber, 2.4, 'solid', 1);
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeAmber, 2.4, 'solid', 1);
+    }
+
+    // 专属料到订单
+    addEdge(`${sl.id}_specA`, `${sl.id}_ordA`, aDead ? p.nodeGray : p.edgeBase, 1.8, 'solid', aDead ? 0 : 0.9);
+    if (!ipcOn) addEdge(`${sl.id}_specB`, `${sl.id}_ordB`, p.edgeBase, 1.8, 'solid', 0.9);
+
+    // 机台层垂直支撑物料与总装
+    addEdge(`${sl.id}_smt`, `${sl.id}_chip`, smtDead ? p.nodeRed : (ipcOn ? p.nodeGreen : p.nodePurple), 2.2, smtDead ? 'dashed' : 'solid', smtDead ? 0 : 1);
+    addEdge(`${sl.id}_smt`, `${sl.id}_lineA`, aDead ? p.nodeGray : p.edgeBase, 1.8, 'solid', aDead ? 0 : 1);
+    addEdge(`${sl.id}_smt`, `${sl.id}_lineB`, p.edgeBase, 1.8, 'solid', 1);
+    addEdge(`${sl.id}_lineA`, `${sl.id}_ordA`, aDead ? p.nodeGray : (ipcOn ? p.nodeGreen : p.edgeBase), 2.2, aDead ? 'dashed' : 'solid', aDead ? 0 : 1);
+    addEdge(`${sl.id}_lineB`, `${sl.id}_ordB`, ipcOn ? p.nodeGreen : p.edgeBase, 2.0, 'solid', 1);
+  }
+
+  // 3. 跨时间切片（t1 -> t2 -> t3）纵深传导弧线（四阶时空立体网的核心！）
+  if (topo === 'spacetime') {
+    for (let i = 0; i < 2; i++) {
+      const s1 = slices[i].id, s2 = slices[i + 1].id;
+      const redWave = reg === 'chaos' && pShock3 > (i === 0 ? 0.15 : 0.55);
+      const colChip = redWave ? p.nodeRed : (reg === 'ipc' ? p.nodeGreen : p.nodeAmber);
+      const colSmt  = redWave ? p.nodeRed : (reg === 'ipc' ? p.nodeGreen : p.nodePurple);
+      // 共用芯片跨期结转连线（库存可结转，t1 亏空直接穿透 t2/t3）
+      addEdge(`${s1}_chip`, `${s2}_chip`, colChip, redWave ? 3.4 : 2.2, redWave ? 'solid' : 'dashed', redWave ? 2.0 : 0.9, { temporal: true });
+      // 订单 A 跨期欠交滚雪球传导
+      addEdge(`${s1}_ordA`, `${s2}_ordA`, redWave ? p.nodeRed : p.edgeBase, redWave ? 2.6 : 1.3, 'dashed', redWave ? 1.8 : 0.4, { temporal: true });
+      // 机台排程扰动跨期斜穿（从 t1 芯片亏空斜刺 t2 瓶颈机台！）
+      if (redWave) {
+        addEdge(`${s1}_chip`, `${s2}_smt`, p.nodeRed, 2.6, 'solid', 2.2, { temporal: true });
+      } else {
+        addEdge(`${s1}_smt`, `${s2}_smt`, colSmt, 1.4, 'dotted', 0.5, { temporal: true });
+      }
+    }
+  }
+
+  return { plates, nodes, edges, slices, layerSubset };
+}
+
+// 绘制单块透明玻璃板
+function drawPlate(pl, p) {
+  const corners = [
+    project(pl.x0, pl.y, pl.z0),
+    project(pl.x1, pl.y, pl.z0),
+    project(pl.x1, pl.y, pl.z1),
+    project(pl.x0, pl.y, pl.z1),
+  ];
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(corners[0].sx, corners[0].sy);
+  for (let i = 1; i < 4; i++) ctx.lineTo(corners[i].sx, corners[i].sy);
+  ctx.closePath();
+
+  ctx.fillStyle = p.glassFill[pl.layer.colorIdx];
+  ctx.fill();
+  ctx.strokeStyle = p.glassStroke;
+  ctx.lineWidth = pl.slice.idx === 0 ? 1.25 : 0.85;
+  ctx.stroke();
+
+  // 极淡的建筑参考线（仅前片绘制，保画面极简通透）
+  if (pl.slice.idx === 0) {
+    ctx.strokeStyle = p.gridLine;
+    ctx.lineWidth = 0.8;
+    const steps = 4;
+    for (let i = 1; i < steps; i++) {
+      const f = i / steps;
+      const gx = pl.x0 + (pl.x1 - pl.x0) * f;
+      const a = project(gx, pl.y, pl.z0), b = project(gx, pl.y, pl.z1);
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+    // 左前角极简层标
+    const lblPos = project(pl.x0 + 8, pl.y, pl.z1 - 8);
+    ctx.font = `700 ${Math.max(10, 11 * lblPos.scale)}px "Microsoft YaHei", sans-serif`;
+    ctx.fillStyle = p.textMuted;
+    ctx.textAlign = 'left';
+    ctx.fillText(pl.layer.name, lblPos.sx + 4, lblPos.sy - 4);
+  }
+  ctx.restore();
+}
+
+// 绘制时间切片底部标签与箭头轴
+function drawTimeAxis(slices, p) {
+  if (slices.length <= 1) return;
+  const yAxis = -205;
+  const a = project(-190, yAxis, -260);
+  const b = project(-190, yAxis, 275);
+  ctx.save();
+  ctx.strokeStyle = p.textMuted;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+  // 箭头
+  const ang = Math.atan2(b.sy - a.sy, b.sx - a.sx);
+  ctx.beginPath();
+  ctx.moveTo(b.sx, b.sy);
+  ctx.lineTo(b.sx - 10 * Math.cos(ang - 0.35), b.sy - 10 * Math.sin(ang - 0.35));
+  ctx.lineTo(b.sx - 10 * Math.cos(ang + 0.35), b.sy - 10 * Math.sin(ang + 0.35));
+  ctx.closePath();
+  ctx.fillStyle = p.textMuted;
+  ctx.fill();
+
+  ctx.font = '700 12px "Microsoft YaHei", sans-serif';
+  ctx.fillText('时间演化轴 T', b.sx + 8, b.sy + 4);
+
+  for (const sl of slices) {
+    const pt = project(-190, yAxis, sl.z);
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, 4, 0, Math.PI * 2);
+    ctx.fillStyle = sl.idx === 0 ? p.nodeBlue : p.textMuted;
+    ctx.fill();
+    ctx.font = '600 11px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = sl.idx === 0 ? p.textMain : p.textMuted;
+    ctx.fillText(sl.label, pt.sx - 18, pt.sy + 18);
+  }
+  ctx.restore();
+}
+
+// 绘制连线与流光粒子
+function drawEdge(e, now, p) {
+  const pa = project(e.a.x, e.a.y, e.a.z);
+  const pb = project(e.b.x, e.b.y, e.b.z);
+
+  ctx.save();
+  ctx.beginPath();
+  if (e.temporal) {
+    // 跨期连线用微弧线，立体穿透感更强
+    const mx = (pa.sx + pb.sx) * 0.5;
+    const my = (pa.sy + pb.sy) * 0.5 - 16 * pa.scale;
+    ctx.moveTo(pa.sx, pa.sy);
+    ctx.quadraticCurveTo(mx, my, pb.sx, pb.sy);
+  } else {
+    ctx.moveTo(pa.sx, pa.sy);
+    ctx.lineTo(pb.sx, pb.sy);
+  }
+  ctx.strokeStyle = e.color;
+  ctx.lineWidth = Math.max(1, e.width * ((pa.scale + pb.scale) * 0.5));
+  if (e.style === 'dashed') ctx.setLineDash([7, 5]);
+  else if (e.style === 'dotted') ctx.setLineDash([2.5, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 阻断红叉（齐套断崖）
+  if (e.blocked) {
+    const mx = (pa.sx + pb.sx) * 0.5;
+    const my = (pa.sy + pb.sy) * 0.5;
+    const sz = 7 * pa.scale;
+    ctx.strokeStyle = p.nodeRed;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(mx - sz, my - sz); ctx.lineTo(mx + sz, my + sz);
+    ctx.moveTo(mx + sz, my - sz); ctx.lineTo(mx - sz, my + sz);
+    ctx.stroke();
+  }
+
+  // 动态流动粒子（展示方向与传递速度）
+  if (e.flow > 0) {
+    const count = e.temporal ? 2 : 1;
+    for (let k = 0; k < count; k++) {
+      const t = ((now * 0.00055 * e.flow) + k / count) % 1;
+      let fx, fy;
+      if (e.temporal) {
+        const mx = (pa.sx + pb.sx) * 0.5;
+        const my = (pa.sy + pb.sy) * 0.5 - 16 * pa.scale;
+        fx = (1 - t) * (1 - t) * pa.sx + 2 * (1 - t) * t * mx + t * t * pb.sx;
+        fy = (1 - t) * (1 - t) * pa.sy + 2 * (1 - t) * t * my + t * t * pb.sy;
+      } else {
+        fx = pa.sx + (pb.sx - pa.sx) * t;
+        fy = pa.sy + (pb.sy - pa.sy) * t;
+      }
+      ctx.beginPath();
+      ctx.arc(fx, fy, Math.max(2.3, 3.6 * pa.scale), 0, Math.PI * 2);
+      ctx.fillStyle = e.color;
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// 绘制立体球体节点 + 特效（沙漏易逝环 / 库存水位柱 / 脉动红环）
+function drawNode(n, now, p) {
+  const pt = project(n.x, n.y, n.z);
+  const r = Math.max(4, n.r * pt.scale);
+
+  ctx.save();
+
+  // 告警脉冲环
+  if (n.pulse) {
+    const wave = (now * 0.0016) % 1;
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, r + wave * r * 1.9, 0, Math.PI * 2);
+    ctx.strokeStyle = n.color;
+    ctx.globalAlpha = 1 - wave;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // 瓶颈机台：易逝产能沙漏倒计时外圈
+  if (n.hourglass) {
+    const sweep = (1 - ((now * 0.00035) % 1)) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, r + 5 * pt.scale, -Math.PI / 2, -Math.PI / 2 + sweep);
+    ctx.strokeStyle = n.wasted ? p.nodeRed : p.nodePurple;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+  }
+
+  // 球体径向高光（建筑模型质感，绝非荧光黑底）
+  const grad = ctx.createRadialGradient(pt.sx - r * 0.32, pt.sy - r * 0.35, r * 0.12, pt.sx, pt.sy, r);
+  grad.addColorStop(0, '#FFFFFF');
+  grad.addColorStop(0.32, n.color);
+  grad.addColorStop(1, n.color);
+  ctx.beginPath();
+  ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = state.dark ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.85)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // 共用芯片旁：可结转库存水位小柱
+  if (n.stockBar) {
+    const bw = 5 * pt.scale, bh = 22 * pt.scale;
+    const bx = pt.sx + r + 5 * pt.scale, by = pt.sy - bh * 0.5;
+    ctx.fillStyle = state.dark ? 'rgba(255,255,255,0.12)' : 'rgba(14,58,99,0.12)';
+    ctx.fillRect(bx, by, bw, bh);
+    const fillH = bh * (n.stockLvl || 0.5);
+    ctx.fillStyle = n.stockLvl < 0.25 ? p.nodeRed : (n.stockLvl < 0.7 ? p.nodeGreen : p.nodeAmber);
+    ctx.fillRect(bx, by + bh - fillH, bw, fillH);
+  }
+
+  // 清晰胶囊标签
+  if (n.label) {
+    const fz = Math.max(10, Math.round(11.5 * pt.scale));
+    ctx.font = `600 ${fz}px "Microsoft YaHei", sans-serif`;
+    const tw = ctx.measureText(n.label).width;
+    const lx = pt.sx - tw * 0.5;
+    const ly = pt.sy - r - 8 * pt.scale;
+    ctx.fillStyle = p.labelBg;
+    ctx.beginPath();
+    ctx.roundRect(lx - 5, ly - fz + 1, tw + 10, fz + 6, 4);
+    ctx.fill();
+    ctx.strokeStyle = n.pulse ? n.color : p.glassStroke;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    ctx.fillStyle = n.dead ? p.textMuted : (n.pulse ? n.color : p.textMain);
+    ctx.textAlign = 'center';
+    ctx.fillText(n.label, pt.sx, ly + 2);
+  }
+
+  ctx.restore();
+}
+
+// 主渲染循环
+function render(now) {
+  // 平滑插值相机
+  if (state.autoSpin) state.targetYaw += 0.0045;
+  state.yaw += (state.targetYaw - state.yaw) * 0.1;
+  state.pitch += (state.targetPitch - state.pitch) * 0.1;
+  state.zoom += (state.targetZoom - state.zoom) * 0.12;
+  state.panX += (state.targetPanX - state.panX) * 0.12;
+  state.panY += (state.targetPanY - state.panY) * 0.12;
+
+  const p = pal();
+  // 背景柔和渐变
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, p.bgTop);
+  bg.addColorStop(1, p.bgBot);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const scene = buildScene(now);
+
+  // 画家算法：按深度排序玻璃板与图元
+  const items = [];
+  for (const pl of scene.plates) {
+    const c = project((pl.x0 + pl.x1) * 0.5, pl.y, (pl.z0 + pl.z1) * 0.5);
+    items.push({ type: 'plate', depth: c.depth + 30, data: pl });
+  }
+  for (const e of scene.edges) {
+    const ca = project(e.a.x, e.a.y, e.a.z);
+    const cb = project(e.b.x, e.b.y, e.b.z);
+    items.push({ type: 'edge', depth: (ca.depth + cb.depth) * 0.5 + 5, data: e });
+  }
+  for (const n of scene.nodes) {
+    const cn = project(n.x, n.y, n.z);
+    items.push({ type: 'node', depth: cn.depth, data: n });
+  }
+
+  items.sort((a, b) => b.depth - a.depth);
+
+  drawTimeAxis(scene.slices, p);
+  for (const it of items) {
+    if (it.type === 'plate') drawPlate(it.data, p);
+    else if (it.type === 'edge') drawEdge(it.data, now, p);
+    else if (it.type === 'node') drawNode(it.data, now, p);
+  }
+
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// 交互按钮逻辑
+function updateTelemetry() {
+  const topoNames = {
+    chain: '一阶 · 单线链',
+    tree: '二阶 · 独立树 (无共用料)',
+    web: '三阶 · 平面共料网',
+    spacetime: '四阶 · 时空多层立体网',
+  };
+  document.getElementById('m-topo').textContent = topoNames[state.topology];
+
+  const chipEl = document.getElementById('m-chip');
+  const aEl = document.getElementById('m-orderA');
+  const bEl = document.getElementById('m-orderB');
+  const capEl = document.getElementById('m-cap');
+  const propEl = document.getElementById('m-prop');
+  const ins = document.getElementById('insight');
+
+  ins.className = 'insight-box';
+
+  if (state.topology === 'chain') {
+    chipEl.textContent = '无共用 (专属物料)'; chipEl.className = 'metric-val val-blue';
+    aEl.textContent = '单线直推可算'; aEl.className = 'metric-val val-green';
+    bEl.textContent = '— (单品种)'; bEl.className = 'metric-val';
+    capEl.textContent = '无争夺'; capEl.className = 'metric-val val-green';
+    propEl.textContent = '无跨期耦合'; propEl.className = 'metric-val val-blue';
+    ins.textContent = '一阶单链：只有单向顺序传递，没有横向抢占，老式线性公式一步算清。';
+    return;
+  }
+  if (state.topology === 'tree') {
+    if (state.regime === 'chaos') {
+      chipEl.textContent = '最底层电阻缺 1 颗'; chipEl.className = 'metric-val val-red';
+      aEl.textContent = '0% 整棵树断崖归零'; aEl.className = 'metric-val val-red';
+      bEl.textContent = '— (无横向抢占)'; bEl.className = 'metric-val';
+      capEl.textContent = '等待来料'; capEl.className = 'metric-val val-amber';
+      propEl.textContent = '纯纵向木桶短板'; propEl.className = 'metric-val val-red';
+      ins.className = 'insight-box alarm';
+      ins.textContent = '二阶独立树：无共用料但有 20 层纵向异质齐套耦合——第 20 层缺 1 颗小料，整机直接归零；但因为没人抢料，传统 MRP 顺树倒推尚能算明。';
+    } else {
+      chipEl.textContent = '各层专属料齐备'; chipEl.className = 'metric-val val-green';
+      aEl.textContent = '100% 沿树齐套'; aEl.className = 'metric-val val-green';
+      bEl.textContent = '— (无共用料)'; bEl.className = 'metric-val';
+      capEl.textContent = '平稳'; capEl.className = 'metric-val val-green';
+      propEl.textContent = '木桶最短板决定'; propEl.className = 'metric-val val-blue';
+      ins.textContent = '二阶独立树：纵向多层异质，但树与树互不打架，没有“先给谁后给谁”的排序不可交换问题。点左侧红色按钮看纵向断崖。';
+    }
+    return;
+  }
+
+  // 三阶与四阶
+  if (state.regime === 'normal') {
+    chipEl.textContent = '充裕 (200 颗)'; chipEl.className = 'metric-val val-amber';
+    aEl.textContent = '100% 齐套贯通'; aEl.className = 'metric-val val-green';
+    bEl.textContent = '100% 齐套贯通'; bEl.className = 'metric-val val-green';
+    capEl.textContent = '满载无空转'; capEl.className = 'metric-val val-green';
+    propEl.textContent = state.topology === 'spacetime' ? 't₁→t₂→t₃ 平稳结转' : '单拍平面稳态';
+    propEl.className = 'metric-val val-blue';
+    ins.textContent = '资源充裕时，A、B 看似相安无事（近似解耦）；一旦共用芯片跌破红线，同一时空物理排他瞬间引爆跨层与跨天死锁。请点左侧红色按钮！';
+  } else if (state.regime === 'chaos') {
+    chipEl.textContent = '仅剩 1 颗 (排他红线!)'; chipEl.className = 'metric-val val-red';
+    aEl.textContent = '0% 断崖归零 (赔5万!)'; aEl.className = 'metric-val val-red';
+    bEl.textContent = '先抢走共料 (仅赚200)'; bEl.className = 'metric-val val-red';
+    capEl.textContent = '等料空转 · 产能蒸发!'; capEl.className = 'metric-val val-red';
+    propEl.textContent = state.topology === 'spacetime' ? '红波穿刺 t₂、t₃ 连锁死锁!' : '横向排他引爆纵向归零';
+    propEl.className = 'metric-val val-red';
+    ins.className = 'insight-box alarm';
+    ins.textContent = state.topology === 'spacetime'
+      ? '无序抢占实景：常规单 B 抢走唯一共用芯片 → 高优单 A 整根垂直齐套柱瞬间归零 → 共享机台易逝产能空转蒸发 → 红波斜穿 t₂、t₃ 引发连续三天连锁崩塌！'
+      : '平面共料网死锁：B 抢走唯一共用芯片后，A 整棵树断崖归零，先排 A 与先排 B 结果彻底翻转（排序不可交换）。';
+  } else {
+    chipEl.textContent = '仅剩 1 颗 (确定性锁A)'; chipEl.className = 'metric-val val-green';
+    aEl.textContent = '100% 优先齐套贯通✓'; aEl.className = 'metric-val val-green';
+    bEl.textContent = '100% 激活替代+调拨✓'; bEl.className = 'metric-val val-green';
+    capEl.textContent = '齐套对齐 · 零空转蒸发'; capEl.className = 'metric-val val-green';
+    propEl.textContent = state.topology === 'spacetime' ? 't₁→t₂→t₃ 全程绿流稳态' : '界内唯一确定性秩序';
+    propEl.className = 'metric-val val-green';
+    ins.className = 'insight-box ok';
+    ins.textContent = 'IPC 统御计算：用确定性排序锁死高优急单 A，同步在物料层激活替代芯片组、在地理层拉动华东仓跨仓调拨，清零机台空转与跨期红波，产出界内确定性秩序！';
+  }
+}
+
+function setTopology(t) {
+  state.topology = t;
+  state.regimeStart = performance.now();
+  ['chain', 'tree', 'web', 'spacetime'].forEach(k => {
+    document.getElementById('btn-' + k).classList.toggle('active', k === t);
+  });
+  if (t === 'spacetime') {
+    state.targetYaw = -0.58; state.targetPitch = 0.34; state.targetZoom = 0.94;
+  } else {
+    state.targetYaw = -0.38; state.targetPitch = 0.28; state.targetZoom = 1.12;
+  }
+  updateTelemetry();
+}
+
+function setRegime(r) {
+  state.regime = r;
+  state.regimeStart = performance.now();
+  ['normal', 'chaos', 'ipc'].forEach(k => {
+    document.getElementById('btn-' + k).classList.toggle('active', k === r);
+  });
+  updateTelemetry();
+}
+
+function setView(v) {
+  state.autoSpin = false; updateSpinBtn();
+  if (v === 'iso') { state.targetYaw = -0.58; state.targetPitch = 0.34; state.targetZoom = state.topology === 'spacetime' ? 0.94 : 1.1; state.targetPanX = 35; state.targetPanY = 15; }
+  if (v === 'front') { state.targetYaw = 0; state.targetPitch = 0.12; state.targetZoom = 1.0; state.targetPanX = 35; state.targetPanY = 15; }
+  if (v === 'side') { state.targetYaw = -1.32; state.targetPitch = 0.22; state.targetZoom = 0.92; state.targetPanX = 25; state.targetPanY = 15; }
+}
+
+function toggleSpin() {
+  state.autoSpin = !state.autoSpin;
+  updateSpinBtn();
+}
+function updateSpinBtn() {
+  const b = document.getElementById('btn-spin');
+  b.innerHTML = `<span>自动巡展: ${state.autoSpin ? '开' : '关'}</span>`;
+  b.classList.toggle('active', state.autoSpin);
+}
+
+function toggleTheme() {
+  state.dark = !state.dark;
+  document.body.classList.toggle('dark', state.dark);
+}
+
+updateTelemetry();
+</script>
+
+<style>
+.vcp-float-nav {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 25, 34, 0.92); color: #F4F1EA; border: 1px solid #D6A862;
+  border-radius: 999px; padding: 5px 14px; display: flex; align-items: center; gap: 10px;
+  z-index: 99999; font-family: "Microsoft YaHei", sans-serif; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28); backdrop-filter: blur(6px); white-space: nowrap;
+}
+.vcp-float-nav a { color: #FDE68A; text-decoration: none; font-weight: 700; }
+.vcp-float-nav a:hover { text-decoration: underline; }
+.vcp-float-nav button {
+  background: #146C60; color: #FFF; border: none; border-radius: 999px;
+  padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+</style>
+<div class="vcp-float-nav">
+  <a href="index.html">← 返回 3D 交互体验馆</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="../map/">母拓扑总图</a>
+  <span style="opacity:0.4;">|</span>
+  <button id="vcpFloatCopyBtn" onclick="(function(btn){var u='https://gritmeng.github.io/Value-Chain-Physics/3d/spatio-temporal-net.html';if(navigator.clipboard)navigator.clipboard.writeText(u);btn.textContent='✓ 已复制发群链接';setTimeout(function(){btn.textContent='复制本3D沙盘链接';},2000);})(this)">复制本3D沙盘链接</button>
+</div>
+
+<script>
+(function enableMobileTouchOrbit(){
+  var c = document.getElementById('stage');
+  if (!c || typeof state === 'undefined') return;
+  var tMode = 0, tx = 0, ty = 0, pinchDist = 0;
+  c.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) {
+      tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+      if (state.autoSpin) { state.autoSpin = false; if (typeof updateSpinBtn === 'function') updateSpinBtn(); }
+    } else if (e.touches.length === 2) {
+      tMode = 2;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, {passive: true});
+  c.addEventListener('touchmove', function(e){
+    if (tMode === 1 && e.touches.length === 1) {
+      e.preventDefault();
+      var dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+      state.targetYaw += dx * 0.0075;
+      state.targetPitch = Math.max(-0.25, Math.min(1.18, state.targetPitch + dy * 0.0065));
+    } else if (tMode === 2 && e.touches.length === 2) {
+      e.preventDefault();
+      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinchDist > 10) state.targetZoom = Math.max(0.55, Math.min(1.85, state.targetZoom * (d / pinchDist)));
+      pinchDist = d;
+    }
+  }, {passive: false});
+  c.addEventListener('touchend', function(){ tMode = 0; }, {passive: true});
+})();
+</script>
+
+</body>
+</html>

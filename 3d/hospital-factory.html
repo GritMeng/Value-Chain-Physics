@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>为什么供应链与医院排班是开放复杂巨系统 (OCGS) 与复杂适应系统 (CAS) · 集智读书会第二季离线交互沙盘</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #121417;
+    --body: #24292F;
+    --muted: #57606A;
+    --line: #CBD5E1;
+    --navy: #0E3A63;
+    --steel: #5BA4CF;
+    --blue-bg: #F1F7FC;
+    --red: #B8201A;
+    --red-bg: #FDF3F2;
+    --red-bdr: #D97770;
+    --green: #166534;
+    --green-br: #10A35C;
+    --green-bg: #F0FAF4;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    padding: 16px 22px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+  .hdr {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-left: 7px solid var(--navy);
+    border-radius: 10px;
+    padding: 13px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .hdr h1 { font-size: 19.5px; color: var(--ink); margin-bottom: 3px; }
+  .hdr p { font-size: 12.8px; color: var(--muted); }
+  .domain-switch {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--navy); }
+  .btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .btn.red-act.active { background: var(--red); border-color: var(--red); color: #FFF; }
+  .btn.green-act.active { background: var(--green); border-color: var(--green); color: #FFF; }
+  .kbd-tag {
+    display: inline-block;
+    font-family: Consolas, "Segoe UI", monospace;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.08);
+    margin-right: 4px;
+  }
+  .btn.active .kbd-tag { background: rgba(255, 255, 255, 0.22); color: #FFF; }
+
+  .toolbar {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mode-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctrl-group { display: flex; align-items: center; gap: 10px; }
+  .hotkey-hint {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.62fr 1fr;
+    gap: 14px;
+  }
+  .stage-card, .side-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .card-hdr {
+    background: var(--navy);
+    color: #FFF;
+    font-size: 13.8px;
+    font-weight: 700;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-hdr.red { background: var(--red); }
+  .card-hdr.green { background: var(--green); }
+  .svg-box { padding: 10px 12px; background: #FFFFFF; }
+  svg { width: 100%; height: auto; display: block; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 13px 14px;
+  }
+  .m-box {
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    transition: all 0.22s ease;
+  }
+  .m-box.bad { background: var(--red-bg); border-color: var(--red); }
+  .m-box.good { background: var(--green-bg); border-color: var(--green); }
+  .m-lbl { font-size: 11.8px; color: var(--muted); font-weight: 700; }
+  .m-prev {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .m-val { font-size: 18.5px; font-weight: 800; margin: 4px 0 3px; color: var(--ink); }
+  .m-box.bad .m-val { color: var(--red); }
+  .m-box.good .m-val { color: var(--green); }
+  .m-sub { font-size: 11.5px; color: var(--body); }
+
+  .explain-box {
+    margin: 0 14px 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--blue-bg);
+    border: 1.5px solid var(--steel);
+    font-size: 12.8px;
+  }
+  .explain-box h3 { font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+  .explain-box ul { padding-left: 18px; }
+  .explain-box li { margin-bottom: 5px; }
+
+  .footer-note {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="医院手术排班 ↔ 制造车间排产 ↔ 纯拓扑网 1:1 严格同构交互沙盘"/>
+<meta property="og:description" content="一键切换三态行业外壳，看清为什么医院抢重症床与工厂抢通用芯片在底层共享同一套非交换耦合结构。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/3d/hospital-factory.html"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/spatio_temporal_3d_loop.gif"/>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1>为什么现代供应链与医院排班是“开放复杂巨系统 (OCGS)”与“复杂适应系统 (CAS)”</h1>
+      <p>集智俱乐部【AI 时代复杂组织架构读书会】第二季离线交互沙盘 · 孟凡淳 (Grit Meng) · 纯科学机理同构演示</p>
+    </div>
+    <div class="domain-switch">
+      <button class="btn active" id="dom-hosp" onclick="setDomain('hosp')"><span class="kbd-tag">H</span>具象 ①：三甲医院 2 台手术</button>
+      <button class="btn" id="dom-mfg" onclick="setDomain('mfg')"><span class="kbd-tag">M</span>具象 ②：全球制造供应链</button>
+      <button class="btn" id="dom-topo" onclick="setDomain('topo')"><span class="kbd-tag">T</span>剥去具象：纯拓扑动态网 (CAS / OCGS)</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="mode-group">
+      <button class="btn" id="m-tree" onclick="setMode('tree')"><span class="kbd-tag">1</span>树状独立假象（局部拆分成立）</button>
+      <button class="btn red-act active" id="m-lock" onclick="setMode('lock')"><span class="kbd-tag">2</span>占了较早公共资源 · 恶果涌现（CAS 振荡）</button>
+      <button class="btn green-act" id="m-heal" onclick="setMode('heal')"><span class="kbd-tag">3</span>跨期调换置换 · 是耦合不是冲突（三灯同绿）</button>
+      <button class="btn red-act" id="m-shock" onclick="setMode('shock')"><span class="kbd-tag">4</span>开放断供（Ω = ∅ 刹停 → 环外活人 Φ）</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="hotkey-hint">翻页笔 ←/→ 逐拍演进 ｜ Space 触发 Φ</span>
+      <button class="btn" onclick="playAutoTour()" id="btn-tour">▶ 自动连播</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="stage-card">
+      <div class="card-hdr" id="stage-hdr">
+        <span id="stage-title">实时拓扑传导视图</span>
+        <span id="stage-badge" style="font-size:11.8px; opacity:0.94; flex-shrink:0;">■ 方框 = 可储存存量  |  ○ 圆环 = 随时间流逝产能（不可储存）</span>
+      </div>
+      <div class="svg-box">
+        <svg id="net-svg" viewBox="0 0 860 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="card-hdr" id="side-hdr">
+        <span>一体四面异质量纲实时状态（事前无折算汇率 · 路径依赖不可积）</span>
+      </div>
+      <div class="metrics" id="metrics-panel"></div>
+      <div class="explain-box" id="explain-panel"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    本沙盘 100% 离线原生运行（零外部依赖）。支持翻页笔（PageUp / PageDown / ← / →）、数字键 1–4、字母键 H（医院）/ M（制造）/ T（剥去具象纯拓扑网）及空格键（触发环外活人 Φ 重划边界）。
+  </div>
+</div>
+
+<script>
+const DOMAINS = {
+  mfg: {
+    name: "现代制造 20 层耦合供应网",
+    orderA: "高优订单 A（周四才齐套）",
+    orderASub: "缺专用定制慢件 · 物理最早周四开工",
+    orderB: "普通急单 B（周一其余全齐）",
+    orderBSub: "其余 99 颗料已在库 · 等芯片周一上线",
+    slowPart: "■ A 专用定制慢件",
+    slowSub: "跨期存量：周一库存 0（周四到货）",
+    spotShared: "■ 第1批(较早)：周一现库100颗芯片",
+    tueShared: "■ 第2批(较晚)：周三到100颗芯片",
+    slotRing: "○ 周一白班总装产线排他工时",
+    shockEvent: "● 开放边界突发：周三在途芯片航班延误断供（Ω = ∅）",
+    phiFix: "环外活人启动 Φ：启用认证替代芯片组 / 重划软规则（Π_k → Π_{k+1}）"
+  },
+  hosp: {
+    name: "三甲医院多台并发手术排程网",
+    orderA: "高优择期手术 A（周四齐套）",
+    orderASub: "缺定制介入支架 · 最早周四开台",
+    orderB: "常规急需手术 B（周一全齐）",
+    orderBSub: "主刀与麻醉已就位 · 等共用腔镜包开台",
+    slowPart: "■ A 专用定制介入支架",
+    slowSub: "跨期存量：周一在库 0（周四送达）",
+    spotShared: "■ 第1套(较早)：周一现库腔镜包",
+    tueShared: "■ 第2套(较晚)：周三到腔镜包",
+    slotRing: "○ 周一 08–12 点百级层流手术室时段",
+    shockEvent: "● 开放边界突发：周三灭菌设备故障致耗材断供（Ω = ∅）",
+    phiFix: "环外院长/主任启动 Φ：跨院区调拨备用耗材包重划排程边界（Π_k → Π_{k+1}）"
+  },
+  topo: {
+    name: "剥去行业具象后的多层有向耦合拓扑网 (OCGS / CAS)",
+    orderA: "并发节点 d₁ (t_ready = τ₂)",
+    orderASub: "纵向分支 S_a = 0 → 与门 ∧₁ = 1×0 = 0",
+    orderB: "并发节点 d₂ (t_ready = τ₀)",
+    orderBSub: "私有分支 S_b = 1 · 待共享节点 S_shared(τ₀)",
+    slowPart: "■ 存量节点 S_a(τ₀) = 0",
+    slowSub: "跨期存量：τ₂ 时刻外部输入到达",
+    spotShared: "■ 共享咽喉 S_shared(τ₀) = 1",
+    tueShared: "■ 跨期存量 S_shared(τ₁) = 1",
+    slotRing: "○ 流逝容量节点 R₁(t)：∫R(t)dt 随秒流逝不可储存",
+    shockEvent: "● 开放边界扰动 ΔX_ext：S_shared(τ₁) → 0，第 k 代可行域 Ω(C_k) = ∅",
+    phiFix: "环外元层算子 Φ : Π_k → Π_{k+1} 接入备份拓扑边 S_alt，恢复全网有向流通"
+  }
+};
+
+let curDomain = "hosp";
+let curMode = "lock";
+let tourTimer = null;
+let phiTriggered = false;
+
+const STEP_STATES = [
+  { mode: "tree", phi: false },
+  { mode: "lock", phi: false },
+  { mode: "heal", phi: false },
+  { mode: "shock", phi: false },
+  { mode: "shock", phi: true }
+];
+
+function curStepIndex() {
+  return STEP_STATES.findIndex(s => s.mode === curMode && s.phi === phiTriggered);
+}
+
+function applyStep(idx) {
+  const clamped = (idx + STEP_STATES.length) % STEP_STATES.length;
+  const st = STEP_STATES[clamped];
+  curMode = st.mode;
+  phiTriggered = st.phi;
+  ["tree", "lock", "heal", "shock"].forEach(k => {
+    document.getElementById("m-" + k).classList.toggle("active", k === curMode);
+  });
+  render();
+}
+
+function setDomain(d) {
+  curDomain = d;
+  document.getElementById("dom-mfg").classList.toggle("active", d === "mfg");
+  document.getElementById("dom-hosp").classList.toggle("active", d === "hosp");
+  document.getElementById("dom-topo").classList.toggle("active", d === "topo");
+  render();
+}
+
+function setMode(m) {
+  curMode = m;
+  phiTriggered = false;
+  ["tree", "lock", "heal", "shock"].forEach(k => {
+    document.getElementById("m-" + k).classList.toggle("active", k === m);
+  });
+  render();
+}
+
+function triggerPhi() {
+  curMode = "shock";
+  phiTriggered = true;
+  ["tree", "lock", "heal", "shock"].forEach(k => {
+    document.getElementById("m-" + k).classList.toggle("active", k === "shock");
+  });
+  render();
+}
+
+function playAutoTour() {
+  if (tourTimer) {
+    clearInterval(tourTimer);
+    tourTimer = null;
+    document.getElementById("btn-tour").textContent = "▶ 自动连播";
+    return;
+  }
+  applyStep(0);
+  document.getElementById("btn-tour").textContent = "■ 停止连播";
+  tourTimer = setInterval(() => {
+    applyStep(curStepIndex() + 1);
+  }, 3400);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const k = e.key;
+  if (k === "1") { setMode("tree"); e.preventDefault(); }
+  else if (k === "2") { setMode("lock"); e.preventDefault(); }
+  else if (k === "3") { setMode("heal"); e.preventDefault(); }
+  else if (k === "4") { setMode("shock"); e.preventDefault(); }
+  else if (k === "h" || k === "H") { setDomain("hosp"); e.preventDefault(); }
+  else if (k === "m" || k === "M") { setDomain("mfg"); e.preventDefault(); }
+  else if (k === "t" || k === "T") { setDomain("topo"); e.preventDefault(); }
+  else if (k === " ") {
+    if (curMode !== "shock") { setMode("shock"); }
+    else { phiTriggered = !phiTriggered; render(); }
+    e.preventDefault();
+  } else if (k === "ArrowRight" || k === "PageDown") {
+    applyStep(curStepIndex() + 1);
+    e.preventDefault();
+  } else if (k === "ArrowLeft" || k === "PageUp") {
+    applyStep(curStepIndex() - 1);
+    e.preventDefault();
+  }
+});
+
+function render() {
+  const D = DOMAINS[curDomain];
+  const svg = document.getElementById("net-svg");
+  const stHdr = document.getElementById("stage-hdr");
+  const stTitle = document.getElementById("stage-title");
+  const ep = document.getElementById("explain-panel");
+
+  stHdr.className = "card-hdr " + (curMode === "lock" || (curMode === "shock" && !phiTriggered) ? "red" : (curMode === "heal" || phiTriggered ? "green" : ""));
+
+  let h = `<defs>
+    <marker id="arr-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B8201A"/></marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#10A35C"/></marker>
+    <marker id="arr-navy" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0E3A63"/></marker>
+  </defs>`;
+
+  if (curDomain === "topo") {
+    renderPureTopology(h, stTitle, ep);
+    return;
+  }
+
+  if (curMode === "tree") {
+    stTitle.textContent = `① 少品种独立树假象（${D.name}若无跨树共享资源，局部独立拆分成立）`;
+    h += `<line x1="430" y1="34" x2="430" y2="472" stroke="#0E3A63" stroke-width="3" stroke-dasharray="10,7"/>`;
+    h += `<rect x="330" y="16" width="200" height="30" rx="6" fill="#F1F7FC" stroke="#0E3A63"/>`;
+    h += `<text x="430" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0E3A63">✓ 局部独立切分线成立</text>`;
+
+    h += nodeBox(75, 76, 290, 76, D.orderA, "用独立专属料 · 与右树零交集", "#FFFFFF", "#0E3A63");
+    h += nodeBox(495, 76, 290, 76, D.orderB, "用独立专属料 · 与左树零交集", "#FFFFFF", "#166534");
+    h += nodeBox(75, 236, 290, 76, "■ A 专属物料组", "左树内部独立加减法", "#F1F7FC", "#0E3A63");
+    h += nodeBox(495, 236, 290, 76, "■ B 专属物料组", "右树内部独立加减法", "#F0FAF4", "#166534");
+    h += ringNode(220, 418, 138, 38, "○ A 专属时段", "互不争抢", "#F1F7FC", "#0E3A63");
+    h += ringNode(640, 418, 138, 38, "○ B 专属时段", "互不争抢", "#F0FAF4", "#166534");
+
+    h += `<path d="M220,231 L220,158" stroke="#0E3A63" stroke-width="3" marker-end="url(#arr-navy)"/>`;
+    h += `<path d="M640,231 L640,158" stroke="#10A35C" stroke-width="3" marker-end="url(#arr-green)"/>`;
+    h += `<path d="M220,375 L220,318" stroke="#0E3A63" stroke-width="3" marker-end="url(#arr-navy)"/>`;
+    h += `<path d="M640,375 L640,318" stroke="#10A35C" stroke-width="3" marker-end="url(#arr-green)"/>`;
+
+    setMetrics([
+      { lbl: "切面① 订单准时交付 [T]", prev: "", val: "互不干扰", sub: "左树怎么调都不影响右树", cls: "" },
+      { lbl: "切面② 易逝时段利用 [η]", prev: "", val: "独立排程", sub: "无跨线共享硬稀缺冲突", cls: "" },
+      { lbl: "切面③ 库存占压周转 [I]", prev: "", val: "线性可加", sub: "总账 = 左树 + 右树 (1+1=2)", cls: "" },
+      { lbl: "切面④ 显性内耗 ΔW_m", prev: "", val: "ΔW_m = 0", sub: "Ω_global = Ω₁ × Ω₂ 分权自治成立", cls: "good" }
+    ]);
+    ep.innerHTML = `<h3>为什么场外容易误以为供应链只是进销存？</h3>
+      <ul>
+        <li>当各业务线<strong>完全不共用稀缺节点</strong>时，全局可行域等于各局部可行域直积（<code>Ω_global = Ω₁ × Ω₂</code>），向量目标各积各的互不牵连。</li>
+        <li>此时按部门独立拆开各自管各自的完全成立；<strong>但现代多品种制造与三甲医院水下根本不长这样</strong>（按 <code>→</code> 或点第 ② 幕掀开水下真相）。</li>
+      </ul>`;
+  } else if (curMode === "lock") {
+    stTitle.textContent = `② 异质性耦合网：晚齐套 A 占了较早公共物料资源 → 三重恶果与 CAS 全局振荡`;
+    h += `<line x1="430" y1="46" x2="412" y2="112" stroke="#B8201A" stroke-width="3" stroke-dasharray="8,5"/>`;
+    h += `<line x1="445" y1="130" x2="416" y2="200" stroke="#B8201A" stroke-width="3"/>`;
+    h += `<rect x="290" y="14" width="280" height="30" rx="6" fill="#FDF3F2" stroke="#B8201A"/>`;
+    h += `<text x="430" y="34" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#B8201A">✕ 共享咽喉处局部部门切分线物理崩断</text>`;
+
+    h += nodeBox(42, 72, 336, 82, D.orderA, D.orderASub, "#FDF3F2", "#B8201A");
+    h += nodeBox(482, 72, 336, 82, D.orderB, "✕ 红灯①：被跨网抢走现货，今日断料停摆", "#FDF3F2", "#B8201A");
+
+    h += nodeBox(28, 246, 246, 82, D.slowPart, D.slowSub, "#FFFFFF", "#B8201A");
+    h += nodeBox(292, 246, 278, 86, D.spotShared, "✕ 红灯③：被高优 A 提前占住压仓干等", "#FDF3F2", "#B8201A");
+    h += nodeBox(588, 246, 244, 82, D.tueShared, "周四前必到 · 本可准时接上 A", "#F1F7FC", "#0E3A63");
+
+    h += ringNode(435, 426, 268, 43, D.slotRing, "✕ 红灯②：A与B皆开不了工，开班即空转流逝", "#FDF3F2", "#B8201A");
+
+    h += `<path d="M210,156 C210,206 385,196 414,240" fill="none" stroke="#B8201A" stroke-width="4.2" marker-end="url(#arr-red)"/>`;
+    h += `<circle r="6.2" fill="#B8201A"><animateMotion dur="1.4s" repeatCount="indefinite" path="M210,156 C210,206 385,196 414,240"/></circle>`;
+
+    h += `<path d="M150,242 L182,160" fill="none" stroke="#B8201A" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>`;
+    h += `<path d="M462,243 C515,196 608,196 634,160" fill="none" stroke="#B8201A" stroke-width="3.4" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>`;
+    h += `<path d="M435,334 L435,378" fill="none" stroke="#B8201A" stroke-width="3.4" marker-end="url(#arr-red)"/>`;
+
+    setMetrics([
+      { lbl: "切面① 订单准时交付 [T]", prev: "错绑后果", val: "单 B 当场逾期违约", sub: "高优 A 周四才开，单 B 今日无料停工", cls: "bad" },
+      { lbl: "切面② 流逝产能利用 [η]", prev: "错绑后果", val: "0% 空转永久流逝", sub: "从开班那一秒起空着就在流失，不可储存", cls: "bad" },
+      { lbl: "切面③ 库存占压周转 [I]", prev: "错绑后果", val: "100 颗压仓呆滞", sub: "现货冻在库房空等周四慢件", cls: "bad" },
+      { lbl: "切面④ 200万节点 CAS 涌现", prev: "局部理性 ≠ 全局可行", val: "停线 + 爆仓并存", sub: "显性同维内耗 ΔW_m > 0（路径依赖死结）", cls: "bad" }
+    ]);
+    ep.innerHTML = `<h3>前提：现库唯一 1 套但周三还到 1 套（共 2 套够用），为什么占了早货当场三输？</h3>
+      <ul>
+        <li><strong>区分真短缺与异质耦合</strong>：若后面不再到货（全局仅 1 套），自该保高优 A；但<strong>周三（赶在周四 A 开工前）还会再到 1 套</strong>，总量 2 套本无冲突。晚齐套的 A 提前占住现库唯一现货，当场导致 B 今日停摆、流逝产能空转、早到现货压仓。</li>
+        <li><strong>宏观非线性涌现</strong>：放大到 50 万需求 × 200 万节点，各单元纷纷抢占较早公共资源，哪怕预测 100% 准、全员零私心，宏观仍涌现<strong>“一边停工违约、一边高库存爆仓”</strong>（Choi et al., 2001）。</li>
+      </ul>`;
+  } else if (curMode === "heal") {
+    stTitle.textContent = `③ 跨期调换置换（现库现货给 B、周三新到给 A）：揭示是“异质性耦合”而非冲突`;
+    h += `<rect x="18" y="14" width="824" height="472" rx="12" fill="none" stroke="#0E3A63" stroke-width="3.2"/>`;
+    h += `<rect x="34" y="23" width="520" height="28" rx="6" fill="#0E3A63"/>`;
+    h += `<text x="294" y="42" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#FFFFFF">跨期调换置换：现库唯一现货给今日齐套的 B，周三新到批次给周四开工的 A</text>`;
+
+    h += nodeBox(42, 72, 336, 82, D.orderA, "✓ 绿灯①：调换用周三新批，周四 100% 准交", "#F0FAF4", "#166534");
+    h += nodeBox(482, 72, 336, 82, D.orderB, "✓ 绿灯②：接过今日现货立即齐套开工发走", "#F0FAF4", "#166534");
+
+    h += nodeBox(28, 248, 246, 82, D.slowPart, "周四准时汇合高优 A", "#F1F7FC", "#0E3A63");
+    h += nodeBox(292, 248, 278, 82, D.spotShared, "✓ 今日直接投产周转 · 零压仓陪等", "#F0FAF4", "#166534");
+    h += nodeBox(588, 248, 244, 82, D.tueShared, "✓ 精准衔接高优 A 周四开工", "#F1F7FC", "#0E3A63");
+
+    h += ringNode(435, 426, 268, 43, D.slotRing, "✓ 绿灯③：今日易逝时段 100% 满载救活", "#F0FAF4", "#166534");
+
+    h += `<path d="M230,156 C265,212 655,192 698,242" fill="none" stroke="#0E3A63" stroke-width="4" marker-end="url(#arr-navy)"/>`;
+    h += `<circle r="6" fill="#0E3A63"><animateMotion dur="1.6s" repeatCount="indefinite" path="M230,156 C265,212 655,192 698,242"/></circle>`;
+
+    h += `<path d="M446,245 C478,196 598,196 634,160" fill="none" stroke="#10A35C" stroke-width="4.4" marker-end="url(#arr-green)"/>`;
+    h += `<circle r="6.3" fill="#10A35C"><animateMotion dur="1.3s" repeatCount="indefinite" path="M446,245 C478,196 598,196 634,160"/></circle>`;
+
+    h += `<path d="M652,156 C672,288 642,364 584,386" fill="none" stroke="#10A35C" stroke-width="4" marker-end="url(#arr-green)"/>`;
+
+    setMetrics([
+      { lbl: "切面① 订单准时交付 [T]", prev: "前态：单 B 逾期违约 ➔", val: "A 与 B 100% 准交", sub: "高优承诺零受损，急单违约直接清零", cls: "good" },
+      { lbl: "切面② 流逝产能利用 [η]", prev: "前态：0% 空转流逝 ➔", val: "100% 满载救活", sub: "把原本一秒秒流逝的当班时间转化为有效产出", cls: "good" },
+      { lbl: "切面③ 库存占压周转 [I]", prev: "前态：100 颗压仓 ➔", val: "0 陪等 · 周转提速", sub: "不加一分钱安全库存，现金占压同步下降", cls: "good" },
+      { lbl: "切面④ 显性内耗 ΔW_cancel", prev: "前态：ΔW_m > 0 ➔", val: "ΔW_cancel = 0", sub: "是异质性耦合而非冲突，置换后同向共赢", cls: "good" }
+    ]);
+    ep.innerHTML = `<h3>本质揭示：本来目的并不冲突，其实是“异质性耦合”而不是冲突</h3>
+      <ul>
+        <li><strong>是耦合，并不是冲突</strong>：把现库唯一现货置换给今日已齐套的 B、把 A 调换到周三新到批次，四项异质指标无需妥协全部同向变好——证明表面上的“目的冲突”全由<strong>异质性耦合</strong>造成。</li>
+        <li><strong>两步多项式可计算</strong>：第一步沿依赖网逆拉<strong>可储存存量</strong>，第二步齐套窗内单调排满<strong>随时间流逝的产能</strong>，普通笔记本 <strong>&lt; 5 分钟</strong>算穿 200 万节点。</li>
+      </ul>`;
+  } else if (curMode === "shock") {
+    if (!phiTriggered) {
+      stTitle.textContent = `④ 开放系统外部突变冲击：当期可行域归零 (Ω = ∅) → 一阶代码严禁越权改合同`;
+      h += `<rect x="24" y="20" width="812" height="44" rx="8" fill="#FDF3F2" stroke="#B8201A" stroke-width="2.5"/>`;
+      h += `<text x="430" y="47" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#B8201A">${D.shockEvent}</text>`;
+
+      h += nodeBox(42, 92, 336, 82, D.orderA, "● 硬契约冲突：周四交期撞上断供硬墙", "#FDF3F2", "#B8201A");
+      h += nodeBox(482, 92, 336, 82, D.orderB, "✓ 今日已按统一协议正常履约不受波及", "#F0FAF4", "#166534");
+
+      h += nodeBox(50, 254, 346, 86, "✕ 周三在途批次断供归零", "第 k 代可行集 Ω_feasible(C_k) = ∅（界内无解）", "#FDF3F2", "#B8201A");
+      h += `<rect x="442" y="244" width="376" height="106" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>`;
+      h += `<text x="630" y="276" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#B8201A">塔斯基对象/元语言隔离：一阶代码刹停上报</text>`;
+      h += `<text x="630" y="302" text-anchor="middle" font-size="12.4" fill="#24292F">因果血缘秒级定位撞墙软规则，递交环外担责活人</text>`;
+      h += `<g style="cursor:pointer" onclick="triggerPhi()"><rect x="488" y="314" width="284" height="28" rx="6" fill="#0E3A63"/><text x="630" y="333" text-anchor="middle" font-size="12.4" font-weight="bold" fill="#FFFFFF">▶ 点击或按 Space：环外活人执行 Φ 重划边界</text></g>`;
+
+      h += ringNode(430, 426, 334, 40, "纯净外部残差 ΔX_residual 100% 显露", "因界内已清零人为内耗，报警 100% 是真外部盲区", "#F1F7FC", "#0E3A63");
+      h += `<path d="M210,250 L210,180" stroke="#B8201A" stroke-width="4" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>`;
+
+      setMetrics([
+        { lbl: "第 k 代界内可行域 Ω(C_k)", prev: "外部断供冲击", val: "Ω = ∅ (空集无解)", sub: "开放世界突变击穿第 k 代旧规则边界", cls: "bad" },
+        { lbl: "硅基一阶引擎动作", prev: "对象层硬护栏", val: "严禁擅改外部合同", sub: "不越权编假数平账，精准上报撞墙血缘", cls: "" },
+        { lbl: "残差信号纯度 ΔX_residual", prev: "零内耗踏板 S_k*", val: "100% 真外部盲区", sub: "无内部互搏假火警掩盖，真问题一眼显形", cls: "good" },
+        { lbl: "待触发环外主权", prev: "按 Space 键触发", val: "等待环外活人 Φ", sub: "判“该不该”与重划规则必须归活人", cls: "bad" }
+      ]);
+      ep.innerHTML = `<h3>为什么“界内最优”是向外破界最干净的起跳板？</h3>
+        <ul>
+          <li><strong>内部不折腾，真盲区才显形</strong>：正因为平时先把界内人为拉扯清零（<code>ΔW = 0</code>），此刻冒出的报警才是 100% 纯粹的外部真问题。</li>
+          <li><strong>代码不坐牢，活人掌破界</strong>：一阶程序与监控 Agent 无权自改外部契约（按 <code>Space</code> 或点击蓝钮，看环外活人启动 <code>Φ</code> 扩界）。</li>
+        </ul>`;
+    } else {
+      stTitle.textContent = `④ 环外活人行使二阶重划界 (Φ : Π_k → Π_{k+1})：软边界扩界新生，闭环跨代进化`;
+      h += `<rect x="24" y="20" width="812" height="44" rx="8" fill="#F0FAF4" stroke="#166534" stroke-width="2.5"/>`;
+      h += `<text x="430" y="47" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#166534">✓ ${D.phiFix}</text>`;
+
+      h += nodeBox(42, 92, 336, 82, D.orderA, "✓ 新边界 Π_{k+1} 下重新锚定可行履约轨线", "#F0FAF4", "#166534");
+      h += nodeBox(482, 92, 336, 82, D.orderB, "✓ 今日正常完工交付", "#F0FAF4", "#166534");
+
+      h += nodeBox(42, 254, 358, 86, "■ 启用二阶重划界新资源池 (Π_{k+1})", "认证替代料 / 跨院区调拨纳入第 k+1 代规则库", "#F0FAF4", "#166534");
+      h += nodeBox(442, 254, 376, 86, "碳硅双层正交共生 Φ_Human ⊗ A_Silicon", "活人担责破界立新规 → 硅基底座极速重算全网", "#F1F7FC", "#0E3A63");
+
+      h += ringNode(430, 426, 342, 40, "跨代残余损耗单调压降 W_min(Π_{k+1}) ≤ W_min(Π_k)", "界内最优成为二阶不断向外破界的坚实起跳板", "#F0FAF4", "#166534");
+      h += `<path d="M220,250 L212,180" stroke="#10A35C" stroke-width="4.4" marker-end="url(#arr-green)"/>`;
+      h += `<circle r="6.3" fill="#10A35C"><animateMotion dur="1.3s" repeatCount="indefinite" path="M220,250 L212,180"/></circle>`;
+
+      setMetrics([
+        { lbl: "第 k+1 代新可行域 Ω(C_{k+1})", prev: "前态：Ω = ∅ ➔", val: "Ω ≠ ∅ (扩界走通)", sub: "环外活人重划软规则打开新可行走廊", cls: "good" },
+        { lbl: "跨代残余损耗下界", prev: "Π_k → Π_{k+1} ➔", val: "单调压降 ↓", sub: "新替代规则沉淀为下一代常态免疫力", cls: "good" },
+        { lbl: "硅基重算落盘", prev: "200 万耦合节点 ➔", val: "< 5 分钟全网收敛", sub: "新规则注入后确定性输出唯一新轨线 S_{k+1}*", cls: "good" },
+        { lbl: "复杂组织架构终局", prev: "碳硅三层正交 ➔", val: "冷看结构 · 暖放活人", sub: "协议算硬约束，大模型管语义，活人掌破界", cls: "good" }
+      ]);
+      ep.innerHTML = `<h3>“冷看结构，暖放活人”的跨代进化闭环</h3>
+        <ul>
+          <li><strong>先冷定结构，再暖放活人</strong>：把一线聪明人从拨表格抢料背锅的人才黑洞里解放出来，安放到增量创新与环外破界主权上。</li>
+          <li>每一次破界重构的新规则都沉淀进第 <code>k+1</code> 代形式模型，驱动复杂组织向更高阶秩序持续进化。</li>
+        </ul>`;
+    }
+  }
+
+  svg.innerHTML = h;
+}
+
+function renderPureTopology(defsHtml, stTitle, ep) {
+  const svg = document.getElementById("net-svg");
+  let h = defsHtml;
+
+  // Subtle layered grid backdrop showing stripped pure mathematical graph space
+  h += `<rect x="14" y="12" width="832" height="476" rx="10" fill="#FCFDFE" stroke="#CBD5E1" stroke-width="1.5"/>`;
+  h += `<text x="32" y="36" font-size="11.8" font-weight="bold" fill="#57606A">L1 开放任务层 D</text>`;
+  h += `<text x="32" y="182" font-size="11.8" font-weight="bold" fill="#57606A">L2 全或无与门超边 ∧</text>`;
+  h += `<text x="32" y="314" font-size="11.8" font-weight="bold" fill="#57606A">L3 存量节点 ■ S</text>`;
+  h += `<text x="32" y="440" font-size="11.8" font-weight="bold" fill="#57606A">L4 流逝容量 ○ R(t)</text>`;
+  h += `<line x1="24" y1="126" x2="836" y2="126" stroke="#E2E8F0" stroke-dasharray="5,5"/>`;
+  h += `<line x1="24" y1="246" x2="836" y2="246" stroke="#E2E8F0" stroke-dasharray="5,5"/>`;
+  h += `<line x1="24" y1="382" x2="836" y2="382" stroke="#E2E8F0" stroke-dasharray="5,5"/>`;
+
+  const circleNode = (cx, cy, r, lbl, sub, fill, stroke, pulse) => {
+    let p = pulse ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="2.2"><animate attributeName="r" values="${r};${r+13}" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="1.5s" repeatCount="indefinite"/></circle>` : "";
+    return `<g>${p}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.6"/>
+      <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="13" font-weight="bold" fill="#121417">${lbl}</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${stroke}">${sub}</text></g>`;
+  };
+  const gateNode = (cx, cy, lbl, stateTxt, fill, stroke) => `<g>
+    <polygon points="${cx},${cy-26} ${cx+34},${cy-8} ${cx+24},${cy+24} ${cx-24},${cy+24} ${cx-34},${cy-8}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>
+    <text x="${cx}" y="${cy - 1}" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#121417">${lbl}</text>
+    <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="10.4" font-weight="bold" fill="${stroke}">${stateTxt}</text></g>`;
+  const stockSq = (cx, cy, w, hgt, lbl, sub, fill, stroke) => `<g>
+    <rect x="${cx-w/2}" y="${cy-hgt/2}" width="${w}" height="${hgt}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+    <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12.4" font-weight="bold" fill="#121417">${lbl}</text>
+    <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${stroke}">${sub}</text></g>`;
+  const flowRing = (cx, cy, rx, ry, lbl, sub, fill, stroke, drain) => {
+    let anim = drain ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#B8201A" stroke-width="2.5" stroke-dasharray="10,6"><animate attributeName="stroke-dashoffset" values="0;32" dur="1.1s" repeatCount="indefinite"/></ellipse>` : "";
+    return `<g><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>${anim}
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12.4" font-weight="bold" fill="#121417">${lbl}</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10.6" font-weight="bold" fill="${stroke}">${sub}</text></g>`;
+  };
+  const pulseEdge = (pathD, col, marker, dur, dashed) => {
+    let dsh = dashed ? ` stroke-dasharray="7,5"` : "";
+    let dot = dur ? `<circle r="5.5" fill="${col}"><animateMotion dur="${dur}" repeatCount="indefinite" path="${pathD}"/></circle>` : "";
+    return `<path d="${pathD}" fill="none" stroke="${col}" stroke-width="3.2"${dsh} marker-end="url(#${marker})"/>${dot}`;
+  };
+
+  if (curMode === "tree") {
+    stTitle.textContent = "纯拓扑 ① 退化独立森林（无共享节点：Ω_global = Ω₁ × Ω₂ × Ω₃，非复杂巨系统）";
+    [240, 480, 710].forEach((x, idx) => {
+      const i = idx + 1;
+      h += pulseEdge(`M${x},284 L${x},210`, "#0E3A63", "arr-navy", "1.6s", false);
+      h += pulseEdge(`M${x},154 L${x},108`, "#10A35C", "arr-green", "1.6s", false);
+      h += pulseEdge(`M${x},404 L${x},344`, "#0E3A63", "arr-navy", "", false);
+      h += circleNode(x, 76, 30, `d_${i}`, "独立树", "#FFFFFF", "#0E3A63", false);
+      h += gateNode(x, 182, `∧_${i}`, "1×1=1", "#F1F7FC", "#0E3A63");
+      h += stockSq(x, 314, 132, 54, `■ S_${i}`, "私有存量", "#F1F7FC", "#0E3A63");
+      h += flowRing(x, 438, 82, 30, `○ R_${i}(t)`, "独立时间槽", "#F0FAF4", "#166534", false);
+    });
+    h += `<line x1="360" y1="42" x2="360" y2="472" stroke="#0E3A63" stroke-width="2.2" stroke-dasharray="8,6"/>`;
+    h += `<line x1="595" y1="42" x2="595" y2="472" stroke="#0E3A63" stroke-width="2.2" stroke-dasharray="8,6"/>`;
+    setMetrics([
+      { lbl: "拓扑连通结构", prev: "无跨树边", val: "G = G₁ ⊔ G₂ ⊔ G₃", sub: "各子图零共享稀缺顶点", cls: "good" },
+      { lbl: "全局可行域结构", prev: "西蒙近可分解特例", val: "Ω = ∏ Ω_i", sub: "局部可行直积即全局可行", cls: "good" },
+      { lbl: "向量目标可积性", prev: "路径无关", val: "各分量独立可加", sub: "先后次序不改变任何节点终态", cls: "good" },
+      { lbl: "系统定性归属", prev: "简单可分解系统", val: "分权自治即可", sub: "Excel 或局部独立求解器可解", cls: "" }
+    ]);
+    ep.innerHTML = `<h3>剥掉行业外衣看本质：什么时候根本不需要复杂系统科学？</h3>
+      <ul>
+        <li>擦掉“医院、工厂”名字后，如果底层图是<strong>互不交叉的独立树</strong>，谁先算谁后算都不影响别人。</li>
+        <li>按 <code>2</code> 或翻页键切到<strong>真实共享耦合网</strong>，一眼就能看清为什么真实世界是 CAS 与开放复杂巨系统。</li>
+      </ul>`;
+  } else if (curMode === "lock") {
+    stTitle.textContent = "纯拓扑 ② 异质强耦合网：局部贪婪占住高介数节点 S*(τ₀) → 级联阻塞波与双时钟错配 (CAS / OCGS)";
+    // Cascading red shock edges
+    h += pulseEdge("M188,286 L232,208", "#B8201A", "arr-red", "", true);
+    h += pulseEdge("M250,154 L250,108", "#B8201A", "arr-red", "", true);
+    // Greedy lock from d1/gate1 onto S*(tau0)
+    h += pulseEdge("M272,204 C310,248 395,258 435,286", "#B8201A", "arr-red", "1.2s", false);
+    // Cascading starvation wave from S*(tau0) -> gate2 -> d2 and -> gate3 -> d3
+    h += pulseEdge("M482,286 L502,210", "#B8201A", "arr-red", "1.4s", true);
+    h += pulseEdge("M510,154 L510,108", "#B8201A", "arr-red", "1.4s", true);
+    h += pulseEdge("M518,292 C595,260 668,242 716,208", "#B8201A", "arr-red", "1.6s", true);
+    h += pulseEdge("M736,154 L736,108", "#B8201A", "arr-red", "1.6s", true);
+    // Perishable capacity starving below
+    h += pulseEdge("M480,344 L480,402", "#B8201A", "arr-red", "1.3s", true);
+    h += pulseEdge("M720,344 L720,402", "#B8201A", "arr-red", "1.5s", true);
+
+    h += circleNode(250, 76, 30, "d₁(τ₂)", "高优·缺S_a", "#FDF3F2", "#B8201A", false);
+    h += circleNode(510, 76, 30, "d₂(τ₀)", "✕ 级联停摆", "#FDF3F2", "#B8201A", true);
+    h += circleNode(736, 76, 30, "d₃(τ₀)", "✕ 连环波及", "#FDF3F2", "#B8201A", true);
+
+    h += gateNode(250, 182, "∧₁", "0×1 = 0", "#FDF3F2", "#B8201A");
+    h += gateNode(510, 182, "∧₂", "1×0 = 0", "#FDF3F2", "#B8201A");
+    h += gateNode(736, 182, "∧₃", "1×0 = 0", "#FDF3F2", "#B8201A");
+
+    h += stockSq(185, 314, 132, 54, "■ S_a = 0", "τ₂ 才到达", "#FFFFFF", "#B8201A");
+    h += stockSq(470, 314, 184, 58, "■ S*(τ₀) = 1 [共享咽喉]", "✕ 被 d₁ 占住囤积", "#FDF3F2", "#B8201A");
+    h += stockSq(716, 314, 146, 54, "■ S*(τ₁) = 1", "跨期未统筹", "#F1F5F9", "#64748B");
+
+    h += flowRing(480, 438, 128, 32, "○ R₁(t) 持续流逝", "✕ 空转耗散 = 0%", "#FDF3F2", "#B8201A", true);
+    h += flowRing(726, 438, 96, 30, "○ R₂(t) 流逝", "✕ 级联欠载", "#FDF3F2", "#B8201A", true);
+
+    setMetrics([
+      { lbl: "Non-IID 可行域坍缩", prev: "共享咽喉耦合", val: "Ω_global ⊊ ∏ Ω_i", sub: "局部可行解拼在一起全局物理越界", cls: "bad" },
+      { lbl: "双时钟异质非对称", prev: "■ 存量 vs ○ 流逝", val: "囤积 + 空转并存", sub: "S*(τ₀) 躺着压仓，R₁(t) 随秒永久流走", cls: "bad" },
+      { lbl: "路径依赖不可积", prev: "次序决定终态", val: "∄ 标量/向量势函数", sub: "先喂 d₁ 还是先喂 d₂ 改变全网连通度", cls: "bad" },
+      { lbl: "CAS / OCGS 标准涌现", prev: "分形放大 10⁶ 倍", val: "局部理性 → 全局自锁", sub: "一眼认出复杂适应系统与开放复杂巨系统", cls: "bad" }
+    ]);
+    ep.innerHTML = `<h3>把具象全部擦掉后，一眼看明白为什么它是 CAS 与 OCGS</h3>
+      <ul>
+        <li><strong>纵向全或无（∧ 门 1×0=0）+ 横向共享咽喉 S*(τ₀) + 底部持续流逝环 R(t)</strong>：只剩纯拓扑结构后，医院排手术与全球 200 万节点供应链完全是同一张图。</li>
+        <li>每个节点按局部优先级理性抢占，阻塞波顺着共享顶点向全网扩散，宏观自发涌现“一边断流停摆、一边存量囤积”——这就是活生生的 <strong>CAS 与开放复杂巨系统</strong>。</li>
+      </ul>`;
+  } else if (curMode === "heal") {
+    stTitle.textContent = "纯拓扑 ③ 时空正交两步解耦：逆向配齐存量 ■ S → 正向单调排满流逝容量 ○ R(t)，显性内耗 ΔW = 0";
+    h += pulseEdge("M188,286 L236,208", "#0E3A63", "arr-navy", "1.7s", false);
+    h += pulseEdge("M684,286 C560,242 362,242 278,204", "#0E3A63", "arr-navy", "1.6s", false);
+    h += pulseEdge("M250,154 L250,108", "#0E3A63", "arr-navy", "1.6s", false);
+
+    h += pulseEdge("M476,284 L504,210", "#10A35C", "arr-green", "1.2s", false);
+    h += pulseEdge("M510,154 L510,108", "#10A35C", "arr-green", "1.2s", false);
+    h += pulseEdge("M480,404 L506,210", "#10A35C", "arr-green", "1.3s", false);
+    h += pulseEdge("M726,404 L736,210", "#10A35C", "arr-green", "1.4s", false);
+    h += pulseEdge("M736,154 L736,108", "#10A35C", "arr-green", "1.4s", false);
+
+    h += circleNode(250, 76, 30, "d₁(τ₂)", "✓ τ₂ 履约", "#F1F7FC", "#0E3A63", false);
+    h += circleNode(510, 76, 30, "d₂(τ₀)", "✓ τ₀ 即刻走通", "#F0FAF4", "#166534", false);
+    h += circleNode(736, 76, 30, "d₃(τ₀)", "✓ 同步解锁", "#F0FAF4", "#166534", false);
+
+    h += gateNode(250, 182, "∧₁(τ₂)", "1×1 = 1", "#F1F7FC", "#0E3A63");
+    h += gateNode(510, 182, "∧₂(τ₀)", "1×1 = 1", "#F0FAF4", "#166534");
+    h += gateNode(736, 182, "∧₃(τ₀)", "1×1 = 1", "#F0FAF4", "#166534");
+
+    h += stockSq(185, 314, 132, 54, "■ S_a(τ₂)=1", "τ₂ 汇合 ∧₁", "#F1F7FC", "#0E3A63");
+    h += stockSq(470, 314, 184, 58, "■ S*(τ₀)=1 [释放]", "✓ 即刻注入 ∧₂ 零闲置", "#F0FAF4", "#166534");
+    h += stockSq(716, 314, 146, 54, "■ S*(τ₁)=1", "✓ 跨期绑定 ∧₁", "#F1F7FC", "#0E3A63");
+
+    h += flowRing(480, 438, 128, 32, "○ R₁(t) 100% 满载", "✓ 零空转流逝", "#F0FAF4", "#166534", false);
+    h += flowRing(726, 438, 96, 30, "○ R₂(t) 满载", "✓ 正向排满", "#F0FAF4", "#166534", false);
+
+    setMetrics([
+      { lbl: "第一步：逆向存量波", prev: "沿有向超图倒拉", val: "配齐 ■ S 齐套窗", sub: "单向持续性零全局回溯", cls: "good" },
+      { lbl: "第二步：正向流逝波", prev: "齐套窗内单调游标", val: "排满 ○ R(t) 时段", sub: "保既有承诺正交帕累托改进", cls: "good" },
+      { lbl: "时间复杂度上界", prev: "对比 MIP 指数爆炸", val: "O(K · N log N)", sub: "200 万节点 < 5 分钟确定性收敛", cls: "good" },
+      { lbl: "界内唯一基准轨线", prev: "免跨维主观权重", val: "∃! S_k* (ΔW = 0)", sub: "Lean 4 / Z3 177 条定理机器证毕", cls: "good" }
+    ]);
+    ep.innerHTML = `<h3>钱学森“从定性到定量综合集成”核心可计算闭环</h3>
+      <ul>
+        <li><strong>顺应双时钟物理差</strong>：把可留存的存量节点 <code>■ S</code> 与随时间流逝的容量节点 <code>○ R(t)</code> 正交拆成两步波前，彻底绕开混合整数规划的次序枚举爆炸。</li>
+        <li>不用拍脑袋设跨量纲权重，全网显性互卡内耗清零（<code>ΔW_cancel = 0</code>），输出唯一可重现基准轨线 <code>S_k*</code>。</li>
+      </ul>`;
+  } else if (curMode === "shock") {
+    if (!phiTriggered) {
+      stTitle.textContent = "纯拓扑 ④ 开放边界外部冲击：S*(τ₁) → 0 致 Ω(C_k) = ∅ → 对象层刹停并定位因果残差链";
+      h += `<rect x="190" y="20" width="490" height="34" rx="6" fill="#FDF3F2" stroke="#B8201A" stroke-width="2"/>`;
+      h += `<text x="435" y="42" text-anchor="middle" font-size="12.4" font-weight="bold" fill="#B8201A">● 开放边界扰动 ΔX_ext：节点 S*(τ₁) 归零，第 k 代可行域 Ω(C_k) = ∅</text>`;
+
+      h += pulseEdge("M684,286 C560,242 362,242 278,204", "#B8201A", "arr-red", "", true);
+      h += pulseEdge("M250,154 L250,108", "#B8201A", "arr-red", "", true);
+      h += pulseEdge("M476,284 L504,210", "#10A35C", "arr-green", "1.3s", false);
+      h += pulseEdge("M510,154 L510,108", "#10A35C", "arr-green", "1.3s", false);
+
+      h += circleNode(250, 76, 30, "d₁(τ₂)", "✕ Ω = ∅ 刹停", "#FDF3F2", "#B8201A", true);
+      h += circleNode(510, 76, 30, "d₂(τ₀)", "✓ 隔离正常走通", "#F0FAF4", "#166534", false);
+
+      h += gateNode(250, 182, "∧₁", "无解停机", "#FDF3F2", "#B8201A");
+      h += gateNode(510, 182, "∧₂", "1×1 = 1", "#F0FAF4", "#166534");
+
+      h += stockSq(185, 314, 132, 54, "■ S_a(τ₂)=1", "在途正常", "#F1F7FC", "#0E3A63");
+      h += stockSq(445, 314, 160, 54, "■ S*(τ₀)=1", "✓ 已履约 d₂", "#F0FAF4", "#166534");
+      h += stockSq(700, 314, 172, 58, "✕ S*(τ₁) = 0 [断供]", "定位因果残差源", "#FDF3F2", "#B8201A");
+
+      h += `<g style="cursor:pointer" onclick="triggerPhi()"><rect x="255" y="410" width="370" height="44" rx="8" fill="#0E3A63"/>
+        <text x="440" y="437" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">▶ 点击或按 Space：环外活人执行元层算子 Φ : Π_k → Π_{k+1}</text></g>`;
+
+      setMetrics([
+        { lbl: "第 k 代形式模型状态", prev: "外部输入击穿约束", val: "Ω(C_k) = ∅", sub: "旧边界内不存在任何物理可行解", cls: "bad" },
+        { lbl: "塔斯基层次硬边界", prev: "对象层封闭性", val: "代码严禁自改契约", sub: "监控 Agent 套娃亦无法承担外部法务责任", cls: "" },
+        { lbl: "因果残差信号纯度", prev: "因界内 ΔW = 0", val: "100% 纯外部真残差", sub: "零内部假火警干扰，秒级反查断供顶点", cls: "good" },
+        { lbl: "系统科学元层跃迁", prev: "待触发 Φ", val: "形式模型跨代进化", sub: "按 Space 看环外活人扩界重连拓扑", cls: "bad" }
+      ]);
+      ep.innerHTML = `<h3>为什么系统科学是研究“形式模型自身生成、存续与进化”的科学的科学？</h3>
+        <ul>
+          <li>当开放环境剧变使第 <code>k</code> 代形式模型可行域归零（<code>Ω = ∅</code>），环内算法必须诚实停机并报出精确因果残差链。</li>
+          <li>点击蓝钮或按 <code>Space</code>，看环外承担责任的活人执行元层重构 <code>Φ : Π_k → Π_{k+1}</code> 接入新拓扑边。</li>
+        </ul>`;
+    } else {
+      stTitle.textContent = "纯拓扑 ④ 环外元层重构 Φ : Π_k → Π_{k+1}：引入新拓扑边 S_alt ∈ Π_{k+1}，形式模型跨代进化";
+      h += `<rect x="190" y="20" width="500" height="34" rx="6" fill="#F0FAF4" stroke="#166534" stroke-width="2"/>`;
+      h += `<text x="440" y="42" text-anchor="middle" font-size="12.4" font-weight="bold" fill="#166534">✓ 环外元层算子 Φ 扩界完成：新替代顶点 S_alt 接入第 k+1 代拓扑网 Π_{k+1}</text>`;
+
+      h += pulseEdge("M188,286 L236,208", "#0E3A63", "arr-navy", "1.6s", false);
+      h += pulseEdge("M690,286 C560,242 362,242 278,204", "#10A35C", "arr-green", "1.4s", false);
+      h += pulseEdge("M250,154 L250,108", "#10A35C", "arr-green", "1.4s", false);
+      h += pulseEdge("M476,284 L504,210", "#10A35C", "arr-green", "1.3s", false);
+      h += pulseEdge("M510,154 L510,108", "#10A35C", "arr-green", "1.3s", false);
+
+      h += circleNode(250, 76, 30, "d₁(τ₂)", "✓ Π_{k+1} 走通", "#F0FAF4", "#166534", false);
+      h += circleNode(510, 76, 30, "d₂(τ₀)", "✓ 稳态走通", "#F0FAF4", "#166534", false);
+
+      h += gateNode(250, 182, "∧₁", "1×1 = 1", "#F0FAF4", "#166534");
+      h += gateNode(510, 182, "∧₂", "1×1 = 1", "#F0FAF4", "#166534");
+
+      h += stockSq(185, 314, 132, 54, "■ S_a(τ₂)=1", "正常汇合", "#F1F7FC", "#0E3A63");
+      h += stockSq(445, 314, 160, 54, "■ S*(τ₀)=1", "✓ 正常流转", "#F0FAF4", "#166534");
+      h += stockSq(700, 314, 182, 58, "■ S_alt ∈ Π_{k+1} [新边]", "✓ 环外 Φ 扩界接入", "#F0FAF4", "#166534");
+
+      h += flowRing(450, 438, 250, 32, "碳硅双层演进闭环：Φ_Human(改规扩界) ⊗ A_Silicon(极速重算)", "W_min(Π_{k+1}) ≤ W_min(Π_k)", "#F0FAF4", "#166534", false);
+
+      setMetrics([
+        { lbl: "第 k+1 代新可行域", prev: "Ω(C_k) = ∅ ➔", val: "Ω(C_{k+1}) ≠ ∅", sub: "重划规则打开新拓扑连通走廊", cls: "good" },
+        { lbl: "跨代损耗单调压降", prev: "进化方向", val: "W_min(Π_{k+1}) ≤ W_min(Π_k)", sub: "新边沉淀为下一代常规免疫力", cls: "good" },
+        { lbl: "一阶重算收敛", prev: "200 万节点", val: "< 5 分钟生成 S_{k+1}*", sub: "硅基底座立即在新边界内恢复自动闭环", cls: "good" },
+        { lbl: "三层组织同构", prev: "结论收束", val: "冷看结构 · 暖放活人", sub: "统一规则算硬约束，AI 管语义，活人掌破界", cls: "good" }
+      ]);
+      ep.innerHTML = `<h3>从纯拓扑网直达复杂组织终局</h3>
+        <ul>
+          <li><strong>生成 → 存续 → 进化</strong>：0 到 1 建起耦合拓扑模型（生成），两步正交解耦维持界内零内耗自动闭环（存续），撞墙无解时环外活人扩界升维（进化）。</li>
+          <li>按顶部 <code>H</code> 或 <code>M</code> 键可随时切回三甲医院与全球制造具象场景对比。</li>
+        </ul>`;
+    }
+  }
+  svg.innerHTML = h;
+}
+
+function nodeBox(x, y, w, h, title, sub, fill, stroke) {
+  return `<g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+    <text x="${x + w/2}" y="${y + 30}" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#121417">${title}</text>
+    <text x="${x + w/2}" y="${y + 56}" text-anchor="middle" font-size="11.9" fill="${stroke === '#B8201A' ? '#B8201A' : '#24292F'}" font-weight="${stroke === '#B8201A' || stroke === '#166534' ? 'bold' : 'normal'}">${sub}</text>
+  </g>`;
+}
+
+function ringNode(cx, cy, rx, ry, title, sub, fill, stroke) {
+  return `<g>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+    <text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="13.3" font-weight="bold" fill="#121417">${title}</text>
+    <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11.6" font-weight="bold" fill="${stroke}">${sub}</text>
+  </g>`;
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function setMetrics(list) {
+  const mp = document.getElementById("metrics-panel");
+  mp.innerHTML = list.map(m => `
+    <div class="m-box ${m.cls}">
+      <div class="m-lbl">${escHtml(m.lbl)}</div>
+      ${m.prev ? `<div class="m-prev">${escHtml(m.prev)}</div>` : ""}
+      <div class="m-val">${escHtml(m.val)}</div>
+      <div class="m-sub">${escHtml(m.sub)}</div>
+    </div>
+  `).join("");
+}
+
+setDomain(curDomain);
+</script>
+
+<style>
+.vcp-float-nav {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 25, 34, 0.92); color: #F4F1EA; border: 1px solid #D6A862;
+  border-radius: 999px; padding: 5px 14px; display: flex; align-items: center; gap: 10px;
+  z-index: 99999; font-family: "Microsoft YaHei", sans-serif; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28); backdrop-filter: blur(6px); white-space: nowrap;
+}
+.vcp-float-nav a { color: #FDE68A; text-decoration: none; font-weight: 700; }
+.vcp-float-nav a:hover { text-decoration: underline; }
+.vcp-float-nav button {
+  background: #146C60; color: #FFF; border: none; border-radius: 999px;
+  padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+</style>
+<div class="vcp-float-nav">
+  <a href="index.html">← 返回 3D 交互体验馆</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="../map/">母拓扑总图</a>
+  <span style="opacity:0.4;">|</span>
+  <button id="vcpFloatCopyBtn" onclick="(function(btn){var u='https://gritmeng.github.io/Value-Chain-Physics/3d/hospital-factory.html';if(navigator.clipboard)navigator.clipboard.writeText(u);btn.textContent='✓ 已复制发群链接';setTimeout(function(){btn.textContent='复制本3D沙盘链接';},2000);})(this)">复制本3D沙盘链接</button>
+</div>
+
+</body>
+</html>
