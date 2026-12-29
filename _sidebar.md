@@ -41,3 +41,7 @@
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification" target="_blank" rel="noopener">Lean 4 强量纲类型形式化证明验证套件 (`formal-verification/`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/GritMeng_Research_Outputs.bib" target="_blank" rel="noopener">12 篇论著完整 BibTeX (`GritMeng_Research_Outputs.bib`)</a>
   * <a href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/CITATION.cff" target="_blank" rel="noopener">标准学术引用元数据 (`CITATION.cff`)</a>
+
+* **四、跨学科公共对照工具 (Cross-Domain Reference)**
+  * <a href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">哲学·宗教·科学 × 系统科学对照表（455 条 · 在线交互）</a>
+  * <a href="https://github.com/GritMeng/systems-cross-domain-map" target="_blank" rel="noopener">跨学科对照库公开仓与 Excel/MD 下载 (CC BY 4.0)</a>

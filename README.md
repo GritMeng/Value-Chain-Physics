@@ -26,6 +26,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 [![Interactive Sandbox](https://img.shields.io/badge/Try_Live-13--Scenario_Web_Sandbox-b03a2e?style=flat-square)](https://gritmeng.github.io/Value-Chain-Physics/demo/)
 
 **官方门户 / Official Portal：** [https://gritmeng.github.io/Value-Chain-Physics/](https://gritmeng.github.io/Value-Chain-Physics/)  
+**跨学科同构对照库 / Cross-Domain Map：** [https://gritmeng.github.io/systems-cross-domain-map/](https://gritmeng.github.io/systems-cross-domain-map/)（哲学·宗教·科学 × 60 条系统与复杂性科学规律 · 455 条核验原典）  
 **联系邮箱 / Email：** gritmeng@outlook.com  
 
 ---
@@ -113,6 +114,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 | **4. Windows x64 免装编译器一键实测包 (`v2.4`) + 14 集 1080p 实机演示视频** | 内含静态编译 8 套 `.exe` 压测程序（零运行库依赖，`v2.4` 含 20 万休眠剪枝、复跑哈希校验与 220 万料号在线插单试算）、离线 13 场景网页沙盘、带公式 Excel 试金题、C++17 源码与双击即跑的 `RUN_BENCHMARK.bat`；同页提供 `V01–V14` 全套 14 集 1080p 实机原声视频直下 | [**前往 GitHub Releases (`v2.4-video-demos`) 下载实测包与 14 集视频**](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos) |
 | **5. C++17 八套件开源压测源码与 Python 15 项双发对账** | CSR 邻接索引 + 预分配游标真零堆内存回滚、连续平坦防波堤（50 万需求协同 `~45 ms`）、多区域触顶循环注水切分、跨单余料原子置换、有限产能让位、滚动成本预测、全链路强耦合一盘棋传导与 220 万节点剪枝及先序区间索引，支持 `RUN_DEMO.bat` 免编译器一键验真及 `MSVC / g++ / clang++` 编译 | [查看源码与编译指南 (`ipc-core-benchmark/`)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark) |
 | **6. Lean 4 强量纲类型形式化证明验证套件 (`VCPVerify`)** | 强量纲不可加类型内核 `VCPCore` 与 14 模块零 `sorry`、零自定义公理机器验证（覆盖六大原创定律与六部总论核心定理） | [查看 Lean 4 证明套件 (`formal-verification/`)](formal-verification/) |
+| **7. 《哲学·宗教·科学 × 系统与复杂性科学》跨学科对照库（CC BY 4.0）** | 60 条系统与复杂性科学基础规律 × 9 大东西方哲学/宗教/科学传统 · 455 条一手核验原典（全配大白话翻译、8 档匹配标尺与 38 条跨界避坑红榜），免下载在线检索并附 Excel/Markdown 全本 | [**打开在线跨学科对照库 (`systems-cross-domain-map`)**](https://gritmeng.github.io/systems-cross-domain-map/) · [公开仓与下载](https://github.com/GritMeng/systems-cross-domain-map) |
 
 ---
 
@@ -125,7 +127,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 > * **通道 A（面向制造企业决策者、供应链架构师、工业工程与运筹学学者，从“六大定律与工业实证”切入）**：  
 >   请先阅读上方 **最小完备反例推演** 与下方 **第一部分：六大原创定律**（推荐从 **第 2 篇《排序耦合定律》** 与 **六大原创定律总纲导读** 切入），看清传统 S&OP 与 MRP/APS 死锁的生成机制，以及为什么企业各项运营 KPI 同属单一物理耦合态的不同切面（非独立零和权衡）。随后阅读 **第 7 篇《价值链物理学》** 及文末 **C++17 百万级节点计算基准**。
 > * **通道 B（面向系统科学、复杂性科学、AI 与认知科学学者，从“元科学公理与可计算性”切入）**：  
->   请按 **五阶认知主干** 与下方 **第二部分（第 8 篇 $\to$ 第 12 篇）** 顺序阅读：**范式导论**（《第二次文艺复兴》）$\longrightarrow$ **公理母算法**（《秩序的生成、存续与进化》）$\longrightarrow$ **动力学可计算证明**（《活体表达与闭环可计算性》）$\longrightarrow$ **Non-IID 与钱学森 OCGS 同构证明**（《开放复杂巨系统的生成、存续与进化》）$\longrightarrow$ **主体认知底座**（《良知驱动的五维心智模型》及 [`formal-verification/`](formal-verification/) Lean 4 机器证明验证套件）。
+>   请按 **五阶认知主干** 与下方 **第二部分（第 8 篇 $\to$ 第 12 篇）** 顺序阅读：**范式导论**（《第二次文艺复兴》）$\longrightarrow$ **公理母算法**（《秩序的生成、存续与进化》）$\longrightarrow$ **动力学可计算证明**（《活体表达与闭环可计算性》）$\longrightarrow$ **Non-IID 与钱学森 OCGS 同构证明**（《开放复杂巨系统的生成、存续与进化》）$\longrightarrow$ **主体认知底座**（《良知驱动的五维心智模型》及 [`formal-verification/`](formal-verification/) Lean 4 机器证明验证套件）。需要跨学科转译或查阅东西方经典与各派科学对照时，可配合公共工具 [**《哲学·宗教·科学 × 系统与复杂性科学》跨学科对照库**](https://gritmeng.github.io/systems-cross-domain-map/) 使用。
 
 ---
 
