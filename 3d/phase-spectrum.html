@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理强耦合 Non-IID 与五维复杂性相态 · 3D 交互沙盘</title>
+<style>
+  :root {
+    --bg-top: #F7F9FC;
+    --bg-bot: #EBF0F6;
+    --panel: rgba(255, 255, 255, 0.94);
+    --border: rgba(14, 58, 99, 0.15);
+    --text: #142230;
+    --muted: #526477;
+    --accent: #0E3A63;
+    --accent-soft: rgba(14, 58, 99, 0.08);
+    --red: #D93829;
+    --red-soft: rgba(217, 56, 41, 0.10);
+    --green: #12805C;
+    --green-soft: rgba(18, 128, 92, 0.10);
+    --amber: #B86E00;
+    --amber-soft: rgba(201, 122, 0, 0.11);
+    --purple: #6D28D9;
+    --btn-idle-bg: rgba(14, 58, 99, 0.03);
+    --shadow: 0 8px 28px rgba(15, 30, 50, 0.08);
+  }
+  html.dark {
+    --bg-top: #0B1320;
+    --bg-bot: #070C14;
+    --panel: rgba(16, 27, 44, 0.94);
+    --border: rgba(135, 185, 240, 0.22);
+    --text: #EEF4FA;
+    --muted: #9CB2CA;
+    --accent: #52A8FF;
+    --accent-soft: rgba(82, 168, 255, 0.16);
+    --red: #FF6255;
+    --red-soft: rgba(255, 98, 85, 0.16);
+    --green: #2AD198;
+    --green-soft: rgba(42, 209, 152, 0.15);
+    --amber: #FFB638;
+    --amber-soft: rgba(255, 182, 56, 0.16);
+    --purple: #B094FF;
+    --btn-idle-bg: rgba(135, 185, 240, 0.07);
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.52);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg-top);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+  }
+  #stage {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+  }
+  #stage:active { cursor: grabbing; }
+
+  /* 顶部标题栏 */
+  .topbar {
+    position: fixed;
+    top: 14px; left: 16px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 16px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    max-width: 560px;
+  }
+  .topbar h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .topbar p {
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  /* 左侧控制面板 */
+  .controls {
+    position: fixed;
+    top: 76px; left: 16px;
+    width: 284px;
+    max-height: calc(100vh - 128px);
+    overflow-y: auto;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .controls::-webkit-scrollbar, .telemetry::-webkit-scrollbar { width: 5px; }
+  .controls::-webkit-scrollbar-thumb, .telemetry::-webkit-scrollbar-thumb {
+    background: var(--border); border-radius: 4px;
+  }
+
+  .section-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .btn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6.5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--btn-idle-bg);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  button.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  html.dark button.active {
+    background: var(--accent);
+    color: #081220;
+    border-color: var(--accent);
+  }
+  button.danger {
+    border-color: rgba(217, 56, 41, 0.38);
+    color: var(--red);
+    background: var(--red-soft);
+  }
+  button.danger:hover, button.danger.active, html.dark button.danger.active {
+    background: var(--red);
+    color: #FFFFFF;
+    border-color: var(--red);
+  }
+  button.neutral-active, html.dark button.neutral-active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  html.dark button.neutral-active { color: #081220; }
+  button.success {
+    border-color: rgba(18, 128, 92, 0.38);
+    color: var(--green);
+    background: var(--green-soft);
+  }
+  button.success:hover, button.success.active {
+    background: var(--green);
+    color: #FFFFFF;
+    border-color: var(--green);
+  }
+  html.dark button.success.active {
+    background: var(--green);
+    color: #052218;
+    border-color: var(--green);
+  }
+  button.amber {
+    border-color: rgba(201, 122, 0, 0.42);
+    color: var(--amber);
+    background: var(--amber-soft);
+  }
+  button.amber:hover, button.amber.active {
+    background: var(--amber);
+    color: #FFFFFF;
+    border-color: var(--amber);
+  }
+  html.dark button.amber.active {
+    background: var(--amber);
+    color: #1D1200;
+    border-color: var(--amber);
+  }
+  .sub {
+    font-size: 10px;
+    opacity: 0.86;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* 水位滑块区（真实线性比例刻度） */
+  .slider-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 9px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    color: var(--text);
+    margin-bottom: 5px;
+    white-space: nowrap;
+  }
+  .slider-val {
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .slider-ticks {
+    position: relative;
+    height: 15px;
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .slider-ticks span { position: absolute; top: 0; }
+  .tk-40  { left: 0; }
+  .tk-60  { left: 16.7%; transform: translateX(-35%); }
+  .tk-120 { left: 66.7%; transform: translateX(-50%); color: var(--red); font-weight: 700; }
+  .tk-160 { right: 0; }
+
+  .regime-pill {
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .regime-pill sub, .section-title sub { font-size: 8.5px; }
+  .pill-abund { background: var(--accent-soft); color: var(--accent); }
+  .pill-scarce { background: var(--red-soft); color: var(--red); }
+  .pill-empty { background: var(--amber-soft); color: var(--amber); }
+
+  /* 五开关网格 */
+  .switch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .sw-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .sw-btn.full { grid-column: span 2; }
+  .sw-tag {
+    font-size: 9.5px;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(128, 145, 165, 0.22);
+    color: inherit;
+  }
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .preset-btn {
+    padding: 4.5px 4px;
+    font-size: 10px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 右侧状态读数面板 */
+  .telemetry {
+    position: fixed;
+    top: 14px; right: 16px;
+    width: 314px;
+    max-height: calc(100vh - 82px);
+    overflow-y: auto;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 13px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+  }
+  .coord-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--text);
+    margin-bottom: 7px;
+    font-size: 11px;
+  }
+  .coord-code {
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* 2x2 原生 Non-IID 迷你矩阵灯 */
+  .quad-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 7px;
+  }
+  .quad-cell {
+    padding: 5px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .quad-cell b { display: block; font-size: 10.5px; color: var(--text); }
+  .quad-cell.lit {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .quad-cell.lit-red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    box-shadow: inset 0 0 0 1px var(--red);
+  }
+  .quad-cell.lit-green {
+    border-color: var(--green);
+    background: var(--green-soft);
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 11px;
+    gap: 6px;
+  }
+  .metric-row:last-of-type { border-bottom: none; }
+  .metric-label { color: var(--muted); white-space: nowrap; }
+  .metric-val { font-weight: 700; text-align: right; white-space: nowrap; }
+  .val-red { color: var(--red); }
+  .val-green { color: var(--green); }
+  .val-amber { color: var(--amber); }
+  .val-blue { color: var(--accent); }
+
+  .heredity-box {
+    margin-top: 7px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.46;
+    border: 1px solid var(--border);
+    background: var(--green-soft);
+    color: var(--text);
+  }
+  .heredity-box.warn { background: var(--red-soft); border-color: rgba(217, 56, 41, 0.35); }
+  .heredity-box.mid { background: var(--amber-soft); border-color: rgba(201, 122, 0, 0.35); }
+
+  .insight-box {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 11px;
+    line-height: 1.50;
+    color: var(--text);
+  }
+  .insight-box.alarm { background: var(--red-soft); border-left-color: var(--red); }
+  .insight-box.ok { background: var(--green-soft); border-left-color: var(--green); }
+  .insight-box.meta { background: var(--amber-soft); border-left-color: var(--amber); }
+
+  /* 底部栏 */
+  .hint {
+    position: fixed;
+    bottom: 12px; left: 16px;
+    font-size: 10.5px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 8px;
+    z-index: 10;
+  }
+  .legend {
+    position: fixed;
+    bottom: 12px; right: 16px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    box-shadow: var(--shadow);
+    z-index: 10;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 580px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+</style>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="物理强耦合 Non-IID 与五维相态 · 3D 交互沙盘"/>
+<meta property="og:description" content="亲手拖动共享芯片池水位滑块与 5 个正交开关：验证水位跌破临界线瞬时相变、零增料统御翻绿、空集 Φ 破界与 Q3 降维遗传。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/3d/phase-spectrum.html"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/spatio_temporal_3d_loop.gif"/>
+
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+
+<div class="topbar">
+  <h1>物理强耦合 Non-IID 与五维相态 <span class="badge">Lean 4 / Z3 同构沙盘</span></h1>
+  <p>拖动水位滑块跨过临界线 C = 120 观察相变；用“零增料守约顺延”对照“静态优先级死锁”</p>
+</div>
+
+<div class="controls">
+  <div>
+    <div class="section-title">
+      <span>1. 水位相变滑块（定理 2.1/2.2）</span>
+      <span style="font-family:Consolas,monospace;">d<sub>A</sub>=d<sub>B</sub>=60</span>
+    </div>
+    <div class="slider-box">
+      <div class="slider-head">
+        <span>t₁ 初始共用芯片池 C</span>
+        <span class="slider-val" id="cap-readout">100 颗（临界 120）</span>
+      </div>
+      <input type="range" id="cap-slider" min="40" max="160" step="10" value="100" oninput="onCapSlide(this.value)">
+      <div class="slider-ticks">
+        <span class="tk-40">40</span>
+        <span class="tk-60">60</span>
+        <span class="tk-120">120 临界</span>
+        <span class="tk-160">160 充裕</span>
+      </div>
+      <div class="regime-pill pill-scarce" id="cap-pill">稀缺强耦合：Ω<sub>可行</sub> ⊊ Ω<sub>A</sub>×Ω<sub>B</sub> · 不可交换</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <div class="section-title"><span>2. 排序与重构机制（点击看 3 拍动画）</span></div>
+    <div class="btn-col">
+      <button id="btn-prio" class="danger active" onclick="setPolicy('prio')">
+        <span>▲ 静态优先级（先A后B）</span><span class="sub" id="sub-prio">空锁 + 拖死B</span>
+      </button>
+      <button id="btn-orth" class="success" onclick="setPolicy('orth')">
+        <span>◆ 确定性统御（零增料B→A）</span><span class="sub">守约 · ΔW=0</span>
+      </button>
+      <button id="btn-phi" class="amber" onclick="setPolicy('phi')">
+        <span>◇ 二阶重构 Φ（跨仓+替代）</span><span class="sub">破除 Ω=∅</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <div class="section-title">
+      <span>3. 五开关布尔格 {0,1}⁵</span>
+      <span id="sw-coord-mini" style="font-family:Consolas,monospace;">(1,1,1,1,1)</span>
+    </div>
+    <div class="switch-grid">
+      <button id="sw-0" class="sw-btn active" onclick="toggleSwitch(0)"><span>b₁ 稀缺耦合</span><span class="sw-tag">1</span></button>
+      <button id="sw-1" class="sw-btn active" onclick="toggleSwitch(1)"><span>b₂ 异质分立</span><span class="sw-tag">1</span></button>
+      <button id="sw-2" class="sw-btn active" onclick="toggleSwitch(2)"><span>b₃ 跨期动态</span><span class="sw-tag">1</span></button>
+      <button id="sw-3" class="sw-btn active" onclick="toggleSwitch(3)"><span>b₄ 巨规模群</span><span class="sw-tag">1</span></button>
+      <button id="sw-4" class="sw-btn full active" onclick="toggleSwitch(4)"><span>b₅ 开放冲击与人类博弈</span><span class="sw-tag">1</span></button>
+    </div>
+    <div class="preset-row">
+      <button id="pre-apex" class="preset-btn active" onclick="applyPreset('apex')" title="顶点 (1,1,1,1,1)">4阶顶点</button>
+      <button id="pre-q3" class="preset-btn" onclick="applyPreset('q3')" title="同质强耦合 (1,0,1,1,0)">Q3同质</button>
+      <button id="pre-q2" class="preset-btn" onclick="applyPreset('q2')" title="异质弱耦合 (0,1,0,0,0)">1阶线性</button>
+      <button id="pre-q1" class="preset-btn" onclick="applyPreset('q1')" title="均质弱耦合 (0,0,0,0,0)">0阶IID</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div>
+    <div class="section-title"><span>4. 视角与场景</span></div>
+    <div class="btn-grid">
+      <button id="view-iso" class="active" onclick="setView('iso')"><span>等轴测标准</span></button>
+      <button id="view-front" onclick="setView('front')"><span>正视层叠</span></button>
+      <button id="view-side" onclick="setView('side')"><span>侧视时间轴</span></button>
+      <button id="btn-spin" onclick="toggleSpin()"><span>自动巡展: 关</span></button>
+      <button onclick="toggleTheme()" style="grid-column: span 2; justify-content: center;">
+        <span>切换浅色图纸风 / 深海演说场</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="telemetry">
+  <div class="section-title"><span>实时账本与形式化状态</span><span id="m-phase-tag" style="color:var(--accent);">3 阶失控相 B4</span></div>
+
+  <div class="coord-banner">
+    <span>五维布尔坐标</span>
+    <span class="coord-code" id="m-coord">(1, 1, 1, 1, 1) ≤ 顶点</span>
+  </div>
+
+  <div class="quad-wrap">
+    <div class="quad-cell" id="q-1"><b>Q1 同质弱耦合</b>近 IID / 可分解</div>
+    <div class="quad-cell" id="q-2"><b>Q2 异质弱耦合</b>充裕 / 西蒙近可分</div>
+    <div class="quad-cell" id="q-3"><b>Q3 同质强耦合</b>简单巨系统 / 伊辛</div>
+    <div class="quad-cell lit-red" id="q-4"><b>Q4 异质强耦合</b>顶点复杂性核心</div>
+  </div>
+
+  <div class="metric-row">
+    <span class="metric-label" id="lbl-chip">t₁ 共用芯片池 / 在途</span>
+    <span class="metric-val val-amber" id="m-chip">100 颗（t₂ 到 60 颗）</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label" id="lbl-orderA">高优晚齐套 A（料 C 在 t₂）</span>
+    <span class="metric-val val-amber" id="m-orderA">t₂ 交（t₁ 空锁 60 颗）</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label" id="lbl-orderB">早齐套急单 B（t₁ 需交付）</span>
+    <span class="metric-val val-red" id="m-orderB">t₁ 断崖违约（缺 20 颗）</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label" id="lbl-cap">瓶颈机台（易逝产能）</span>
+    <span class="metric-val val-red" id="m-cap">t₁ 空转蒸发 · t₂ 撞车</span>
+  </div>
+  <div class="metric-row">
+    <span class="metric-label">同维对消损耗 ΔW</span>
+    <span class="metric-val val-red" id="m-dw">ΔW = 2（跨岗互扯）</span>
+  </div>
+
+  <div class="heredity-box warn" id="heredity-box">
+    <b>定理验真</b>：在 C = 100 &lt; 120 稀缺区内，先排 A 与先排 B 终态严格不等（T_B∘T_A ≠ T_A∘T_B）。切换绿色“确定性统御”即可在不增一粒料前提下清零违约与空转。
+  </div>
+
+  <div class="insight-box alarm" id="insight">
+    静态优先级陷阱：高优单 A 的专属瓶颈料 C 在 t₂ 才到货，强行在 t₁ 预占 60 颗共用芯片后 A 一天也没提前，却导致 B 只剩 40 颗齐套归零、t₁ 机台易逝槽位永久蒸发、t₂ 双单撞车并将延误红波穿透至 t₃。
+  </div>
+</div>
+
+<div class="hint">
+  左键拖拽 360° 旋转 · 滚轮缩放 · 右键平移 · 拖动水位滑块跨过 120 观察即时相变
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#0E3A63"></span>正常异质节点 / 物流</div>
+  <div class="legend-item"><span class="dot" style="background:#D97706"></span>共用芯片（可结转水位柱）</div>
+  <div class="legend-item"><span class="dot" style="background:#6D28D9"></span>瓶颈机台（过点蒸发沙漏环）</div>
+  <div class="legend-item"><span class="dot" style="background:#D93829"></span>排他违约 / 撞车红波</div>
+  <div class="legend-item"><span class="dot" style="background:#12805C"></span>零增料齐套 / Φ 重构通达</div>
+</div>
+
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+let W = window.innerWidth, H = window.innerHeight, DPR = window.devicePixelRatio || 1;
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// 物理常数：对齐 Lean 4 `PhaseSpectrum_PhyNonIID.lean` 与 Z3 沙盘
+const NEED_A = 60;
+const NEED_B = 60;
+const CRIT_CAP = NEED_A + NEED_B; // 120
+const T2_RECEIPT = 60;
+
+// 交互状态
+const state = {
+  cap: 100,
+  policy: 'prio',                // prio | orth | phi
+  switches: [1, 1, 1, 1, 1],     // [b1耦合, b2异质, b3动态, b4巨规模, b5开放博弈]
+  activeView: 'iso',             // iso | front | side | custom
+  animStart: performance.now(),
+  dark: false,
+  autoSpin: false,
+  yaw: -0.72,
+  pitch: 0.25,
+  targetYaw: -0.72,
+  targetPitch: 0.25,
+  zoom: 0.86,
+  targetZoom: 0.86,
+  panX: -4,
+  panY: 16,
+  targetPanX: -4,
+  targetPanY: 16,
+};
+
+// 精确确定性物理账本求值（100% 物质守恒，无伪随机数）
+function evaluatePhysics() {
+  const [b1, b2, b3, b4, b5] = state.switches;
+  const effectiveCap = b1 ? state.cap : Math.max(state.cap, 140);
+  const abundant = effectiveCap >= CRIT_CAP;
+  const emptyDomain = effectiveCap < NEED_B;
+
+  const isPhi = state.policy === 'phi';
+  const isOrth = state.policy === 'orth';
+  const isPrio = state.policy === 'prio';
+
+  const res = {
+    cap: effectiveCap,
+    abundant,
+    emptyDomain,
+    b1, b2, b3, b4, b5,
+    aStatus: 'ok',
+    bStatus: 'ok',
+    smtT1: 'full',
+    smtT2: 'full',
+    t3Wave: false,
+    deltaW: 0,
+    t1CarryToT2: 0,
+    phiTransfer: 0,
+    commutes: abundant,
+    phaseLabel: '',
+    quad: 4,
+  };
+
+  if (!b1 && !b2) res.quad = 1;
+  else if (!b1 && b2) res.quad = 2;
+  else if (b1 && !b2) res.quad = 3;
+  else res.quad = 4;
+
+  if (abundant) {
+    res.t1CarryToT2 = effectiveCap - NEED_B;
+    res.deltaW = 0;
+  } else if (emptyDomain) {
+    if (isPhi) {
+      res.phiTransfer = NEED_B - effectiveCap;
+      res.bStatus = 'phiSaved';
+      res.deltaW = 0;
+      res.t1CarryToT2 = 0;
+    } else if (isOrth) {
+      res.bStatus = 'blocked';
+      res.smtT1 = 'wasted';
+      res.deltaW = 0;
+      res.t1CarryToT2 = effectiveCap;
+    } else {
+      res.aStatus = 'idleLock';
+      res.bStatus = 'blocked';
+      res.smtT1 = 'wasted';
+      res.smtT2 = 'collision';
+      res.t3Wave = b3 === 1;
+      res.deltaW = 2;
+      res.t1CarryToT2 = 0;
+    }
+  } else {
+    if (isPrio) {
+      res.aStatus = 'idleLock';
+      res.bStatus = 'blocked';
+      res.smtT1 = 'wasted';
+      res.smtT2 = b3 === 1 ? 'collision' : 'full';
+      res.t3Wave = b3 === 1;
+      res.deltaW = 2;
+      res.t1CarryToT2 = effectiveCap - NEED_A;
+    } else {
+      res.deltaW = 0;
+      res.t1CarryToT2 = effectiveCap - NEED_B;
+    }
+  }
+
+  if (!b1 && !b2) res.phaseLabel = '0 阶 · 均质独立相 (Q1)';
+  else if (!b1 && b2) res.phaseLabel = '1 阶 · 异质线性流相 (Q2)';
+  else if (b1 && !b2) res.phaseLabel = 'Q3 同质强耦合 · 简单巨系统';
+  else if (isPrio && !abundant) res.phaseLabel = '3 阶 · 无统御冲突相 (B4)';
+  else if (emptyDomain && isOrth) res.phaseLabel = '界内空集 Ω=∅ · 触发 Φ';
+  else res.phaseLabel = '4 阶 · 人造受控统御相 (C4)';
+
+  return res;
+}
+
+// 鼠标交互
+let dragging = false, dragBtn = 0, lastX = 0, lastY = 0;
+canvas.addEventListener('mousedown', e => {
+  dragging = true; dragBtn = e.button; lastX = e.clientX; lastY = e.clientY;
+  if (state.autoSpin) { state.autoSpin = false; updateSpinBtn(); }
+  state.activeView = 'custom';
+  syncViewButtons();
+});
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  if (dragBtn === 2 || e.shiftKey) {
+    state.targetPanX += dx;
+    state.targetPanY += dy;
+  } else {
+    state.targetYaw += dx * 0.0075;
+    state.targetPitch = Math.max(-1.12, Math.min(1.22, state.targetPitch + dy * 0.0075));
+  }
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  state.targetZoom = Math.max(0.55, Math.min(2.05, state.targetZoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+}, { passive: false });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+function project(x, y, z) {
+  const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const fov = 1180;
+  const dist = 960;
+  const scale = (fov / (dist + z2)) * state.zoom;
+  return {
+    sx: W * 0.5 + state.panX + x1 * scale,
+    sy: H * 0.5 + state.panY - y2 * scale,
+    depth: z2,
+    scale
+  };
+}
+
+function pal() {
+  if (!state.dark) {
+    return {
+      bgTop: '#F7F9FC', bgBot: '#EBF0F6',
+      glassFill: ['rgba(14,58,99,0.048)', 'rgba(201,122,0,0.048)', 'rgba(109,40,217,0.048)', 'rgba(18,128,92,0.048)'],
+      glassStroke: 'rgba(14,58,99,0.22)',
+      gridLine: 'rgba(14,58,99,0.062)',
+      textMain: '#142230',
+      textMuted: '#526477',
+      nodeBlue: '#0E3A63',
+      nodeAmber: '#D97706',
+      nodePurple: '#6D28D9',
+      nodeRed: '#D93829',
+      nodeGreen: '#12805C',
+      nodeGray: '#9AA7B5',
+      edgeBase: 'rgba(14,58,99,0.36)',
+      leaderLine: 'rgba(14,58,99,0.55)',
+      labelBg: 'rgba(255,255,255,0.95)',
+      layerBg: 'rgba(244,247,252,0.94)',
+      swarmDot: 'rgba(14,58,99,0.22)',
+    };
+  }
+  return {
+    bgTop: '#0B1320', bgBot: '#070C14',
+    glassFill: ['rgba(82,168,255,0.068)', 'rgba(255,182,56,0.068)', 'rgba(176,148,255,0.068)', 'rgba(42,209,152,0.068)'],
+    glassStroke: 'rgba(135,185,240,0.28)',
+    gridLine: 'rgba(135,185,240,0.072)',
+    textMain: '#EEF4FA',
+    textMuted: '#9CB2CA',
+    nodeBlue: '#52A8FF',
+    nodeAmber: '#FFB638',
+    nodePurple: '#B094FF',
+    nodeRed: '#FF6255',
+    nodeGreen: '#2AD198',
+    nodeGray: '#5C6F84',
+    edgeBase: 'rgba(135,185,240,0.42)',
+    leaderLine: 'rgba(165,210,255,0.62)',
+    labelBg: 'rgba(14,24,39,0.94)',
+    layerBg: 'rgba(18,30,49,0.92)',
+    swarmDot: 'rgba(135,185,240,0.28)',
+  };
+}
+
+const ALL_LAYERS = [
+  { id: 'L4', name: 'L4 订单契约层', y: 162, colorIdx: 0 },
+  { id: 'L3', name: 'L3 结转物料层', y: 54, colorIdx: 1 },
+  { id: 'L2', name: 'L2 易逝产能层', y: -54, colorIdx: 2 },
+  { id: 'L1', name: 'L1 地理物流层', y: -162, colorIdx: 3 },
+];
+
+const SWARM_PERIMETER = [];
+for (let row = 0; row < 2; row++) {
+  for (let col = -3; col <= 3; col++) {
+    SWARM_PERIMETER.push({ dx: col * 58, dz: -62 - row * 14 });
+  }
+}
+
+function buildScene(now, phy) {
+  const p = pal();
+  const elapsed = (now - state.animStart) / 1000;
+  const p1 = Math.min(1, elapsed / 0.85);
+  const p2 = Math.max(0, Math.min(1, (elapsed - 0.75) / 0.85));
+  const p3 = Math.max(0, Math.min(1, (elapsed - 1.50) / 1.0));
+  const isSideView = Math.abs(state.yaw) > 1.05;
+
+  const slices = phy.b3
+    ? [{ id: 't1', sub: 't₁', label: 't₁ 当期窗口', z: -225, idx: 0 },
+       { id: 't2', sub: 't₂', label: phy.b2 ? 't₂ 料C/在途到货' : 't₂ 跨期补给', z: 0, idx: 1 },
+       { id: 't3', sub: 't₃', label: 't₃ 跨期传导', z: 225, idx: 2 }]
+    : [{ id: 't1', sub: 't₁', label: '单期静态截面 t₁', z: 0, idx: 0 }];
+
+  const layerSubset = phy.b2
+    ? ALL_LAYERS
+    : [{ id: 'L_HOMO', name: '同质单标量晶格层 (ID)', y: 0, colorIdx: 0 }];
+
+  const glassW = 200;
+  const glassD = phy.b3 ? 76 : 114;
+
+  const plates = [];
+  const nodes = [];
+  const edges = [];
+  const nodeMap = {};
+
+  function addNode(key, x, y, z, label, color, r, meta = {}) {
+    const n = { key, x, y, z, label, color, r, prioLvl: meta.prioLvl || 1, ...meta };
+    nodes.push(n);
+    nodeMap[key] = n;
+    return n;
+  }
+  function addEdge(aKey, bKey, color, width, style = 'solid', flow = 0, meta = {}) {
+    const a = nodeMap[aKey], b = nodeMap[bKey];
+    if (!a || !b) return;
+    edges.push({ a, b, color, width, style, flow, ...meta });
+  }
+
+  for (const sl of slices) {
+    for (const ly of layerSubset) {
+      plates.push({
+        slice: sl, layer: ly,
+        x0: -glassW, x1: glassW,
+        z0: sl.z - glassD, z1: sl.z + glassD,
+        y: ly.y
+      });
+    }
+  }
+
+  const swarmPts = [];
+  if (phy.b4) {
+    const ySwarm = phy.b2 ? -162 : 0;
+    for (const sl of slices) {
+      for (const sp of SWARM_PERIMETER) {
+        swarmPts.push({ x: sp.dx, y: ySwarm, z: sl.z + sp.dz });
+      }
+    }
+  }
+
+  // b2 = 0：同质单层晶格（Q1 或 Q3，全真下标 t₁/t₂/t₃）
+  if (!phy.b2) {
+    for (const sl of slices) {
+      const z = sl.z;
+      const isT1 = sl.idx === 0;
+      const coupled = phy.b1 && !phy.abundant;
+      const cNode = coupled ? (state.policy === 'prio' ? p.nodeRed : p.nodeGreen) : p.nodeBlue;
+      addNode(`${sl.id}_hA`, -110, 0, z - 18, isT1 ? '同质单元A (需60)' : `A(${sl.sub})`, cNode, isT1 ? 13 : 9.5, { prioLvl: isT1 ? 3 : 2, preferSide: -1, preferBelow: !isT1 });
+      addNode(`${sl.id}_hPool`, 0, 0, z, isT1 ? `同质共享池 C=${phy.cap}` : `池(${sl.sub})`,
+        coupled ? p.nodeAmber : p.nodeBlue, isT1 ? 14 : 9.5,
+        { stockBar: true, stockLvl: Math.min(1, phy.cap / 160), pulse: coupled && state.policy === 'prio' && isT1, prioLvl: isT1 ? 3 : 1 });
+      addNode(`${sl.id}_hB`, 110, 0, z + 18, isT1 ? '同质单元B (需60)' : `B(${sl.sub})`,
+        (coupled && state.policy === 'prio' && p2 > 0.3) ? p.nodeRed : cNode, isT1 ? 13 : 9.5, { prioLvl: isT1 ? 3 : 2, preferSide: 1 });
+
+      if (phy.b1) {
+        addEdge(`${sl.id}_hPool`, `${sl.id}_hA`, cNode, 2.4, 'solid', 1.0);
+        addEdge(`${sl.id}_hPool`, `${sl.id}_hB`, (coupled && state.policy === 'prio' && p2 > 0.3) ? p.nodeRed : cNode, 2.4,
+          (coupled && state.policy === 'prio' && p2 > 0.3) ? 'dashed' : 'solid',
+          (coupled && state.policy === 'prio' && p2 > 0.3) ? 0 : 1.0,
+          { blocked: coupled && state.policy === 'prio' && p2 > 0.3 });
+      }
+      if (phy.b5 && isT1) {
+        addNode('ext_shock_h', -138, 64, z - 12, '外部冲击 ΔX', coupled && state.policy === 'prio' ? p.nodeRed : p.nodeAmber, 7.5, { pulse: true, prioLvl: 2 });
+        addEdge('ext_shock_h', `${sl.id}_hA`, coupled && state.policy === 'prio' ? p.nodeRed : p.nodeAmber, 1.8, 'dashed', 1.2);
+      }
+    }
+    if (phy.b3) {
+      for (let i = 0; i < 2; i++) {
+        const s1 = slices[i].id, s2 = slices[i + 1].id;
+        const red = phy.b1 && !phy.abundant && state.policy === 'prio' && p3 > (i === 0 ? 0.15 : 0.55);
+        addEdge(`${s1}_hPool`, `${s2}_hPool`, red ? p.nodeRed : p.nodeBlue, red ? 3.0 : 1.8, 'dashed', red ? 1.8 : 0.7, { temporal: true });
+      }
+    }
+    return { plates, nodes, edges, slices, swarmPts };
+  }
+
+  // b2 = 1：完整四层异质时空立体网（侧视自动瘦身非核心配角标，消除纵带堆叠）
+  const prioClash = state.policy === 'prio' && !phy.abundant;
+  const orthOk = (state.policy === 'orth' || state.policy === 'phi') && !phy.emptyDomain;
+  const orthEmpty = state.policy === 'orth' && phy.emptyDomain;
+  const phiActive = state.policy === 'phi' && phy.emptyDomain;
+
+  for (const sl of slices) {
+    const z = sl.z;
+    const isT1 = sl.idx === 0;
+    const isT2 = sl.idx === 1;
+    const isT3 = sl.idx === 2;
+
+    const bBlockedT1 = isT1 && ((prioClash && p2 > 0.35) || orthEmpty);
+    const aIdleT1 = isT1 && prioClash && p1 > 0.4;
+    const smtWastedT1 = isT1 && ((prioClash && p2 > 0.45) || orthEmpty);
+    const t2Collide = isT2 && prioClash && p3 > 0.25;
+    const t3Infect = isT3 && prioClash && p3 > 0.62;
+
+    // L4 订单层（全量统一无多余空格✓）
+    const colA = isT1
+      ? (aIdleT1 ? p.nodeAmber : (orthOk || phiActive || phy.abundant ? p.nodeGreen : p.nodeBlue))
+      : (t2Collide || t3Infect ? p.nodeRed : (orthOk || phiActive ? p.nodeGreen : p.nodeBlue));
+    const colB = isT1
+      ? (bBlockedT1 ? p.nodeRed : (orthOk || phiActive || phy.abundant ? p.nodeGreen : p.nodeBlue))
+      : (t2Collide || t3Infect ? p.nodeRed : p.nodeGreen);
+
+    const lblA = isT1
+      ? (aIdleT1 ? '高优A (空锁60·等料C)' : (phy.abundant ? '高优A (充裕)' : '高优A (守约延t₂)'))
+      : (isT2 ? (t2Collide ? 't₂ A撞车' : 't₂ A准时✓') : (t3Infect ? 't₃ A延误' : ''));
+
+    const lblB = isT1
+      ? (bBlockedT1 ? (orthEmpty ? '急单B (Ω=∅ 待Φ)' : `急单B (余${Math.max(0, phy.cap - NEED_A)}·违约×)`)
+        : (phiActive ? '急单B (Φ补齐✓)' : '急单B (t₁准时✓)'))
+      : (isT2 ? (t2Collide ? 't₂ B挤入抢机' : '') : (t3Infect ? 't₃ B违约×' : ''));
+
+    addNode(`${sl.id}_ordA`, -112, 162, z, lblA, colA, isT1 ? 13.5 : 10, { pulse: aIdleT1 || t2Collide || t3Infect, prioLvl: isT1 ? 4 : 2 });
+    addNode(`${sl.id}_ordB`, 112, 162, z, lblB, colB, isT1 ? 13.5 : 10, { dead: bBlockedT1, pulse: bBlockedT1 || t3Infect, prioLvl: isT1 ? 4 : 2 });
+
+    // L3 物料层
+    const chipCol = isT1
+      ? (prioClash || orthEmpty ? p.nodeRed : (phy.abundant ? p.nodeAmber : p.nodeGreen))
+      : (t2Collide || t3Infect ? p.nodeRed : (orthOk || phiActive ? p.nodeGreen : p.nodeAmber));
+    const chipLvl = isT1 ? Math.min(1, phy.cap / 160) : (isT2 ? Math.min(1, (phy.t1CarryToT2 + T2_RECEIPT) / 160) : 0.72);
+    const chipLbl = isT1
+      ? `共用芯片 C=${phy.cap}`
+      : (isT2 ? `t₂池 (+60=${phy.t1CarryToT2 + T2_RECEIPT})` : '');
+
+    addNode(`${sl.id}_chip`, 0, 54, z, chipLbl, chipCol, isT1 ? 13.5 : 10, {
+      stockBar: true, stockLvl: chipLvl,
+      pulse: (isT1 && (prioClash || orthEmpty)) || t2Collide,
+      prioLvl: isT1 ? 4 : 2
+    });
+
+    addNode(`${sl.id}_partC`, -124, 54, z + 24,
+      isSideView ? '' : (isT1 ? '料C (t₂才到)' : (isT2 ? '料C到货✓' : '')),
+      isT1 ? p.nodeGray : p.nodeGreen, isT1 ? 9 : 8, { dead: isT1, prioLvl: isT1 ? 3 : 2, preferSide: -1 });
+
+    addNode(`${sl.id}_partB`, 124, 54, z + 24,
+      isSideView ? (phiActive && isT1 ? '替代芯片 (Φ✓)' : '') : (isT1 ? (phiActive ? '替代芯片 (Φ✓)' : 'B专属料✓') : ''),
+      phiActive ? p.nodeGreen : p.nodeBlue, isT1 ? 9.5 : 7, { pulse: phiActive && isT1, prioLvl: isT1 ? 3 : 1 });
+
+    // L2 机台产能层
+    const smtCol = smtWastedT1 || t2Collide || t3Infect ? p.nodeRed : (orthOk || phiActive ? p.nodeGreen : p.nodePurple);
+    const smtLbl = isT1
+      ? (smtWastedT1 ? '瓶颈机台 (空转蒸发)' : '瓶颈机台 (跑B满载✓)')
+      : (isT2 ? (t2Collide ? 't₂机台撞车' : 't₂跑A满载✓') : (t3Infect ? 't₃连锁排乱' : ''));
+
+    addNode(`${sl.id}_smt`, 0, -54, z - 8, smtLbl, smtCol, isT1 ? 12.5 : 9.5, {
+      hourglass: true, wasted: smtWastedT1 || t2Collide || t3Infect,
+      prioLvl: isT1 ? 4 : 2
+    });
+    addNode(`${sl.id}_lineA`, -108, -54, z + 22, '', (isT1 ? p.nodeGray : (t2Collide ? p.nodeRed : p.nodePurple)), isT1 ? 7.5 : 6);
+    addNode(`${sl.id}_lineB`, 108, -54, z + 22, '', (bBlockedT1 ? p.nodeGray : p.nodePurple), isT1 ? 7.5 : 6);
+
+    // L1 地理物流层（侧视只保留主厂与激活的Φ备仓，避免纵带四标挤堆）
+    addNode(`${sl.id}_whSZ`, -112, -162, z, (!isSideView && isT1) ? '主供保税仓' : '', p.nodeBlue, isT1 ? 9 : 7, { prioLvl: 2 });
+    addNode(`${sl.id}_facHF`, 0, -162, z + 18, isT1 ? '核心制造基地' : '', p.nodeBlue, isT1 ? 10 : 7.5, { prioLvl: 2 });
+    addNode(`${sl.id}_whEast`, 112, -162, z, isT1 ? (phiActive ? `华东备仓 (Φ+${phy.phiTransfer})` : (isSideView ? '' : '华东备仓')) : '',
+      phiActive ? p.nodeGreen : p.nodeGray, isT1 ? 9.5 : 7, { pulse: phiActive && isT1, prioLvl: phiActive ? 4 : 2 });
+
+    // b5（开放冲击与人类博弈）：位于 L4 上方留空区，侧视偏左留白避免挡红球
+    if (phy.b5 && isT1) {
+      addNode('ext_shock', -108, 226, z - (isSideView ? 48 : 16),
+        prioClash ? '外部冲击 + 博弈抢料' : (orthEmpty ? '界外冲击 ΔX (需Φ)' : '外部波动 (良知稳态)'),
+        prioClash ? p.nodeRed : (orthEmpty ? p.nodeAmber : p.nodeGreen), 7.5, { pulse: prioClash || orthEmpty, prioLvl: 3 });
+      addEdge('ext_shock', `${sl.id}_ordA`, prioClash ? p.nodeRed : (orthEmpty ? p.nodeAmber : p.nodeGreen),
+        2.0, 'dashed', prioClash ? 1.5 : 0.8);
+    }
+
+    // 连边：L1 物流
+    addEdge(`${sl.id}_whSZ`, `${sl.id}_facHF`, p.edgeBase, 1.7, 'solid', 0.8);
+    addEdge(`${sl.id}_facHF`, `${sl.id}_smt`, smtWastedT1 ? p.nodeRed : p.edgeBase, 1.7, 'solid', smtWastedT1 ? 0 : 0.9);
+    if (phiActive && isT1) {
+      addEdge(`${sl.id}_whEast`, `${sl.id}_partB`, p.nodeGreen, 2.5, 'dashed', 1.4);
+      addEdge(`${sl.id}_whEast`, `${sl.id}_chip`, p.nodeGreen, 2.1, 'dashed', 1.2);
+    } else {
+      addEdge(`${sl.id}_whEast`, `${sl.id}_facHF`, p.edgeBase, 1.1, 'dotted', 0);
+    }
+
+    // 连边：L3 -> L4（仅在 prioClash 冲突态对料 C 未到画红叉，绿色正常态纯灰虚线零残留红叉）
+    if (isT1) {
+      addEdge(`${sl.id}_partC`, `${sl.id}_ordA`, p.nodeGray, 1.6, 'dotted', 0, { blocked: prioClash });
+      addEdge(`${sl.id}_partB`, `${sl.id}_ordB`, phiActive ? p.nodeGreen : p.edgeBase, phiActive ? 2.4 : 1.7, 'solid', bBlockedT1 ? 0 : 1.0);
+
+      if (phy.abundant || !phy.b1) {
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeGreen, 2.4, 'solid', 1.1);
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.edgeBase, 1.5, 'dotted', 0.4);
+      } else if (prioClash) {
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.nodeAmber, 2.9, 'solid', 1.2);
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeRed, 2.5, 'dashed', 0, { blocked: p2 > 0.35 });
+      } else if (orthEmpty) {
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeRed, 2.3, 'dashed', 0, { blocked: true });
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.edgeBase, 1.1, 'dotted', 0);
+      } else {
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeGreen, 3.0, 'solid', 1.35);
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, p.edgeBase, 1.1, 'dotted', 0);
+      }
+    } else if (isT2) {
+      addEdge(`${sl.id}_partC`, `${sl.id}_ordA`, p.nodeGreen, 2.1, 'solid', 1.0);
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, t2Collide ? p.nodeRed : p.nodeGreen, 2.5, 'solid', 1.1);
+      if (t2Collide) {
+        addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, p.nodeRed, 2.5, 'solid', 1.3);
+      }
+    } else {
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordA`, t3Infect ? p.nodeRed : p.edgeBase, 1.7, 'solid', t3Infect ? 1.2 : 0.7);
+      addEdge(`${sl.id}_chip`, `${sl.id}_ordB`, t3Infect ? p.nodeRed : p.edgeBase, 1.7, 'solid', t3Infect ? 1.2 : 0.7);
+    }
+
+    // L2 机台 -> L3/L4
+    addEdge(`${sl.id}_smt`, `${sl.id}_chip`, smtWastedT1 ? p.nodeRed : (orthOk || phiActive ? p.nodeGreen : p.nodePurple), 2.0, smtWastedT1 ? 'dashed' : 'solid', smtWastedT1 ? 0 : 0.9);
+    addEdge(`${sl.id}_smt`, `${sl.id}_lineB`, bBlockedT1 ? p.nodeGray : p.edgeBase, 1.6, 'solid', bBlockedT1 ? 0 : 1.0);
+    addEdge(`${sl.id}_lineB`, `${sl.id}_ordB`, bBlockedT1 ? p.nodeGray : (orthOk || phiActive ? p.nodeGreen : p.edgeBase), 1.9, bBlockedT1 ? 'dashed' : 'solid', bBlockedT1 ? 0 : 1.0);
+    addEdge(`${sl.id}_smt`, `${sl.id}_lineA`, isT1 ? p.nodeGray : (t2Collide ? p.nodeRed : p.edgeBase), 1.6, isT1 ? 'dotted' : 'solid', isT1 ? 0 : 1.0);
+    addEdge(`${sl.id}_lineA`, `${sl.id}_ordA`, isT1 ? p.nodeGray : (t2Collide ? p.nodeRed : p.nodeGreen), 1.9, isT1 ? 'dotted' : 'solid', isT1 ? 0 : 1.0);
+  }
+
+  // 跨时间片传导弧
+  if (phy.b3) {
+    for (let i = 0; i < 2; i++) {
+      const s1 = slices[i].id, s2 = slices[i + 1].id;
+      const redWave = prioClash && p3 > (i === 0 ? 0.15 : 0.55);
+      const colChip = redWave ? p.nodeRed : (orthOk || phiActive ? p.nodeGreen : p.nodeAmber);
+      addEdge(`${s1}_chip`, `${s2}_chip`, colChip, redWave ? 3.0 : 2.1, redWave ? 'solid' : 'dashed', redWave ? 1.9 : 0.9, { temporal: true });
+      if (redWave) {
+        addEdge(`${s1}_ordB`, `${s2}_ordB`, p.nodeRed, 2.5, 'solid', 1.8, { temporal: true });
+        addEdge(`${s1}_ordB`, `${s2}_smt`, p.nodeRed, 2.3, 'solid', 2.0, { temporal: true });
+      } else {
+        addEdge(`${s1}_smt`, `${s2}_smt`, p.nodePurple, 1.3, 'dotted', 0.45, { temporal: true });
+      }
+    }
+  }
+
+  return { plates, nodes, edges, slices, swarmPts };
+}
+
+function drawPlate(pl, p, layerLabels) {
+  const corners = [
+    project(pl.x0, pl.y, pl.z0),
+    project(pl.x1, pl.y, pl.z0),
+    project(pl.x1, pl.y, pl.z1),
+    project(pl.x0, pl.y, pl.z1),
+  ];
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(corners[0].sx, corners[0].sy);
+  for (let i = 1; i < 4; i++) ctx.lineTo(corners[i].sx, corners[i].sy);
+  ctx.closePath();
+
+  ctx.fillStyle = p.glassFill[pl.layer.colorIdx];
+  ctx.fill();
+  ctx.strokeStyle = p.glassStroke;
+  ctx.lineWidth = pl.slice.idx === 0 ? 1.2 : 0.8;
+  ctx.stroke();
+
+  if (pl.slice.idx === 0) {
+    ctx.strokeStyle = p.gridLine;
+    ctx.lineWidth = 0.75;
+    for (let i = 1; i < 4; i++) {
+      const gx = pl.x0 + (pl.x1 - pl.x0) * (i / 4);
+      const a = project(gx, pl.y, pl.z0), b = project(gx, pl.y, pl.z1);
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    }
+    // 锚定在左缘外侧，统一靠左对齐净空带，不遮任何球体
+    const cornerAnchor = project(pl.x0 - 12, pl.y, pl.z1);
+    layerLabels.push({
+      key: 'layer_' + pl.layer.id,
+      text: pl.layer.name,
+      ax: cornerAnchor.sx,
+      ay: cornerAnchor.sy,
+      nx: cornerAnchor.sx,
+      ny: cornerAnchor.sy,
+      r: 0,
+      scale: cornerAnchor.scale,
+      isLayer: true,
+      prioLvl: 5,
+      depth: -9999,
+      color: p.textMuted,
+    });
+  }
+  ctx.restore();
+}
+
+function drawTimeAxis(slices, p) {
+  if (slices.length <= 1) return;
+  const yAxis = -222;
+  const a = project(-175, yAxis, -265);
+  const b = project(-175, yAxis, 275);
+  ctx.save();
+  ctx.strokeStyle = p.textMuted;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+  const ang = Math.atan2(b.sy - a.sy, b.sx - a.sx);
+  ctx.beginPath();
+  ctx.moveTo(b.sx, b.sy);
+  ctx.lineTo(b.sx - 9 * Math.cos(ang - 0.35), b.sy - 9 * Math.sin(ang - 0.35));
+  ctx.lineTo(b.sx - 9 * Math.cos(ang + 0.35), b.sy - 9 * Math.sin(ang + 0.35));
+  ctx.closePath();
+  ctx.fillStyle = p.textMuted;
+  ctx.fill();
+
+  ctx.font = '700 11px "Microsoft YaHei", sans-serif';
+  ctx.fillText('离散时间轴 T', b.sx + 7, b.sy + 4);
+
+  for (const sl of slices) {
+    const pt = project(-175, yAxis, sl.z);
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, 3.6, 0, Math.PI * 2);
+    ctx.fillStyle = sl.idx === 0 ? p.nodeBlue : p.textMuted;
+    ctx.fill();
+    ctx.font = '600 10.5px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = sl.idx === 0 ? p.textMain : p.textMuted;
+    ctx.fillText(sl.label, pt.sx - 18, pt.sy + 16);
+  }
+  ctx.restore();
+}
+
+function drawEdge(e, now, p) {
+  const pa = project(e.a.x, e.a.y, e.a.z);
+  const pb = project(e.b.x, e.b.y, e.b.z);
+
+  ctx.save();
+  ctx.beginPath();
+  if (e.temporal) {
+    const mx = (pa.sx + pb.sx) * 0.5;
+    const my = (pa.sy + pb.sy) * 0.5 - 16 * pa.scale;
+    ctx.moveTo(pa.sx, pa.sy);
+    ctx.quadraticCurveTo(mx, my, pb.sx, pb.sy);
+  } else {
+    ctx.moveTo(pa.sx, pa.sy);
+    ctx.lineTo(pb.sx, pb.sy);
+  }
+  ctx.strokeStyle = e.color;
+  ctx.lineWidth = Math.max(1, e.width * ((pa.scale + pb.scale) * 0.5));
+  if (e.style === 'dashed') ctx.setLineDash([7, 5]);
+  else if (e.style === 'dotted') ctx.setLineDash([2.5, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  if (e.blocked) {
+    const mx = (pa.sx + pb.sx) * 0.5;
+    const my = (pa.sy + pb.sy) * 0.5;
+    const sz = 6.2 * pa.scale;
+    ctx.strokeStyle = p.nodeRed;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(mx - sz, my - sz); ctx.lineTo(mx + sz, my + sz);
+    ctx.moveTo(mx + sz, my - sz); ctx.lineTo(mx - sz, my + sz);
+    ctx.stroke();
+  }
+
+  if (e.flow > 0) {
+    const count = e.temporal ? 2 : 1;
+    for (let k = 0; k < count; k++) {
+      const t = ((now * 0.00055 * e.flow) + k / count) % 1;
+      let fx, fy;
+      if (e.temporal) {
+        const mx = (pa.sx + pb.sx) * 0.5;
+        const my = (pa.sy + pb.sy) * 0.5 - 16 * pa.scale;
+        fx = (1 - t) * (1 - t) * pa.sx + 2 * (1 - t) * t * mx + t * t * pb.sx;
+        fy = (1 - t) * (1 - t) * pa.sy + 2 * (1 - t) * t * my + t * t * pb.sy;
+      } else {
+        fx = pa.sx + (pb.sx - pa.sx) * t;
+        fy = pa.sy + (pb.sy - pa.sy) * t;
+      }
+      ctx.beginPath();
+      ctx.arc(fx, fy, Math.max(2.1, 3.3 * pa.scale), 0, Math.PI * 2);
+      ctx.fillStyle = e.color;
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawNodeSphere(n, now, p, labelQueue, sphereObstacles) {
+  const pt = project(n.x, n.y, n.z);
+  const r = Math.max(4, n.r * pt.scale);
+
+  // 记录球体禁区（防任何胶囊压盖球体）
+  sphereObstacles.push({ key: n.key, sx: pt.sx, sy: pt.sy, r: r + 3.5 });
+
+  ctx.save();
+  if (n.pulse) {
+    const wave = (now * 0.0015) % 1;
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, r + wave * r * 1.75, 0, Math.PI * 2);
+    ctx.strokeStyle = n.color;
+    ctx.globalAlpha = 1 - wave;
+    ctx.lineWidth = 1.9;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  if (n.hourglass) {
+    const sweep = (1 - ((now * 0.00035) % 1)) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(pt.sx, pt.sy, r + 4.8 * pt.scale, -Math.PI / 2, -Math.PI / 2 + sweep);
+    ctx.strokeStyle = n.wasted ? p.nodeRed : p.nodePurple;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  }
+
+  const grad = ctx.createRadialGradient(pt.sx - r * 0.32, pt.sy - r * 0.35, r * 0.12, pt.sx, pt.sy, r);
+  grad.addColorStop(0, '#FFFFFF');
+  grad.addColorStop(0.32, n.color);
+  grad.addColorStop(1, n.color);
+  ctx.beginPath();
+  ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = state.dark ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.88)';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  if (n.stockBar) {
+    const bw = 4.8 * pt.scale, bh = 21 * pt.scale;
+    const bx = pt.sx + r + 4.5 * pt.scale, by = pt.sy - bh * 0.5;
+    ctx.fillStyle = state.dark ? 'rgba(255,255,255,0.14)' : 'rgba(14,58,99,0.12)';
+    ctx.fillRect(bx, by, bw, bh);
+    const lvl = Math.max(0.05, Math.min(1, n.stockLvl || 0.5));
+    const fillH = bh * lvl;
+    ctx.fillStyle = lvl < 0.38 ? p.nodeRed : (lvl < 0.75 ? p.nodeGreen : p.nodeAmber);
+    ctx.fillRect(bx, by + bh - fillH, bw, fillH);
+  }
+  ctx.restore();
+
+  if (n.label) {
+    labelQueue.push({
+      key: n.key,
+      text: n.label,
+      ax: pt.sx,
+      ay: n.preferBelow ? (pt.sy + r + 14) : (pt.sy - r - 13),
+      nx: pt.sx,
+      ny: pt.sy,
+      r,
+      scale: pt.scale,
+      color: n.color,
+      dead: n.dead,
+      pulse: n.pulse,
+      prioLvl: n.prioLvl || 1,
+      preferSide: n.preferSide || 0,
+      preferBelow: !!n.preferBelow,
+      depth: pt.depth,
+      isLayer: false,
+    });
+  }
+}
+
+// 矩形与圆相交检测（防胶囊压盖任意节点球体）
+function rectHitsCircle(x0, y0, x1, y1, cx, cy, cr) {
+  const nearestX = Math.max(x0, Math.min(cx, x1));
+  const nearestY = Math.max(y0, Math.min(cy, y1));
+  const dx = cx - nearestX, dy = cy - nearestY;
+  return (dx * dx + dy * dy) < (cr * cr);
+}
+
+// 顶层 2D 双障碍防碰撞排斥器（胶囊间距 >= 10px + 严格避开全部球体 + 细牵引线）
+function drawDeoverlappedLabels(labels, spheres, p) {
+  const safeL = 310;
+  const safeR = W - 340;
+  const safeT = 76;
+  const safeB = H - 56;
+  const PAD = 5; // 每侧 5px 保护边距 => 两胶囊最小间距 >= 10px（杜绝 0px 贴边）
+
+  labels.sort((a, b) => (b.prioLvl - a.prioLvl) || (a.depth - b.depth));
+
+  const placed = [];
+  ctx.save();
+
+  // 分方向偏好候选槽位（左侧节点优先向左/上/下避让，防止跨中线漂到中轴球体旁）
+  const offsetsCenter = [
+    [0, 0], [0, -18], [0, 26], [-42, -10], [42, -10],
+    [-58, 4], [58, 4], [0, -34], [0, 42], [-48, 22], [48, 22],
+    [-82, -12], [82, -12], [-86, 16], [86, 16], [0, -52], [0, 56],
+    [-112, 0], [112, 0], [-96, -32], [96, -32], [-96, 36], [96, 36], [0, -70]
+  ];
+  const offsetsLeft = [
+    [0, 0], [0, -18], [-28, -12], [-34, 10], [0, 26], [-48, -4],
+    [-48, 22], [-66, -16], [-68, 12], [0, -34], [0, 40], [-88, 0],
+    [34, -14], [42, 16], [-96, -28], [-96, 32]
+  ];
+  const offsetsRight = [
+    [0, 0], [0, -18], [28, -12], [34, 10], [0, 26], [48, -4],
+    [48, 22], [66, -16], [68, 12], [0, -34], [0, 40], [88, 0],
+    [-34, -14], [-42, 16], [96, -28], [96, 32]
+  ];
+
+  const offsetsBelow = [
+    [0, 0], [-14, 4], [0, 16], [-30, 8], [18, 6], [-44, 0],
+    [0, 30], [-42, 20], [34, 16], [-64, 8]
+  ];
+
+  for (const lb of labels) {
+    const offsets = lb.preferBelow ? offsetsBelow : (lb.preferSide < 0 ? offsetsLeft : (lb.preferSide > 0 ? offsetsRight : offsetsCenter));
+    const fz = lb.isLayer ? 10.5 : Math.max(9.5, Math.min(11.2, Math.round(10.6 * lb.scale)));
+    ctx.font = `${lb.isLayer ? 700 : 600} ${fz}px "Microsoft YaHei", sans-serif`;
+    const tw = ctx.measureText(lb.text).width;
+    const bw = tw + 11;
+    const bh = fz + 6;
+
+    let baseCx = lb.ax;
+    let baseCy = lb.ay;
+    if (lb.isLayer) {
+      // 层标强锚定到画布左侧安全带边缘，绝不闯入中间球群
+      baseCx = safeL + bw * 0.5 + 2;
+    }
+
+    baseCx = Math.max(safeL + bw * 0.5, Math.min(safeR - bw * 0.5, baseCx));
+    baseCy = Math.max(safeT + bh * 0.5, Math.min(safeB - bh * 0.5, baseCy));
+
+    let best = null;
+    // 第一遍：严格同时避开【所有已放置胶囊】和【所有节点球体】
+    for (const [ox, oy] of offsets) {
+      const tx = Math.max(safeL + bw * 0.5, Math.min(safeR - bw * 0.5, baseCx + ox));
+      const ty = Math.max(safeT + bh * 0.5, Math.min(safeB - bh * 0.5, baseCy + oy));
+      const rx0 = tx - bw * 0.5, rx1 = tx + bw * 0.5;
+      const ry0 = ty - bh * 0.5, ry1 = ty + bh * 0.5;
+
+      let hitLabel = false;
+      for (const pl of placed) {
+        if (!(rx1 + PAD <= pl.x0 - PAD || rx0 - PAD >= pl.x1 + PAD || ry1 + PAD <= pl.y0 - PAD || ry0 - PAD >= pl.y1 + PAD)) {
+          hitLabel = true;
+          break;
+        }
+      }
+      if (hitLabel) continue;
+
+      let hitSphere = false;
+      for (const sp of spheres) {
+        if (rectHitsCircle(rx0 - 2, ry0 - 2, rx1 + 2, ry1 + 2, sp.sx, sp.sy, sp.r)) {
+          hitSphere = true;
+          break;
+        }
+      }
+      if (!hitSphere) {
+        best = { tx, ty, x0: rx0, x1: rx1, y0: ry0, y1: ry1 };
+        break;
+      }
+    }
+
+    // 第二遍兜底（仅对非次要标签）：若极端视角落满球体，仍强守“胶囊间绝对零碰撞”，仅放宽远景小球
+    if (!best) {
+      for (const [ox, oy] of offsets) {
+        const tx = Math.max(safeL + bw * 0.5, Math.min(safeR - bw * 0.5, baseCx + ox));
+        const ty = Math.max(safeT + bh * 0.5, Math.min(safeB - bh * 0.5, baseCy + oy));
+        const rx0 = tx - bw * 0.5, rx1 = tx + bw * 0.5;
+        const ry0 = ty - bh * 0.5, ry1 = ty + bh * 0.5;
+        let hitLabel = false;
+        for (const pl of placed) {
+          if (!(rx1 + PAD <= pl.x0 - PAD || rx0 - PAD >= pl.x1 + PAD || ry1 + PAD <= pl.y0 - PAD || ry0 - PAD >= pl.y1 + PAD)) {
+            hitLabel = true;
+            break;
+          }
+        }
+        if (!hitLabel) {
+          best = { tx, ty, x0: rx0, x1: rx1, y0: ry0, y1: ry1 };
+          break;
+        }
+      }
+    }
+
+    if (!best) continue; // 宁可优雅隐去极密重叠副标，也绝不允许任何两个胶囊贴边或重叠
+    placed.push(best);
+
+    // 凡偏移距离超过球体半径+14px，必画清晰细牵引线消除归属歧义
+    if (!lb.isLayer) {
+      const dist = Math.hypot(best.tx - lb.nx, best.ty - lb.ny);
+      if (dist > lb.r + 16) {
+        const ex = Math.max(best.x0 + 4, Math.min(best.x1 - 4, lb.nx));
+        const ey = lb.ny < best.ty ? best.y0 : best.y1;
+        ctx.strokeStyle = lb.pulse ? lb.color : p.leaderLine;
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([2.5, 2.5]);
+        ctx.beginPath();
+        ctx.moveTo(lb.nx, lb.ny);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    ctx.fillStyle = lb.isLayer ? p.layerBg : p.labelBg;
+    ctx.beginPath();
+    ctx.roundRect(best.x0, best.y0, bw, bh, 4);
+    ctx.fill();
+    ctx.strokeStyle = lb.isLayer ? p.glassStroke : (lb.pulse ? lb.color : p.glassStroke);
+    ctx.lineWidth = lb.isLayer ? 0.9 : (lb.pulse ? 1.05 : 0.8);
+    ctx.stroke();
+
+    ctx.fillStyle = lb.isLayer ? p.textMuted : (lb.dead ? p.textMuted : (lb.pulse ? lb.color : p.textMain));
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lb.text, best.tx, best.ty + 0.5);
+  }
+  ctx.restore();
+}
+
+function render(now) {
+  if (state.autoSpin) state.targetYaw += 0.0042;
+  state.yaw += (state.targetYaw - state.yaw) * 0.1;
+  state.pitch += (state.targetPitch - state.pitch) * 0.1;
+  state.zoom += (state.targetZoom - state.zoom) * 0.12;
+  state.panX += (state.targetPanX - state.panX) * 0.12;
+  state.panY += (state.targetPanY - state.panY) * 0.12;
+
+  const p = pal();
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, p.bgTop);
+  bg.addColorStop(1, p.bgBot);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const phy = evaluatePhysics();
+  const scene = buildScene(now, phy);
+
+  if (scene.swarmPts.length > 0) {
+    ctx.save();
+    ctx.fillStyle = p.swarmDot;
+    for (const sp of scene.swarmPts) {
+      const pt = project(sp.x, sp.y, sp.z);
+      ctx.beginPath();
+      ctx.arc(pt.sx, pt.sy, Math.max(1.4, 2.0 * pt.scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  const items = [];
+  for (const pl of scene.plates) {
+    const c = project((pl.x0 + pl.x1) * 0.5, pl.y, (pl.z0 + pl.z1) * 0.5);
+    items.push({ type: 'plate', depth: c.depth + 38, data: pl });
+  }
+  for (const e of scene.edges) {
+    const ca = project(e.a.x, e.a.y, e.a.z);
+    const cb = project(e.b.x, e.b.y, e.b.z);
+    items.push({ type: 'edge', depth: (ca.depth + cb.depth) * 0.5 + 4, data: e });
+  }
+  for (const n of scene.nodes) {
+    const cn = project(n.x, n.y, n.z);
+    items.push({ type: 'node', depth: cn.depth, data: n });
+  }
+  items.sort((a, b) => b.depth - a.depth);
+
+  const labelQueue = [];
+  const sphereObstacles = [];
+  drawTimeAxis(scene.slices, p);
+  for (const it of items) {
+    if (it.type === 'plate') drawPlate(it.data, p, labelQueue);
+    else if (it.type === 'edge') drawEdge(it.data, now, p);
+    else if (it.type === 'node') drawNodeSphere(it.data, now, p, labelQueue, sphereObstacles);
+  }
+
+  drawDeoverlappedLabels(labelQueue, sphereObstacles, p);
+
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+function syncViewButtons() {
+  ['iso', 'front', 'side'].forEach(v => {
+    document.getElementById('view-' + v).classList.toggle('active', state.activeView === v);
+  });
+}
+
+function syncUI() {
+  const phy = evaluatePhysics();
+  const coordStr = `(${state.switches.join(',')})`;
+  const coordWide = `(${state.switches.join(', ')})`;
+
+  document.getElementById('sw-coord-mini').textContent = coordStr;
+  document.getElementById('m-coord').textContent = `${coordWide} ≤ 顶点`;
+  document.getElementById('m-phase-tag').textContent = phy.phaseLabel;
+  document.getElementById('cap-readout').textContent = `${phy.cap} 颗（临界 120）`;
+
+  const capPill = document.getElementById('cap-pill');
+  if (phy.abundant) {
+    capPill.className = 'regime-pill pill-abund';
+    capPill.innerHTML = '充裕退耦：Ω<sub>可行</sub> = Ω<sub>A</sub>×Ω<sub>B</sub> · 可交换';
+  } else if (phy.emptyDomain) {
+    capPill.className = 'regime-pill pill-empty';
+    capPill.innerHTML = '硬约束空集：C &lt; 60 令 Ω = ∅ · 需 Φ 重构';
+  } else {
+    capPill.className = 'regime-pill pill-scarce';
+    capPill.innerHTML = '稀缺强耦合：Ω<sub>可行</sub> ⊊ Ω<sub>A</sub>×Ω<sub>B</sub> · 不可交换';
+  }
+
+  for (let q = 1; q <= 4; q++) {
+    const el = document.getElementById('q-' + q);
+    el.className = 'quad-cell';
+    if (q === phy.quad) {
+      if (q === 4 && state.policy === 'prio' && !phy.abundant) el.classList.add('lit-red');
+      else if (q === 4 && (state.policy === 'orth' || state.policy === 'phi')) el.classList.add('lit-green');
+      else el.classList.add('lit');
+    }
+  }
+
+  const lblChip = document.getElementById('lbl-chip');
+  const lblA = document.getElementById('lbl-orderA');
+  const lblB = document.getElementById('lbl-orderB');
+  const lblCap = document.getElementById('lbl-cap');
+  const chipEl = document.getElementById('m-chip');
+  const aEl = document.getElementById('m-orderA');
+  const bEl = document.getElementById('m-orderB');
+  const capEl = document.getElementById('m-cap');
+  const dwEl = document.getElementById('m-dw');
+  const herEl = document.getElementById('heredity-box');
+  const insEl = document.getElementById('insight');
+
+  // 根据 b2 动态切换异质 / 同质行标题（杜绝 Q3/Q1 残留“料 C / 瓶颈机台”文案）
+  if (!phy.b2) {
+    lblChip.textContent = 't₁ 同质共享资源池';
+    lblA.textContent = '同质单元 A（需 60）';
+    lblB.textContent = '同质单元 B（需 60）';
+    lblCap.textContent = '跨层异质易逝约束';
+    chipEl.textContent = `${phy.cap} 单位（t₂ 补 ${T2_RECEIPT}）`;
+    chipEl.className = 'metric-val ' + (phy.abundant ? 'val-blue' : 'val-amber');
+    capEl.textContent = '已退化（同质单标量层）';
+    capEl.className = 'metric-val val-blue';
+
+    if (phy.abundant) {
+      aEl.textContent = '足额满足（60/60）'; aEl.className = 'metric-val val-green';
+      bEl.textContent = '足额满足（60/60）'; bEl.className = 'metric-val val-green';
+      dwEl.textContent = 'ΔW = 0（近 IID 退耦）'; dwEl.className = 'metric-val val-green';
+      herEl.className = 'heredity-box';
+      herEl.innerHTML = `<b>0 阶近 IID 退化验真</b>：关闭耦合与异质后（${coordStr}），系统退化为可直积分解的平均场/独立线性模型，无需跨层排序。`;
+      insEl.className = 'insight-box ok';
+      insEl.textContent = 'Q1 同质弱耦合区：各单元同质且资源充裕，先后次序可交换，经典统计大数定律与传统单机线性模型直接适用。';
+    } else if (state.policy === 'prio') {
+      const rem = Math.max(0, phy.cap - NEED_A);
+      aEl.textContent = '先占 60（无异质等料）'; aEl.className = 'metric-val val-amber';
+      bEl.textContent = `仅余 ${rem}（稀缺排他截断）`; bEl.className = 'metric-val val-red';
+      dwEl.textContent = 'ΔW = 2（无序排他竞争）'; dwEl.className = 'metric-val val-red';
+      herEl.className = 'heredity-box warn';
+      herEl.innerHTML = '<b>Q3 同质强耦合定界</b>：即使关掉主体异质性（b₂=0），仅靠稀缺排他耦合（b₁=1）已足以触发不可交换竞争与相变（对应伊辛模型/元胞自动机/单 SKU 啤酒游戏）。';
+      insEl.className = 'insight-box alarm';
+      insEl.textContent = '这就是钱学森定义的“简单巨系统”（象限 Q3）：不存在结转料与易逝机台的跨层齐套冲突，只剩同质单元围绕单一稀缺池的排他抢占与跨期波浪传导。';
+    } else {
+      aEl.textContent = 't₂ 接续满额（60/60）✓'; aEl.className = 'metric-val val-green';
+      bEl.textContent = 't₁ 优先满额（60/60）✓'; bEl.className = 'metric-val val-green';
+      dwEl.textContent = 'ΔW = 0（降维遗传）'; dwEl.className = 'metric-val val-green';
+      herEl.className = 'heredity-box';
+      herEl.innerHTML = `<b>定理 3.1 降维遗传验真</b>：顶点统御解投影至 Q3 同质坐标 ${coordStr} 后，依然 100% 保持守恒可行且 ΔW = 0。`;
+      insEl.className = 'insight-box ok';
+      insEl.textContent = '点击左侧 b₂（异质分立）即可重新展开四层异质立体网，对照观察“简单巨系统（Q3）”升维到“异质强耦合（Q4）”后新增的齐套断崖与易逝产能蒸发。';
+    }
+  } else {
+    // 完整异质四层账本
+    lblChip.textContent = 't₁ 共用芯片池 / 在途';
+    lblA.textContent = '高优晚齐套 A（料 C 在 t₂）';
+    lblB.textContent = '早齐套急单 B（t₁ 需交付）';
+    lblCap.textContent = '瓶颈机台（易逝产能）';
+    chipEl.textContent = `${phy.cap} 颗（t₂ 到 ${T2_RECEIPT} 颗）`;
+    chipEl.className = 'metric-val ' + (phy.abundant ? 'val-blue' : (phy.emptyDomain ? 'val-red' : 'val-amber'));
+
+    if (phy.abundant) {
+      aEl.textContent = 't₂ 准时齐套（充裕）'; aEl.className = 'metric-val val-green';
+      bEl.textContent = 't₁ 准时齐套（充裕）'; bEl.className = 'metric-val val-green';
+      capEl.textContent = '双拍满载 · 零空转'; capEl.className = 'metric-val val-green';
+      dwEl.textContent = 'ΔW = 0（可交换退耦）'; dwEl.className = 'metric-val val-green';
+      herEl.className = 'heredity-box';
+      herEl.innerHTML = `<b>定理 2.1 / 2.2 验真</b>：C = ${phy.cap} ≥ 120 时联合可行域直积可分，先排 A 与先排 B 结果完全一致，复杂强耦合退化为常规线性可解域。`;
+      insEl.className = 'insight-box ok';
+      insEl.textContent = '请把左侧水位滑块向左拖过临界点 120（例如拖到 100）：你会立刻看见“同样两张单子、同样一台机台”，在跌破红线的瞬间从相安无事翻转为排他死锁。';
+    } else if (phy.emptyDomain) {
+      if (state.policy === 'phi') {
+        aEl.textContent = 't₂ 准时齐套✓'; aEl.className = 'metric-val val-green';
+        bEl.textContent = `t₁ 齐套（Φ 调拨 +${phy.phiTransfer}）`; bEl.className = 'metric-val val-green';
+        capEl.textContent = '双拍满载 · 零蒸发'; capEl.className = 'metric-val val-green';
+        dwEl.textContent = 'ΔW = 0（元层破界）'; dwEl.className = 'metric-val val-green';
+        herEl.className = 'heredity-box';
+        herEl.innerHTML = '<b>第五定律重构验真</b>：当 C &lt; 60 令旧界可行域为空（Ω=∅），由人类总师启动元层算子 Φ 跨仓调拨并激活替代组，在不违背物理守恒前提下重建非空可行域。';
+        insEl.className = 'insight-box meta';
+        insEl.textContent = '清晰划界：一阶确定性算法只负责在现有守恒边界内算清最优可行轨线；一旦物理硬约束交集为空，绝不编造假解，而是精准上报因果血缘 ΔX 交由二阶 Φ 重划边界。';
+      } else if (state.policy === 'orth') {
+        aEl.textContent = 't₂ 准时齐套（保底）'; aEl.className = 'metric-val val-blue';
+        bEl.textContent = `t₁ 不可行（缺 ${NEED_B - phy.cap} 颗）`; bEl.className = 'metric-val val-amber';
+        capEl.textContent = 't₁ 诚实停机报错'; capEl.className = 'metric-val val-amber';
+        dwEl.textContent = 'ΔW = 0（拒绝盲排）'; dwEl.className = 'metric-val val-blue';
+        herEl.className = 'heredity-box mid';
+        herEl.innerHTML = '<b>空集告警 Ω(Π_k) = ∅</b>：一阶界内任何重排都无法凑足 60 颗芯片。确定性引擎输出带血缘残差 ΔX，请点击左侧琥珀色按钮激活二阶重构 Φ。';
+        insEl.className = 'insight-box meta';
+        insEl.textContent = '这正是“硅基算清界内、碳基重划界外”的分工边界：当初始库存跌破 60 颗，单靠调换顺序已物理无解，必须升维启动跨仓调拨、替代芯片或交期重谈。';
+      } else {
+        aEl.textContent = '强锁芯片仍等料 C'; aEl.className = 'metric-val val-red';
+        bEl.textContent = 't₁ 违约 · t₂ 撞车'; bEl.className = 'metric-val val-red';
+        capEl.textContent = 't₁ 蒸发 · t₂/t₃ 连锁乱'; capEl.className = 'metric-val val-red';
+        dwEl.textContent = 'ΔW = 2（盲排内耗）'; dwEl.className = 'metric-val val-red';
+        herEl.className = 'heredity-box warn';
+        herEl.innerHTML = '<b>空集盲排反噬</b>：在硬约束已无解的 C &lt; 60 区间，静态规则依然强占余料并把假承诺推向下游，把局部缺口放大成连续三拍撞车。';
+        insEl.className = 'insight-box alarm';
+        insEl.textContent = '对比方法：先点绿色按钮看引擎如何零内耗输出空集血缘告警，再点琥珀色“二阶重构 Φ”观察跨仓调拨与替代芯片组如何破局。';
+      }
+    } else if (state.policy === 'prio') {
+      const rem = phy.cap - NEED_A;
+      aEl.textContent = 't₂ 交（t₁ 空锁 60 颗）'; aEl.className = 'metric-val val-amber';
+      bEl.textContent = `t₁ 断崖违约（缺 ${NEED_B - rem} 颗）`; bEl.className = 'metric-val val-red';
+      capEl.textContent = phy.b3 ? 't₁ 空转蒸发 · t₂ 撞车' : 't₁ 易逝槽位空转蒸发'; capEl.className = 'metric-val val-red';
+      dwEl.textContent = 'ΔW = 2（跨岗互扯）'; dwEl.className = 'metric-val val-red';
+      herEl.className = 'heredity-box warn';
+      herEl.innerHTML = `<b>升维必破 / 不可交换验真</b>：单看物料账本似乎各差一点，叠加易逝机台与排他水位（C=${phy.cap}&lt;120）后，先排 A 触发 ΔW=2 且引发双向受损。`;
+      insEl.className = 'insight-box alarm';
+      insEl.textContent = '无菌排序耦合陷阱：高优单 A 的专属瓶颈料 C 在 t₂ 才到货，t₁ 强占 60 颗共享芯片后 A 自己一天没提前，却令早齐套急单 B 齐套归零、t₁ 瓶颈机台产能永久蒸发，并把两笔单子挤到 t₂ 撞车。';
+    } else {
+      const carry = phy.cap - NEED_B;
+      aEl.textContent = `t₂ 准时（余${carry}+到60=${carry + T2_RECEIPT}）`; aEl.className = 'metric-val val-green';
+      bEl.textContent = 't₁ 准时齐套交付✓'; bEl.className = 'metric-val val-green';
+      capEl.textContent = 't₁/t₂ 双拍满载 · 零蒸发'; capEl.className = 'metric-val val-green';
+      dwEl.textContent = 'ΔW = 0（同向正功）'; dwEl.className = 'metric-val val-green';
+      const reduced = state.switches.some(v => v === 0);
+      herEl.className = 'heredity-box';
+      herEl.innerHTML = reduced
+        ? `<b>定理 3.1 降维遗传验真</b>：从顶点 (1,1,1,1,1) 拨回 ${coordStr}，原统御解依然 100% 保持可行且 ΔW = 0，无需推翻重算。`
+        : '<b>零增料帕累托改善</b>：一粒芯片未增、一台机台未加，仅靠守约顺延（B 先用 t₁ 现货、A 接续 t₂ 客观到货），即同步清零违约、空转与同维对消损耗。';
+      insEl.className = 'insight-box ok';
+      insEl.textContent = state.policy === 'phi'
+        ? '当前水位 C ≥ 60 在一阶界内即可零增料走通，无需动用二阶跨仓调拨；把水位滑块向左拖到 60 以下（如 C = 40）令旧界可行域变空，即可看到 Φ 启动华东备仓调拨与替代芯片组破局。'
+        : '这证明“产销矛盾”并非天然零和：高优单 A 交期零劣化且清零 t₁ 空锁料，急单 B 从违约救回按期交付，t₁ 机台易逝槽位满载运转，t₂/t₃ 零跨期红波。试试逐个拨关左侧五开关体验降维遗传。';
+    }
+  }
+
+  // 按钮状态精准同步（充裕态将静态优先级降格为中性蓝态，消除与 ΔW=0 冲突）
+  const btnPrio = document.getElementById('btn-prio');
+  const subPrio = document.getElementById('sub-prio');
+  if (phy.abundant) {
+    subPrio.textContent = '充裕态等价';
+    btnPrio.className = state.policy === 'prio' ? 'neutral-active' : '';
+  } else {
+    subPrio.textContent = '空锁 + 拖死B';
+    btnPrio.className = state.policy === 'prio' ? 'danger active' : 'danger';
+  }
+  document.getElementById('btn-orth').className = state.policy === 'orth' ? 'success active' : 'success';
+  document.getElementById('btn-phi').className = state.policy === 'phi' ? 'amber active' : 'amber';
+
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById('sw-' + i);
+    el.classList.toggle('active', state.switches[i] === 1);
+    el.querySelector('.sw-tag').textContent = String(state.switches[i]);
+  }
+
+  // 预设按钮高亮同步
+  const bits = state.switches.join('');
+  document.getElementById('pre-apex').classList.toggle('active', bits === '11111');
+  document.getElementById('pre-q3').classList.toggle('active', bits === '10110');
+  document.getElementById('pre-q2').classList.toggle('active', bits === '01000');
+  document.getElementById('pre-q1').classList.toggle('active', bits === '00000');
+  syncViewButtons();
+}
+
+function onCapSlide(v) {
+  state.cap = Number(v);
+  state.switches[0] = state.cap < CRIT_CAP ? 1 : 0;
+  state.animStart = performance.now();
+  syncUI();
+}
+
+function setPolicy(p) {
+  state.policy = p;
+  state.animStart = performance.now();
+  syncUI();
+}
+
+function toggleSwitch(idx) {
+  state.switches[idx] = state.switches[idx] ? 0 : 1;
+  if (idx === 0) {
+    state.cap = state.switches[0] ? 100 : 140;
+    document.getElementById('cap-slider').value = String(state.cap);
+  }
+  state.animStart = performance.now();
+  syncUI();
+}
+
+function applyPreset(name) {
+  if (name === 'apex') {
+    state.switches = [1, 1, 1, 1, 1]; state.cap = 100;
+  } else if (name === 'q3') {
+    state.switches = [1, 0, 1, 1, 0]; state.cap = 100;
+  } else if (name === 'q2') {
+    state.switches = [0, 1, 0, 0, 0]; state.cap = 140;
+  } else {
+    state.switches = [0, 0, 0, 0, 0]; state.cap = 140;
+  }
+  document.getElementById('cap-slider').value = String(state.cap);
+  state.animStart = performance.now();
+  syncUI();
+}
+
+function setView(v) {
+  state.autoSpin = false; updateSpinBtn();
+  state.activeView = v;
+  if (v === 'iso') { state.targetYaw = -0.72; state.targetPitch = 0.25; state.targetZoom = 0.86; state.targetPanX = -4; state.targetPanY = 16; }
+  if (v === 'front') { state.targetYaw = 0; state.targetPitch = 0.10; state.targetZoom = 0.96; state.targetPanX = -6; state.targetPanY = 16; }
+  if (v === 'side') { state.targetYaw = -1.36; state.targetPitch = 0.18; state.targetZoom = 0.84; state.targetPanX = -8; state.targetPanY = 16; }
+  syncViewButtons();
+}
+
+function toggleSpin() {
+  state.autoSpin = !state.autoSpin;
+  updateSpinBtn();
+}
+function updateSpinBtn() {
+  const b = document.getElementById('btn-spin');
+  b.innerHTML = `<span>自动巡展: ${state.autoSpin ? '开' : '关'}</span>`;
+  b.classList.toggle('active', state.autoSpin);
+}
+
+function toggleTheme() {
+  state.dark = !state.dark;
+  document.documentElement.classList.toggle('dark', state.dark);
+}
+
+// 支持 URL 参数直达指定实验状态
+(function initFromQuery() {
+  if (typeof window === 'undefined' || !window.location || !window.location.search) return;
+  const q = new URLSearchParams(window.location.search);
+  if (q.has('sw')) {
+    const bits = q.get('sw').split('').map(c => c === '1' ? 1 : 0);
+    if (bits.length === 5) state.switches = bits;
+  }
+  if (q.has('cap')) {
+    const cv = Math.max(40, Math.min(160, Number(q.get('cap')) || 100));
+    state.cap = cv;
+    document.getElementById('cap-slider').value = String(cv);
+    if (!q.has('sw')) state.switches[0] = cv < CRIT_CAP ? 1 : 0;
+  }
+  if (q.has('policy') && ['prio', 'orth', 'phi'].includes(q.get('policy'))) {
+    state.policy = q.get('policy');
+  }
+  if (q.has('view') && ['iso', 'front', 'side'].includes(q.get('view'))) {
+    setView(q.get('view'));
+    state.yaw = state.targetYaw; state.pitch = state.targetPitch;
+    state.zoom = state.targetZoom; state.panX = state.targetPanX; state.panY = state.targetPanY;
+  }
+  if (q.get('theme') === 'dark') {
+    state.dark = true;
+    document.documentElement.classList.add('dark');
+  }
+  if (q.has('settled')) {
+    state.animStart = performance.now() - 4000;
+  }
+})();
+
+syncUI();
+</script>
+
+<style>
+.vcp-float-nav {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(18, 25, 34, 0.92); color: #F4F1EA; border: 1px solid #D6A862;
+  border-radius: 999px; padding: 5px 14px; display: flex; align-items: center; gap: 10px;
+  z-index: 99999; font-family: "Microsoft YaHei", sans-serif; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28); backdrop-filter: blur(6px); white-space: nowrap;
+}
+.vcp-float-nav a { color: #FDE68A; text-decoration: none; font-weight: 700; }
+.vcp-float-nav a:hover { text-decoration: underline; }
+.vcp-float-nav button {
+  background: #146C60; color: #FFF; border: none; border-radius: 999px;
+  padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+</style>
+<div class="vcp-float-nav">
+  <a href="index.html">← 返回 3D 交互体验馆</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="../map/">母拓扑总图</a>
+  <span style="opacity:0.4;">|</span>
+  <button id="vcpFloatCopyBtn" onclick="(function(btn){var u='https://gritmeng.github.io/Value-Chain-Physics/3d/phase-spectrum.html';if(navigator.clipboard)navigator.clipboard.writeText(u);btn.textContent='✓ 已复制发群链接';setTimeout(function(){btn.textContent='复制本3D沙盘链接';},2000);})(this)">复制本3D沙盘链接</button>
+</div>
+
+</body>
+</html>

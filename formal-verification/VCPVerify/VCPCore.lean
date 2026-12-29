@@ -1,6 +1,6 @@
 /-
   VCPCore.lean — Cross-Volume Canonical Type & Axiom Kernel
-  Single Source of Truth Root: 六大原创定律总纲（五维完备 · 排序耦合 · 认知对消 · 正交剪枝 · 因果残差 · 良知制动）
+  Single Source of Truth Root: formal-verification/
 
   Enforces at the Dependent-Type-Theory compiler level:
   1. Non-IID Incommensurable Physical Dimensions:
@@ -8,8 +8,9 @@
      `SlotCount` (perishable capacity slots), and `PriorityRank` (ordinal priority)
      are strictly DISTINCT types with NO cross-dimensional `HAdd` instance.
      Attempting to add an Epoch to a MaterialQty or SlotCount is a compile-time type error.
-  2. Canonical 5D Manifold signature <N, T, C_hard, C_soft, X, DeltaX> and
-     2nd-Order Boundary Relocation signature Phi preserving C_hard invariant.
+  2. Canonical 5D Discrete State-Space Model signature <N, T, C_hard, C_soft, X, DeltaX>,
+     2nd-Order Rule Relocation signature Phi preserving C_hard invariant, and
+     ExpandedRelocation for cross-period physical capacity/topology expansion.
   3. Homogeneous per-dimension cancellation measure Delta W_m(v) >= 0 (zero weights).
   4. Component-wise Pareto dominance across native operational dimensions.
 -/
@@ -55,16 +56,22 @@ def epochShift (e : Epoch) (d : Duration) : Epoch :=
 def epochGap (later earlier : Epoch) : Duration :=
   ⟨if later.t ≥ earlier.t then later.t - earlier.t else 0⟩
 
+def durationAdd (a b : Duration) : Duration :=
+  ⟨a.ticks + b.ticks⟩
+
+def qtyAdd (a b : MaterialQty) : MaterialQty :=
+  ⟨a.qty + b.qty⟩
+
 -- ============================================================================
--- 2. Canonical 5D Topological Manifold & 2nd-Order Boundary Relocation (Phi)
+-- 2. Canonical 5D Discrete State Model & 2nd-Order Rule Relocation (Phi)
 -- ============================================================================
 
 /--
-  Canonical 5D Manifold M_model = <N, T, C, X, DeltaX> (Law 1: 5D Completeness).
+  Canonical 5D Discrete State Model M_model = <N, T, C, X, DeltaX> (Law 1: 5D Completeness).
   Separates immutable physical conservation laws `cHard` from k-th generation
   modifiable cognitive rules `cSoft`.
 -/
-structure Manifold5D (Node TopoEdge State Lineage : Type) where
+structure DiscreteStateModel5D (Node TopoEdge State Lineage : Type) where
   nodes   : Node -> Prop
   topo    : TopoEdge -> Prop
   cHard   : State -> Lineage -> Prop
@@ -74,19 +81,29 @@ structure Manifold5D (Node TopoEdge State Lineage : Type) where
 
 /-- Feasible trajectory predicate: must satisfy BOTH C_hard and C_soft^(k). -/
 def IsFeasible {Node TopoEdge State Lineage : Type}
-    (M : Manifold5D Node TopoEdge State Lineage) (s : State) (dx : Lineage) : Prop :=
+    (M : DiscreteStateModel5D Node TopoEdge State Lineage) (s : State) (dx : Lineage) : Prop :=
   M.cHard s dx ∧ M.cSoft s dx
 
 /--
-  2nd-Order Constitutional Relocation Operator Phi : Pi_k -> Pi_{k+1} (Law 5).
+  2nd-Order Meta-Level Rule Relocation Operator Phi : Pi_k -> Pi_{k+1} (Law 5).
   Structural Invariant: Phi may rewrite `cSoft` under residual evidence,
-  but is strictly forbidden from violating or altering `cHard`.
+  but is strictly forbidden from violating or altering `cHard`, `nodes`, or `topo`.
 -/
 structure ValidRelocation {Node TopoEdge State Lineage : Type}
-    (M_old M_new : Manifold5D Node TopoEdge State Lineage) : Prop where
+    (M_old M_new : DiscreteStateModel5D Node TopoEdge State Lineage) : Prop where
   preserves_nodes        : M_new.nodes = M_old.nodes
   preserves_topo         : M_new.topo = M_old.topo
   preserves_hard_physics : M_new.cHard = M_old.cHard
+
+/--
+  Cross-Period Physical Expansion Operator (when `cHard` itself is unsatisfiable):
+  expands nodes/topology (`M_old.nodes ⊆ M_new.nodes`, `M_old.topo ⊆ M_new.topo`)
+  while remaining faithful to physical conservation on the expanded domain.
+-/
+structure ExpandedRelocation {Node TopoEdge State Lineage : Type}
+    (M_old M_new : DiscreteStateModel5D Node TopoEdge State Lineage) : Prop where
+  extends_nodes : ∀ n, M_old.nodes n → M_new.nodes n
+  extends_topo  : ∀ e, M_old.topo e → M_new.topo e
 
 -- ============================================================================
 -- 3. Native Multi-Faceted KPI Tuple (Strict Component-Wise Pareto Dominance)

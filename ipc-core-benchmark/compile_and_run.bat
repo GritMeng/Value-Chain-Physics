@@ -100,14 +100,14 @@ for %%T in (test_delivery_precision test_substitution_rules test_codp_positionin
 echo.
 where python >nul 2>&1
 if !errorlevel! equ 0 (
-    echo [4/4] Running Python Independent Mathematical Cross-Validator ^(13 Deterministic Checks^)...
+    echo [4/4] Running Python Independent Mathematical Cross-Validator ^(15 Deterministic Checks^)...
     python verifier\cross_validator.py
     if !errorlevel! neq 0 (
         echo [FAILED] Python Cross-Validator failed.
         exit /b 1
     )
     echo ================================================================
-    echo   [ALL PASSED] 8 C++17 Suites + 13/13 Python Cross-Checks Verified.
+    echo   [ALL PASSED] 8 C++17 Suites + 15/15 Python Cross-Checks Verified.
     echo ================================================================
 ) else (
     echo [4/4] Python not found in PATH - skipped optional Python cross-validator after 8/8 native C++17 suites passed.

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>五大全景对照总表中心 · 结构阶梯、AI工具边界、系统科学全谱系定律与Non-IID定界 | Grit Meng</title>
+<meta name="description" content="集中呈现 12 阶基础结构×大模型第 7 阶断层表、十二类主流 AI 工具边界表、近八十年 60+ 条系统科学定律同构总表、物理强耦合 Non-IID 2×2 矩阵与企业 13 类复杂系统全景表。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="五大全景对照总表中心 · 系统与复杂性科学 × 价值链物理学"/>
+<meta property="og:description" content="网页免下载检索与高清原图一键获取：12 阶结构断层表 · 12 类 AI 工具表 · 60+ 条系统科学定律十组对照 · Non-IID 四象限与 9 大形式化方法 · 企业 13 类复杂系统。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/atlas/"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/atlas_12_structures_ai_boundary.png"/>
+<style>
+body { margin:0; padding:0; background:#F4F6F9; color:#1A222C; font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; }
+.hero { background:#18222E; color:#F5F2EA; padding:20px 24px; border-bottom:1px solid #2C3A4B; }
+.hero h1 { margin:0 0 6px 0; font-size:21px; }
+.hero p { margin:0; font-size:13.5px; color:#B8C4D2; line-height:1.6; }
+.tab-strip {
+  background:#FFFFFF; border-bottom:1px solid #D5DEE8; padding:10px 20px;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+  position:sticky; top:44px; z-index:900;
+}
+.tab-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.at-btn {
+  background:#F1F5F9; color:#1E293B; border:1px solid #CBD5E1; padding:7px 13px;
+  border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.14s;
+}
+.at-btn:hover { background:#E2E8F0; }
+.at-btn.active { background:#0E3A63; color:#FFFFFF; border-color:#0E3A63; }
+.search-input {
+  padding:6px 12px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px; min-width:220px;
+}
+.container { max-width:1440px; margin:0 auto; padding:18px 20px 48px 20px; }
+.panel { display:none; }
+.panel.active { display:block; }
+.card { background:#FFFFFF; border:1px solid #D5DEE8; border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+.card-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.card-hdr h2 { margin:0; font-size:18.5px; color:#0E3A63; }
+.action-row { display:flex; flex-wrap:wrap; gap:8px; }
+.dl-btn {
+  display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:6px;
+  font-size:12.5px; font-weight:700; text-decoration:none; border:1px solid #0E3A63;
+  color:#0E3A63; background:#F0F6FC; cursor:pointer;
+}
+.dl-btn.primary { background:#0E3A63; color:#FFFFFF; }
+.tbl-wrap { width:100%; overflow-x:auto; border:1px solid #D5DEE8; border-radius:8px; margin:12px 0; }
+table.atlas-tbl { width:100%; border-collapse:collapse; font-size:13.2px; line-height:1.6; background:#FFF; }
+table.atlas-tbl th { background:#142F4D; color:#FFFFFF; padding:10px 12px; text-align:left; font-weight:700; border:1px solid #294B70; }
+table.atlas-tbl td { padding:10px 12px; border:1px solid #E2E8F0; vertical-align:top; }
+table.atlas-tbl tr:nth-child(even) { background:#F8FAFC; }
+table.atlas-tbl tr.fault-row { background:#FEF2F2; border-top:2.5px solid #DC2626; }
+.flt-chip { padding:4px 10px; font-size:12px; border-radius:5px; border:1px solid #CBD5E1; background:#F8FAFC; cursor:pointer; font-weight:600; }
+.flt-chip.active { background:#146C60; color:#FFF; border-color:#146C60; }
+.preview-img { width:100%; max-width:1280px; height:auto; border-radius:8px; border:1px solid #CBD5E1; display:block; margin:12px auto 0 auto; }
+.callout { background:#FFFBEB; border-left:4px solid #D97706; padding:10px 14px; border-radius:0 6px 6px 0; font-size:13px; line-height:1.65; margin:10px 0; }
+.clean-ul { padding-left:20px; font-size:13.5px; line-height:1.7; }
+.sec-hr { border:none; border-top:1px solid #E2E8F0; margin:18px 0; }
+code { background:#F1F5F9; padding:2px 5px; border-radius:4px; font-family:Consolas,monospace; font-size:12.5px; color:#0F172A; }
+</style>
+</head>
+<body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item" href="../map/">母拓扑导览</a><a class="vcp-nav-item active" href="../atlas/">五大对照表</a><a class="vcp-nav-item" href="../3d/">3D 交互馆</a><a class="vcp-nav-item" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
+<div class="hero">
+  <h1>五大全景对照总表中心（网页实时筛选 + 高清挂图 + 独立 PDF 直取）</h1>
+  <p>每一张总表都拥有独立短链接（点击右上角“复制本页发群链接”可直接分享当前选中的那张表），支持关键词实时过滤与原图放大核对。</p>
+</div>
+
+<div class="tab-strip">
+  <div class="tab-pills">
+    <button class="at-btn active" data-tab="structures" onclick="openAtlasTab('structures')">表1｜12阶结构 × AI第7阶断层</button>
+    <button class="at-btn" data-tab="tools" onclick="openAtlasTab('tools')">表2｜十二类AI与形式化工具边界</button>
+    <button class="at-btn" data-tab="laws" onclick="openAtlasTab('laws')">表3｜近八十年60+系统科学定律对照</button>
+    <button class="at-btn" data-tab="non-iid" onclick="openAtlasTab('non-iid')">表4｜物理强耦合Non-IID与9大方法</button>
+    <button class="at-btn" data-tab="enterprise" onclick="openAtlasTab('enterprise')">表5｜企业13类复杂系统与产学研接口</button>
+    <button class="at-btn" data-tab="epistemology" onclick="openAtlasTab('epistemology')">附表｜两千年认识论与455条跨界库</button>
+  </div>
+  <input class="search-input" id="kwInput" type="search" placeholder="输入关键词过滤当前表格行..." oninput="filterRows(this.value)"/>
+</div>
+
+<div class="container">
+  <!-- PANEL 1: 12 STRUCTURES -->
+  <div class="panel active" id="panel-structures">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>表 1｜12 阶工程与组织基础结构 × 大语言模型第 7 阶断层与其他 AI 边界全景表</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="../3d/spatio-temporal-net.html">打开配套 4 层时空立体网 3D 沙盘 →</a>
+          <a class="dl-btn" href="../images/atlas_12_structures_ai_boundary.png" target="_blank" rel="noopener">查看/下载超清挂图 PNG</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#structures')">复制本表发群短链</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="flt-chip active" onclick="filterStructTier('all', this)">显示全部 12 阶</button>
+        <button class="flt-chip" onclick="filterStructTier('low', this)">第 1–3 阶（可拆解·大模型强项）</button>
+        <button class="flt-chip" onclick="filterStructTier('mid', this)">第 4–6 阶（齐套与非线性·局部可用）</button>
+        <button class="flt-chip" onclick="filterStructTier('high', this)">第 7–12 阶（强耦合与立宪·大模型硬断层）</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="atlas-tbl" id="structTbl">
+          <thead><tr><th style="width:120px;">结构阶梯</th><th style="width:185px;">基础结构（12 阶）</th><th>共用物料/资源企业计划引擎中的真实落点</th><th>大语言模型（纯原生）：理解与建构边界</th><th>其他 AI 与形式化工具：单科能力与边界</th></tr></thead>
+          <tbody><tr data-tier="low" class=""><td><b>第一阶·可拆解</b></td><td><b>1. 线性结构</b></td><td>工艺工序流、多日历推演、工程变更替代链、滚动成本传导链</td><td>✓ 理解强 / ✓ 建构强（顺序流程代码可直接写）</td><td>✓ 常规算法与数据库成熟；仅限无横向抢资源单链</td></tr>
+<tr data-tier="low" class=""><td><b>第一阶·可拆解</b></td><td><b>2. 树状 / MECE</b></td><td>多阶 BOM 树、产品/客户/区域拆解、异常分类与多级分销树</td><td>✓ 理解强 / ✓ 建构强（归类分层与表单最拿手）</td><td>✓ 层级聚合与统计预测成熟；假设分支独立不抢料</td></tr>
+<tr data-tier="low" class=""><td><b>第一阶·可拆解</b></td><td><b>3. 矩阵 / 正交</b></td><td>多维规则矩阵、换型色轮矩阵、供给态×产品形态配额防波堤矩阵</td><td>✓ 理解强 / ✓ 建构强（静态维度清晰时很稳）</td><td>✓ 关系数据库与线性代数成熟；不含跨期动态联动</td></tr>
+<tr data-tier="mid" class=""><td><b>过渡阶·齐套</b></td><td><b>4. 并发汇合 / 齐套（DAG）</b></td><td>多阶全或无齐套、关键路径、交货组木桶同步、多项目共用工装</td><td>△ 单链懂，一抢共享资源易漏 / △ 小规模能，难保全局无冲突</td><td>△ 单项目 CPM 成熟，叠加抢料即入强 NP-hard，难过分钟时间窗</td></tr>
+<tr data-tier="mid" class=""><td><b>第二阶·非线性</b></td><td><b>5. 闭环 / 延迟与阈值反馈</b></td><td>冻结/弹性/自由三区改期、非对称推拉死区、计划防抖稳态闭环</td><td>△ 懂表面回路，多轮延迟易算偏 / × 算不准稳定边界</td><td>△ PID/MPC 擅连续物理控制；难套入百万离散单据死区反馈</td></tr>
+<tr data-tier="mid" class=""><td><b>第二阶·非线性</b></td><td><b>6. 连续场 / 包线与衰减</b></td><td>罐容液位反压、良率爬坡、效价与呆滞衰减、多级方差水位包线</td><td>× 停在隐喻层 / × 必须外挂数值或确定性计算引擎</td><td>✓ 统计 ML/控制论擅局部曲线；各算各的不联动全局离散账</td></tr>
+<tr data-tier="high" class="fault-row"><td><b>第三阶·强耦合 [断层线]</b></td><td><b>7. 多维耦合拓扑网（含超图）</b></td><td>多厂多料共能排他网、多体齐套与组替代超边、跨单链式置换与原子回滚</td><td>× 局部顺口全局必崩 / × 无法从零建出全局守恒无死锁结构</td><td>× 运筹单标量规划遇不可通约与路径依赖易爆炸；RL/启发式无守恒审计</td></tr>
+<tr data-tier="high" class=""><td><b>第三阶·强耦合</b></td><td><b>8. 分形 / 多尺度自相似</b></td><td>月/周/日/分钟四环嵌套，集团→工厂→车间同构五维账本递归</td><td>△ 类比敏锐，跨三四层即串层 / × 保不住跨尺度账本守恒隔离</td><td>× 传统软件按月/周/日拆成多套孤岛系统，各算各账难同构递归</td></tr>
+<tr data-tier="high" class=""><td><b>第三阶·强耦合</b></td><td><b>9. 层级涌现</b></td><td>微观单据与有限简单算子串并行组合，自下而上实时涌现 P&L/现金流</td><td>△ 事后解释强，正演推不出真实涌现 / × 反推不出微观算子骨架</td><td>△ DES/SD/ABM 能正演看宏观趋势，但反推不出车间零差错执行令</td></tr>
+<tr data-tier="high" class=""><td><b>第四阶·CAS立宪</b></td><td><b>10. 相变与路径依赖</b></td><td>26 周现金流触零吸收壁、停产断崖、不可逆已投料与过时作废产能</td><td>△ 懂名词，多步必丢不可逆历史状态 / × 难建临界与吸收壁联锁</td><td>× 传统单点排产割裂财务现金吸收壁，难联动沉没成本与硬止损</td></tr>
+<tr data-tier="high" class=""><td><b>第四阶·CAS立宪</b></td><td><b>11. 多主体博弈 / 反身性</b></td><td>预测真伪审计、供方履约率、借货双录、功劳归因账本与防钻空子门禁</td><td>△ 短程演对话，长链丢策略一致 / × 建不出抗套利击穿的稳态机制</td><td>△ 博弈论与多智能体适合沙盘观察，难兼顾物理守恒与激励相容落地</td></tr>
+<tr data-tier="high" class=""><td><b>第四阶·CAS立宪</b></td><td><b>12. 规则自演化与二阶改界</b></td><td>界内算清报因果残差 → 沙盘防作弊校验 → 担责活人重划新边界</td><td>△ 修辞懂冲突，常把硬底线磨成折中话术 / × 无痛感不担责，无解</td><td>× 任何现有硅基工具均无自主立宪与担责能力，只能由环外活人拍板</td></tr></tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>单次确定性运行内首尾衔接的 5 条跨结构贯通算子链：</strong><br/>
+        ① <b>需求到配额防波堤</b>：树状拆解 → 连续方差包线 → 耦合超图推拉替代 → 正交配额矩阵 → 借货防钻空子闭环；<br/>
+        ② <b>零爆炸齐套核</b>：环路自愈隔离 → 多维剪枝齐套 DAG → 超图正交切岛并行 → 多体链式置换与零堆回滚；<br/>
+        ③ <b>沉没呆滞盘活闭环</b>：延迟死区改期反馈 → 成套组替代激活长板老料 → 跌价转回 → 实时涌现滚动毛利与现金账；<br/>
+        ④ <b>车间执行闭环</b>：线性多工序搭接 → 换型色轮矩阵 → 共享工装并发超图 → 齐套叫料与防抖审计；<br/>
+        ⑤ <b>物理到二阶立宪链</b>：项目关键路径与滚动成本 → 26 周现金流触零吸收壁 → 沙盘防越权校验 → 环外担责活人重划新界。
+      </div>
+      <img class="preview-img" src="../images/atlas_12_structures_ai_boundary.png" alt="12阶基础结构与AI能力断层总表" loading="lazy"/>
+    </div>
+  </div>
+
+  <!-- PANEL 2: 12 AI TOOLS -->
+  <div class="panel" id="panel-tools">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>表 2｜十二类主流 AI 与形式化工具箱：大白话功能、适用主场与硬边界总表</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="../images/atlas_12_tools_boundary.png" target="_blank" rel="noopener">下载十二工具总表超清 PNG</a>
+          <a class="dl-btn" href="../images/atlas_human_structure_ai_fill.png" target="_blank" rel="noopener">下载“人建结构 × AI 填空”对照板 PNG</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#tools')">复制本表发群短链</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="atlas-tbl">
+          <thead><tr><th style="width:190px;">工具类别（共 12 类）</th><th>大白话：到底干啥的</th><th>拿手主场（在哪儿极强）</th><th>碰强耦合离散现场的硬边界</th><th>在碳硅协同架构里的定位</th></tr></thead>
+          <tbody><tr><td><b>1. 大语言模型 (LLM)</b></td><td>读海量文本学规律，懂人话、压知识、写代码</td><td>开放语义、文档梳理、代码生成、异常解释</td><td style='color:#991B1B;font-weight:600;'>概率优先，零容错账本多步接力易幻觉失真</td><td style='color:#0F5E54;font-weight:600;'>设计期造系统施工队 + 运行期护栏外语义填空</td></tr>
+<tr><td><b>2. 传统机器学习 / 统计预测</b></td><td>从历史数据找统计规律，做预测、分类和预警</td><td>销量基线、故障预警、换型时长波动估计</td><td style='color:#991B1B;font-weight:600;'>依赖历史同分布相关，算不清共享料争抢冲突</td><td style='color:#0F5E54;font-weight:600;'>给确定性引擎喂前置参数区间估计与异常预警</td></tr>
+<tr><td><b>3. 传统运筹精确规划求解器</b></td><td>把目标折算成一维总分公式，用分支定界求极值</td><td>边界切清后的局部车间排程、路线与配料</td><td style='color:#991B1B;font-weight:600;'>异质量纲不可合法相加；共享排他二元排序联立易组合爆炸</td><td style='color:#0F5E54;font-weight:600;'>正交切清边界后的局部孤岛单目标效率精算</td></tr>
+<tr><td><b>4. 约束规划 / 形式化验证</b></td><td>查大量硬约束下有无可行解、规则是否自相矛盾</td><td>芯片验证、协议检错、中小规模强约束排班</td><td style='color:#991B1B;font-weight:600;'>多层网络百万动态节点高频重算难过分钟时间窗</td><td style='color:#0F5E54;font-weight:600;'>设计期公理与规则自洽验真（Lean 4 / Z3）+ 局部核验</td></tr>
+<tr><td><b>5. 进化计算与元启发式</b></td><td>遗传变异、模拟退火等在候选解里随机搜优</td><td>非光滑台阶状单目标离线参数寻优</td><td style='color:#991B1B;font-weight:600;'>随机启发不保可重复，难做车间与财务逐笔因果审计</td><td style='color:#0F5E54;font-weight:600;'>离线策略参数探索（不作线上主账本）</td></tr>
+<tr><td><b>6. 群体智能（蚁群等）</b></td><td>简单个体局部互动留信号，碰出较优路径</td><td>物流路由寻优、无人机编队、通信网络调度</td><td style='color:#991B1B;font-weight:600;'>偏概率启发，守不住 20 层物料全或无硬齐套红线</td><td style='color:#0F5E54;font-weight:600;'>特定局部路由子问题参考（不作主计划核）</td></tr>
+<tr><td><b>7. 强化学习 (RL)</b></td><td>不给标准答案，靠海量试错和奖惩打分摸策略</td><td>围棋、游戏、规则封闭且可海量低成本试错的控制</td><td style='color:#991B1B;font-weight:600;'>靠单标量奖励与海量试错，现场插单变规即策略漂移</td><td style='color:#0F5E54;font-weight:600;'>规则封闭、可低成本仿真的局部设备控制环节</td></tr>
+<tr><td><b>8. 离散事件仿真 (DES)</b></td><td>按时间把订单排队、换型、故障重演看堵点</td><td>建厂产线规划、压力测试、停机影响推演</td><td style='color:#991B1B;font-weight:600;'>只负责“演给你看怎么堵”，不反推怎么拆料配平解堵</td><td style='color:#0F5E54;font-weight:600;'>上线前抗冲击压测与方案推演沙盘</td></tr>
+<tr><td><b>9. 系统动力学 (SD)</b></td><td>画水池水管阀门，用连续微分方程看宏观趋势</td><td>宏观经济周期、牛鞭效应、长期延迟洞察</td><td style='color:#991B1B;font-weight:600;'>把离散单据与 SKU 揉成连续流体，看不见具体缺哪颗料</td><td style='color:#0F5E54;font-weight:600;'>高层战略周期推演与宏观延迟预警</td></tr>
+<tr><td><b>10. 多主体建模 (ABM)</b></td><td>给大量各怀偏好的个体写互动规则看群体涌现</td><td>交通流、金融情绪、组织行为演进观察</td><td style='color:#991B1B;font-weight:600;'>擅长事后观察解释宏观涌现，不能直接下发齐套执行指令</td><td style='color:#0F5E54;font-weight:600;'>组织博弈推演与机制改版前的沙盘观察</td></tr>
+<tr><td><b>11. 符号智能 / 图谱与本体</b></td><td>把业务概念关系与显式规则写成明文结构</td><td>口径统一、跨系统血缘追溯、显式合规审计</td><td style='color:#991B1B;font-weight:600;'>通用推理机碰大规模动态状态爆炸；静态知识图谱不算守恒账</td><td style='color:#0F5E54;font-weight:600;'>吸收显式规则与关系基因，压入三态规范数据表</td></tr>
+<tr><td><b>12. 复杂网络与经典控制论</b></td><td>算拓扑级联传导；靠闭环反馈与估计消偏差</td><td>瓶颈节点识别、级联评估、连续物理设备控制</td><td style='color:#991B1B;font-weight:600;'>复杂网络偏统计不管扣减；经典控制偏连续光滑信号</td><td style='color:#0F5E54;font-weight:600;'>吸收 CSR 有向图拓扑扫描与因果残差反馈闭环基因</td></tr></tbody>
+        </table>
+      </div>
+      <img class="preview-img" src="../images/atlas_human_structure_ai_fill.png" alt="人建结构与AI填空分工对照板" loading="lazy"/>
+    </div>
+  </div>
+
+  <!-- PANEL 3: 60+ SYSTEMS LAWS -->
+  <div class="panel" id="panel-laws">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>表 3｜近八十年 60+ 条系统与复杂性科学全谱系定律“十组对照”总表</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="../docs/系统与复杂性科学全谱系定律同构总表_12页独立读本.pdf" target="_blank" rel="noopener">下载 12 页排版独立读本 PDF</a>
+          <a class="dl-btn" href="../images/atlas_systems_laws_onepager.png" target="_blank" rel="noopener">查看一屏高清速记卡 PNG</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#laws')">复制本表发群短链</button>
+        </div>
+      </div>
+      <ul class="clean-ul">
+<li><strong>说明与来源</strong>：本文以近八十年（1940s–2020s）系统与复杂性科学高频被引定律为主，兼溯关键数理源头（1840–1937），共梳理 60+ 条定律并归入 10 组议题，帮助跨学科读者对齐前提、减少绕弯。文中“本体系补充的一步”源于作者在强耦合资源排程与组织调控领域的研究文稿（《秩序的生成、存续与进化》《第二次文艺复兴》《六大原创定律总纲》《良知驱动的五维心智模型》；注：配套 <code>Lean 4</code> 机器证明公开套件校验 167 条核心定理零未证占位及 <code>Z3</code> 自动反例检验针对的是本体系六大定律公理框架，本表为跨学科文献对照索引）。</li>
+<li><strong>欢迎拍砖纠偏</strong>：跨学科梳理难免挂一漏万，欢迎统计物理、复杂网络、控制论、经济学、认知科学与 AI 领域的老师按本行标尺指正。</li>
+</ul>
+<hr class="sec-hr"/>
+<h3>零、为什么要写这份总表：启发用隐喻类比，讨论真问题换结构标尺</h3>
+<p>读者常问：“我平时说话打比方、做类比挺顺手的，为什么要费劲学同构、同态、等价、等效、对偶这组工具？”答案就三句：</p>
+<ul class="clean-ul">
+<li><strong>分科有墙，人脑带宽有限（一次只装 4±1 件事）</strong>：没有统一的结构尺子，各学科抱着各自术语，跨界一聊就鸡同鸭讲。</li>
+<li><strong>隐喻和类比“能启发，不能论证”</strong>：破冰科普时说“公司像艘大船”“大脑像电脑”，一听就有画面；可一旦进入系统与复杂性科学里<strong>讨论真问题、建模推演、分清谁对谁错</strong>，隐喻和类比会悄悄盖掉“谁在抢谁的稀缺资源、哪条约束不能抵扣、哪个环节丢了细节”，拿它们当论据只会越聊越玄。</li>
+<li><strong>这组工具，就是把“看着像”一步步翻译成“可核对的结构关系”</strong>：破冰时用隐喻和类比打开门，进了门讨论真问题，立刻换上下面第 3–4 档的硬尺子。</li>
+</ul>
+<h4>四档“从松到硬”常见思维方式对照表（什么时候用、什么时候禁用）</h4>
+<div class="tbl-wrap"><table class="atlas-tbl"><thead><tr>
+<th>档位</th>
+<th>思维方式</th>
+<th>本质是什么（说人话）</th>
+<th>什么时候能用</th>
+<th>什么时候严禁用</th>
+</tr></thead><tbody>
+<tr><td><strong>第 1 档：最松</strong><br/>（感性桥梁）</td><td><strong>隐喻</strong>（“公司像艘船”）<br/><strong>类比</strong>（“大脑像电脑”）</td><td>借<strong>表面像</strong>或修辞映照帮人秒懂直觉</td><td><strong>破冰、启发灵感、对外科普、拉近理解</strong></td><td><strong>讨论真问题、建模论证、写规则时严禁用</strong>（表面像，水下硬约束完全不同，当论据必带偏）</td></tr>
+<tr><td><strong>第 2 档：偏松</strong><br/>（现象线索）</td><td><strong>相关/统计共变</strong>（A 涨 B 涨）<br/><strong>分类归堆</strong>（贴标签分型）<br/><strong>还原拆解</strong>（拆成零件各算各的）</td><td>看<strong>现象凑在一起</strong>，或<strong>拆开独立看</strong></td><td>发现异常线索、做初步筛查、模块互不抢资源时</td><td><strong>存在强耦合与共享稀缺瓶颈时，严禁用“相关当因果”或“还原当整体”</strong></td></tr>
+<tr><td><strong>第 3 档：中硬</strong><br/>（定向标尺）</td><td><strong>同类道理（<code>·</code>）</strong> · <strong>汇总同态（<code>⟶</code>）</strong><br/><strong>退化特例（<code>↪</code>）</strong> · <strong>严格分界（<code>≠</code>）</strong></td><td>抓<strong>同方向大症状</strong>、<strong>压宏观趋势</strong>、<strong>标清前提边界</strong></td><td><strong>先认病排雷、看大势、借思路、划清不同学派适用前提</strong></td><td>别拿 <code>·</code> 照抄对方公式；别拿 <code>⟶</code> 汇总总表反推细账、当指令往下压</td></tr>
+<tr><td><strong>第 4 档：最硬</strong><br/>（结构硬尺）</td><td><strong>严格同构（<code>≅</code>）</strong> · <strong>逻辑等价（<code>⇔</code>）</strong><br/><strong>工程等效（<code>Out₁=Out₂</code>）</strong> · <strong>严格对偶（<code>↔</code>）</strong></td><td>剥掉外壳后，<strong>节点、约束、真值或输入输出能 1:1 严丝合缝对上</strong></td><td><strong>跨学科搬解法、换好测指标、双轨对账验真、真伪互通检验</strong></td><td>前提没核准前别乱贴 <code>≅</code>；只有真对上了才能上这一档</td></tr>
+</tbody></table></div>
+<hr class="sec-hr"/>
+<h3>一、七把结构关系标尺：为什么系统思维能跨界借规律还不丢硬约束？</h3>
+<p>不同学科常用各自的名词聊同一类结构问题，容易鸡同鸭讲。下面七把标尺能把关系分清；<strong>另外单独说明</strong>：凡是讲同类道理、但具体方程和前提不完全一样的定律，统一用中文中点 <strong><code>·</code></strong> 并列，不乱画等号；从问题或边界推到解药，统一用 <strong><code>⇒</code></strong> 串联。</p>
+<ul class="clean-ul">
+<li><strong><code>≅</code> 严格同构（换壳不换骨 · 1:1 骨架相等）</strong>：名称和行业外壳不同，但节点连接和因果规则能严格 1:1 对应、正反无损。</li>
+<li><strong>生活例子</strong>：1:1 电路原理图 <code>≅</code> 实物接线板。</li>
+<li><strong>典型实例</strong>：医院 2 台手术共抢耗材与时段 <code>≅</code> 工厂 2 笔需求共抢通用料与产线（最小双需求冲突骨架 1:1 相等）；若“晚齐套的高优单先占现货拖死急单，且有第三批常规任务持续插队抢占稀缺产能”，即构成三方卡死 <code>≅</code> 实时操作系统“优先级反转”（Sha, Rajkumar &amp; Lehoczky, 1990：高优被低优持锁拖住、再遭中优抢占放大）。</li>
+<li><strong>严谨提醒</strong>：哥德尔不完备、图灵停机与塔斯基语言分层分属算术、计算、语言三个不同对象域，并非严格 1:1 同构，而是<strong>对角线自指归约家族</strong>（证明骨架同源、可互相转化推导）。</li>
+<li><strong><code>⟶</code> 汇总同态（多对一有损压缩 · 能合账，不能反推细账）</strong>：把海量细节压成总量或宏观影子，看大势够用，但丢了微观对应关系。</li>
+<li><strong>生活例子</strong>：三维雕塑投在白墙上的二维影子，盯着影子反推不出背面凹槽。</li>
+<li><strong>典型实例</strong>：把 200 万笔具体物料占用明细（哪张单子占了哪批料）正向合账压成 1 张月底库存净差总表（往上隔层纸），拿着总表往下反推谁占了谁的料绝对算不出（隔座山）。</li>
+<li><strong>数学写法</strong>：<code>g : X ⟶ Y</code> 存在 <code>x₁ ≠ x₂</code> 但 <code>g(x₁) = g(x₂)</code>（多对一非单射）；若赋予概率分布且碰撞处概率为正，则条件熵 <code>H(X | g(X)) &gt; 0</code>，说明压缩后丢失了微观信息。</li>
+<li><strong><code>⇔</code> 逻辑等价（充要互推 · 同一事实两张面孔）</strong>：命题 P 与 Q 同真同假，证哪一头都等于证了两头。</li>
+<li><strong>几何例子</strong>：欧氏平面三角形“三边相等” <code>⇔</code> “三个内角相等”。</li>
+<li><strong>代数实例</strong>：设同一物理指标 <code>m</code> 上有若干动作分量 <code>u^(m) = (v₁,m, …, vₙ,m)</code>，定义正负反向抵消量 <code>ΔW_cancel,m = ∑|vᵢ,m| − |∑vᵢ,m| ≥ 0</code>。则“总动作投入等于净推进（<code>∑|vᵢ,m| = |∑vᵢ,m|</code>）” <code>⇔</code> “所有动作同向、零正负对冲（<code>ΔW_cancel,m = 0</code>）”。</li>
+<li><strong><code>Out₁ = Out₂</code> 工程等效（两套不同实现、结果完全一样）</strong>：内部物理载体或算法路径完全不同，但在全部符合规则的合法输入集合 <code>Ω_in</code> 上，输出严格相等（离散分配与整数数量逐笔全等；若含数值指标则误差为 0）。</li>
+<li><strong>生活例子</strong>：老掌柜拨木算盘 vs 电子芯片跑二进制，算同一本账分毫不差。</li>
+<li><strong>工程实例</strong>：明文数据库校验版（SQL，业务人员能一行行核账）与高速内存计算版（C++20 编译程序，不到 5 分钟算完 200 万节点排程），对同一合法输入输出严格相等。</li>
+<li><strong><code>↔</code> 结构对偶与功能配对（成对出现 · 互相卡住上限）</strong>：</li>
+<li><strong>严格数学对偶</strong>：如锁芯弹子槽位 <code>↔</code> 钥匙高低齿纹；卡尔曼伴随对偶（原系统 <code>(A, C)</code> 可观测 <code>↔</code> 伴随系统 <code>(Aᵀ, Cᵀ)</code> 可控）。另外在输出反馈闭环里，纠偏能力同样受限于底层能看见多少维度（与伴随对偶是两条分开的结论）。</li>
+<li><strong>功能镜像配对</strong>（注：区别于严格数学伴随对偶）：外部客体五维难点 <code>↔</code> 决策主体五维应对能力。</li>
+<li><strong><code>↪</code> 退化特例（拿掉某个前提后的简化版）</strong>：把高维里的某项硬约束拿掉，通用规律自然退化成经典简化模型。</li>
+<li><strong>典型实例</strong>：没有跨层强稀缺争抢（即整体可行集合 <code>Ω_feas</code> 等于各部门各自可行集合的直接拼积 <code>∏ Ω_j</code>，各干各的互不抢资源）时，退化为西蒙近可分解模块化；拿掉“当期不用就作废的有限产能”时，退化为传统无限产能物料需求计划（MRP）。</li>
+<li><strong><code>≠</code> 严格分界（本质不同，绝不硬套）</strong>：底层守恒律或反馈机制根本不同，不能生搬硬套。</li>
+<li><strong>典型实例</strong>：靠外部定规则、守契约运转的人造系统（工厂、医院） <code>≠</code> 靠内部化学反应自己长出细胞膜、自己维持生命的天然活细胞（瓦雷拉“自创生”）；有实物履约契约的排程 <code>≠</code> 纯投机博弈。</li>
+</ul>
+<h4>附表一：“同类道理（<code>·</code>）”和“严格同构（<code>≅</code>）”是什么关系？各自怎么用？</h4>
+<p><strong>两者的关系</strong>：它们是“看清程度不同”的两个台阶。<strong><code>≅</code> 是 <code>·</code> 里最硬、最严格的那一档</strong>（所有严格同构一定是同类道理，但同类道理未必达到 1:1 严格同构）；从 <code>·</code> 往 <code>≅</code> 走一步，靠的就是“<strong>剥掉行业外壳，划到共同守住的那一层</strong>”。</p>
+<div class="tbl-wrap"><table class="atlas-tbl"><thead><tr>
+<th>关系台阶</th>
+<th>像什么</th>
+<th>具体怎么用（三步动作）</th>
+<th>实战例子</th>
+</tr></thead><tbody>
+<tr><td><strong><code>·</code> 同类道理</strong><br/>（粗看大方向）</td><td>看病像<strong>同一种症候</strong>（方向相同，但零件、前提、公式不同）</td><td>① <strong>先认病排除无效药</strong>；② <strong>去隔壁领域借思路</strong>（只借方向不抄公式）；③ <strong>跨学科搭对话</strong>（摊开各自前提不互踩）</td><td>发现“越考核指标越造假”，认出它和 AI “奖励过优化”同类 → 不把强化学习公式照搬进 HR，但立刻知道“加一点罚款没用”，应检查代理指标是不是太单薄、底线是不是设成了可抵扣的软扣分。</td></tr>
+<tr><td><strong><code>≅</code> 严格同构</strong><br/>（精确 1:1）</td><td>连<strong>五脏六腑和接线图</strong>都能 1:1 对上</td><td>① <strong>剥掉行业名词，只画节点和抢资源箭头</strong>；② <strong>核对关键约束是否真 1:1 相等</strong>；③ <strong>直接搬运对方已验证的解法</strong></td><td>“晚齐套高优单周一占现货卡死急单（伴三方插队）”与计算机“优先级反转”骨架 1:1 相等 → 直接借“按真实可齐套开工窗口分批占料、把早占现货先让给急单”的解法，不靠开会妥协。</td></tr>
+</tbody></table></div>
+<h4>附表二：其余三把核心标尺怎么用（动作 × 例子 × 避坑）</h4>
+<div class="tbl-wrap"><table class="atlas-tbl"><thead><tr>
+<th>标尺</th>
+<th>解决问题怎么用（具体动作）</th>
+<th>实战例子（一看就会）</th>
+<th>系统科学里怎么用才合适（避坑）</th>
+</tr></thead><tbody>
+<tr><td><strong><code>⟶</code> 汇总同态</strong><br/>（看大势）</td><td><strong>向上汇报、抓大势时大胆压缩</strong>（人脑一次只装 4±1 件事）；<strong>查谁卡了谁、追责改规时必须钻回明细</strong>，绝不拿总表猜原因。</td><td>院长看“手术室利用率 72%”判断整体健康度很合适；但要查“周二急诊为何取消”，盯着 72% 永远查不出，必须钻回单台手术与耗材批号占用记录。</td><td>序参量（决定整体走向的少数慢变量）、平均场（用群体均值代替个体）、流率图（存量-流量简图）都是好工具，<strong>用来解释趋势</strong>；避坑：别把汇总表直接当指令下发给车间或科室。</td></tr>
+<tr><td><strong><code>⇔</code> 逻辑等价</strong><br/>（换好测的头）</td><td>当目标<strong>很难直接测、很难直接算</strong>时，找一个与它充要互推、<strong>容易测、容易算</strong>的等价指标去攻坚。</td><td>“没有部门扯皮”很难量化；它等价于“<strong>同一物理指标零正负抵消</strong>”（`∑</td><td>vᵢ,m</td><td>=</td><td>∑vᵢ,m</td><td>⇔ ΔW_cancel,m = 0`）→ 于是从搞团建变成在单据里把今天加单、明天撤单的反向动作清零。</td><td>用来<strong>化难为易、设计可检指标</strong>；避坑：必须真证明“两头充要”，严禁把“相关”误当成“等价”。</td></tr>
+<tr><td><strong><code>Out₁=Out₂</code> 工程等效</strong><br/>（双轨对账）</td><td>破解“看得懂的太慢、跑得快的像黑盒不敢信”：<strong>两套并建、定期对账</strong>，慢但透明的立标准，快的跑日常。</td><td>排产引擎并建<strong>明文 SQL 校验版</strong>（能一行行核账，像木算盘）和 <strong>C++20 内存计算版</strong>（不到 5 分钟算完 200 万节点排程，像芯片）。改规则发新版就比输出全等，对不上立刻拦停。</td><td>用来破解“<strong>学术可证伪 + 工业可落地</strong>”两张皮：既防只有公式跑不动，也防黑盒没人敢信、出事查不清。</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>底层打通一句话（第一同构定理的启发版）</strong>：<strong>“同不同构”取决于观察者把边界划在哪一层</strong>。对保持结构的同态映射 <code>f : A → B</code>，只要按“产出结果相同就归为一类”折叠掉无关细节，折叠后的商结构 <code>A / ker f</code> 就和<strong>像集 <code>im f</code></strong> 严格同构（仅当 <code>f</code> 满射时才同构于整个 <code>B</code>）。逻辑等价与工程等效也同理：当观察者只把边界划在“真假结果”或“外部输入输出”这一层、主动忽略内部实现差异时，两边在该层面上可视为相等；代价是清楚记住这一刀舍掉了哪一层细节。</div>
+<hr class="sec-hr"/>
+<h3>二、全谱系定律“十组对照”总表（近八十年为主，兼溯 1840–1937 源头）</h3>
+<div class="callout"><strong>阅读准则</strong>：同行聚焦同一底层系统议题。<strong><code>≅</code> / <code>⇔</code> 表严格同构或充要等价（真值互通）</strong>；<strong><code>·</code> 表同类道理（认病、借思路、搭对话，不照抄公式）</strong>；<strong><code>⇒</code> 表从边界/病灶推到机制/解药</strong>；<strong><code>⟶</code> 只用于多对一有损汇总</strong>；<strong><code>↪</code> 只用于拿掉前提后的简化特例</strong>。</div>
+<div class="tbl-wrap"><table class="atlas-tbl"><thead><tr>
+<th>编号与底层道理（说人话）</th>
+<th>经典定律（真同构标 <code>≅</code> / 充要标 <code>⇔</code> / 同类用 <code>·</code> / 推理用 <code>⇒</code>）</th>
+<th>投影(<code>⟶</code>) · 特例(<code>↪</code>) · 对偶/配对(<code>↔</code>) · 分界(<code>≠</code>) ｜ 本体系补充的一步</th>
+</tr></thead><tbody>
+<tr><td><strong>01 划界建形式模型</strong><br/>世界无穷维、人脑只装 4±1 件事；要管住系统，先划一道内外边界，在内部建一个结构保真的简化模型。</td><td>· <strong>划界建模同类定律</strong>：斯宾塞-布朗区分演算（Spencer-Brown, 1969：“划下区分”立显形式空间）· 科南特-阿什比好调节器定理（Conant &amp; Ashby, 1970：好调节器必是被控系统的同态或同构模型）· 克雷克内部小尺度模型（Craik, 1943）· 罗森预期系统模型（Rosen, 1985）· 霍兰德复杂适应系统（CAS）内部图式（Holland, 1995）· 吴学谋泛系观控划界（Wu, 1990：研究“观察与控制”如何划定范围与关系）<br/>· <strong>元科学定位背景</strong>：郭雷系统学定位（Guo, 2016, 2020：研究跨学科共享的系统共性机理与调控规律）</td><td>· <strong>界内规范自投影</strong>：先验划界 <code>Π_k</code> 把无穷复杂现实 <code>Ξ</code> 划成可管理表征空间 <code>Ω</code>；界内规范重投 <code>Π_Ω : Ω → Ω</code> 重复套用不再改变结果（幂等 <code>Π_Ω² = Π_Ω</code>）<br/>· <strong><code>≠</code> 严格分界</strong>：人造契约系统 <code>≠</code> 靠内生化学反应自维持的天然活细胞“自创生”（Varela, Maturana &amp; Uribe, 1974）<br/>▸ <strong>补充一步</strong>：《秩序》公理 0/1；调控百万节点时“形式模型自身”就是巨系统，必须先消除模型内部规则互相矛盾、彼此卡死的问题。</td></tr>
+<tr><td><strong>02 开放抗熵与零内耗</strong><br/>孤立放任必走向混乱耗散；保持开放、立住硬规则持续做功，消掉自己人一正一负的反向拉扯。</td><td>· <strong>开放抗熵同类定律</strong>：贝塔朗菲开放系统动态稳态（von Bertalanffy, 1950）· 薛定谔生命负熵流（Schrödinger, 1944）· 普里戈金耗散结构论（Glansdorff &amp; Prigogine, 1967/1971，1977 诺奖：远离平衡非线性区靠负熵维持秩序）<br/>· <strong>代数零内耗充要式</strong>：设 <code>u^(m)=(v₁,m,…,vₙ,m)</code>，`ΔW_cancel,m = ∑</td><td>vᵢ,m</td><td>−</td><td>∑vᵢ,m</td><td><code>；则 </code>∑</td><td>vᵢ,m</td><td>=</td><td>∑vᵢ,m</td><td><code> </code>⇔<code> </code>ΔW_cancel,m = 0`（零正负抵消）</td><td>· <strong><code>↪</code> 退化特例</strong>：近平衡最小熵产生（Prigogine, 1945/1947，仅线性近平衡区成立且熵产 <code>&gt; 0</code>，别与远离平衡耗散结构混同）；切断外部物质能量交换后的封闭死平衡（<code>d_e S = 0</code>）<br/>· <strong>稳态对照</strong>：等终极性指不同起点最后收束到同一稳态（非走同一条路）<br/>▸ <strong>补充一步</strong>：公理 2 ＋ 目的论 ＋ 《认知对消定律》：不用跨量纲权重或虚拟温度，在各指标自身单位内清零显性正负抵消。</td></tr>
+<tr><td><strong>03 共享咽喉与分合边界</strong><br/>水下共抢同一稀缺咽喉时，整体不等于部分之和；各自抢先占现货会连片卡死。不抢稀缺处才该放手分治。</td><td>· <strong>严格同构 <code>≅</code></strong>：双需求最小冲突骨架 <code>≅</code> 网络交换“队头阻塞”（HOL Blocking）；晚齐套的高优单先占现货拖死急单（伴三方常规任务持续插队抢产能）<code>≅</code> 实时系统“优先级反转”（Sha, Rajkumar &amp; Lehoczky, 1990）<br/>· <strong>同类定律</strong>：一般系统论整体非加和 · 安德森“多者异也”（Anderson, 1972，*More Is Different*：整体会涌现出单个部分没有的新规律）· 钱学森总体设计部统筹（Qian et al., 1978, 1990）· 操龙兵 Non-IID 跨节点强耦合（Cao, 2014, 2022）· 无标度网络枢纽级联阻塞（Barabási &amp; Albert, 1999; Motter &amp; Lai, 2002）· 纳什非合作低效（Nash, 1951; Dubey, 1986）· 公地悲剧（Hardin, 1968）· 布雷斯悖论（Braess, 1968）<br/>· <strong>局域连锁类比</strong>：巴克沙堆自组织临界（Bak, Tang &amp; Wiesenfeld, 1987：均匀格点阈值传导，非枢纽争抢）</td><td>· <strong><code>↪</code> 严分两类边界</strong>：① <strong>西蒙近可分解模块化</strong>（Simon, 1962）：无跨层强稀缺耦合（<code>Ω_feas = ∏ Ω_j</code>，各自独立可切）的弱耦合退化特例；② <strong>奥斯特罗姆多中心社区自治</strong>（Ostrom, 1990, 2010）：确属强耦合公共池塘，但在<strong>小尺度人类可观测带宽内</strong>靠制度自治；跨部门百万节点实时争抢才须统一协议底座<br/>▸ <strong>补充一步</strong>：《排序耦合定律》用“先让出早占现货、按真实齐套窗口重排”消除伪冲突。</td></tr>
+<tr><td><strong>04 异质不可折总分与阻挫</strong><br/>多维物理指标没有固定汇率折成一个总分；先后顺序会改写终点，无先验协议的多头投票易陷入循环。</td><td>· <strong>多维不可折总分</strong>：操龙兵 Non-IID 异质一体多面 · 帕累托向量偏序（Pareto, 1906）· 德布鲁（Debreu, 1954：连续字典序偏好无实值效用函数可表示）· 豪斯纳（Hausner, 1954：放弃阿基米德公理须用多维向量字典序表示）；【工程现实】：离散多目标虽能硬编超大权重，却不存在跨场景恒定的物理折算汇率<br/>· <strong>次序锁入与多头阻挫</strong>：布莱恩·阿瑟路径依赖（Arthur, 1989）· 自旋玻璃几何阻挫（Toulouse, 1977：像三角形三边互相要求“与邻居相反”，永远排不满意）· 阿罗不可能定理（Arrow, 1951：无先验协议的纯序数投票循环）</td><td>· <strong><code>↪</code> 还原近似特例</strong>：传统线性加权多目标规划（假设存在固定折算汇率）<br/>▸ <strong>补充一步</strong>：Non-IID 第一硬墙 ＋ 研讨厅底层协议集中收敛 ＋ 含互异单号的四级严格字典序 <code>(T_commit−L_i, t_avail, −P_i, ID_i)</code>，锁定存在且唯一的基准轨线 <code>∃! S_k*</code>。</td></tr>
+<tr><td><strong>05 粗粒化汇总不可逆</strong><br/>多对一压缩汇总（报表、净差、粗粒化均值）会单向丢失微观细节，能看宏观大势，不能反推谁占了谁的料。</td><td>· <strong>有损压缩同类定律</strong>：香农数据处理不等式（DPI；Shannon, 1948; Cover &amp; Thomas, 1991：多对一映射信息单向不增）· 统计物理相空间粗粒化不可逆 · 阿什比系统多对一同态（Ashby, 1956）</td><td>· <strong><code>⟶</code> 宏观投影定位</strong>：哈肯序参量（Haken, 1977：相变临界点附近快变量受慢变量支配可降维；但日常强异质微观排程并非如此，不能靠总表反推个体）、存量-流量简图与月底净差总表<br/>· <strong>组织侧信息传递损耗并列机理</strong>：康威定律（Conway, 1968：架构映射沟通切分）· 布鲁克斯法则（Brooks, 1975：无向沟通边 <code>M(M−1)/2</code> 二次膨胀，对应有向传话 <code>M(M−1)</code> 条）<br/>▸ <strong>补充一步</strong>：《五维完备定律》证宏观净差不可逆推占用明细；总体设计部单脑压缩 <code>M(M−1)</code> 条有向传话损耗。</td></tr>
+<tr><td><strong>06 无通吃捷径与双资源解耦</strong><br/>未划界抽结构前没有万能盲搜；模型与算法须长成一体，顺着“消耗型存量 vs 时效产能”两步剪枝。</td><td>· <strong>三步推理链 <code>⇒</code></strong>：<br/>① <strong>脱离结构无万能捷径</strong>：沃尔夫拉姆计算不可约性（Wolfram, 2002）· 沃尔珀特-麦克雷迪无免费午餐定理（NFL；Wolpert &amp; Macready, 1997）<br/>⇒ ② <strong>模型与算子长成一体</strong>：图灵机状态-转移耦合（Turing, 1936/1937）· 冯·诺依曼自复制机（数据规则描述带 ＋ 执行构造器, 1966）· 梅萨罗维奇状态转移公理（Mesarovic &amp; Takahara, 1975）<br/>⇒ ③ <strong>顺物理双资源两步解耦</strong>：福特-富尔克森动态流（跨期留存弧 vs 当期容量弧, 1958）· 跨期可结转的存量资源（运筹学称消耗型 / non-renewable，如原材料） vs 当期不用即作废的流量产能（运筹学称重置型 / renewable，如日工时；Słowiński, 1980; Węglarz, 1981）</td><td>· <strong><code>↪</code> 简化特例</strong>：传统无限产能物料需求计划 <strong>MRP</strong>（Orlicky, 1975）· 单瓶颈约束理论 <strong>TOC 鼓-缓冲-绳</strong>（Goldratt, 1984; Goldratt &amp; Fox, 1986）<br/>· <strong><code>Out₁=Out₂</code> 工程等效</strong>：明文 SQL 校验版与 C++20 内存计算版输出全等<br/>· <strong>认识论参照</strong>：皮亚杰（Piaget, 1970：知识在“动手操作→撞墙→抽象规则”中长出来，故模型须和算子一体演化）<br/>▸ <strong>补充一步</strong>：《正交剪枝定律》压入 <code>O(K · N log N)</code>（<code>N</code> 为节点数，<code>K</code> 为关联层级深度），普通笔记本不到 5 分钟算完 200 万节点排程。</td></tr>
+<tr><td><strong>07 可观测、反馈时滞与失稳窗</strong><br/>看不清底层就管不住；反馈太慢会放大震荡，重算与指令自动下达必须快过物理变乱的临界时间窗。</td><td>· <strong>时滞放大</strong>：维纳负反馈与时滞振荡（Wiener, 1948）· 弗雷斯特需求逐级放大 / 牛鞭效应（Forrester, 1961; Lee et al., 1997）<br/>· <strong>通道覆盖</strong>：钱学森《工程控制论》（Tsien, 1954）· 阿什比必要多样性定律（Ashby, 1956）<br/>· <strong>实时稳定时间窗</strong>：洛伦兹初值敏感性（Lorenz, 1963：远期开环必发散）· 李雅普诺夫稳定界（Lyapunov, 1892）· 广域电网暂态极限切除窗 CCT（Kundur, 1994）</td><td>· <strong><code>↔</code> 严格对偶与秩界（分开写）</strong>：卡尔曼伴随对偶（Kalman, 1960 伴随对偶：原系统可观 ↔ 伴随系统可控）；另外在<strong>输出反馈闭环</strong>里，有效纠偏维数受限于底层可观测维数<br/>· <strong><code>↪</code> 开环特例</strong>：只有汇总展示、无指令自动下达回路的顶层大屏（控制能力为 0，只能看不能管）<br/>▸ <strong>补充一步</strong>：第六论路径论（自下而上生长）＋ 实际计算耗时 <code>T_wall(N) ≤</code> 物理响应时间窗 <code>τ_phy</code>。</td></tr>
+<tr><td><strong>08 环内不可自证与二阶破界</strong><br/>一阶系统无权在环内自改契约边界；外部相变令老规则无解时，必须靠因果残差跳出环外重划边界。</td><td>· <strong>三段破界链 <code>⇒</code></strong>：<br/>① <strong>环内边界不可自证</strong>：哥德尔不完备（Gödel, 1931）· 图灵停机不可判定（Turing, 1936/1937）· 塔斯基对象/元语言分层（Tarski, 1935/1944）〔对角线自指归约家族，证明骨架同源〕<br/>＋ ② <strong>外部相变旧稳态失效</strong>：托姆突变分岔（Thom, 1972：局部极小稳态湮灭）· 普里戈金涨落跃迁新序<br/>⇒ ③ <strong>环外二阶定向改规</strong>：阿什比“超稳定性”双环（Ashby, 1952）· 冯·福斯特二阶控制论（von Foerster, 1974）· 波普尔证伪进化（Popper, 1934/1959）〔定向工具：卡尔曼/Kailath 新息残差（预测值与真实观测之差, 1960/1968）· 珀尔结构因果图 (Pearl, 2000)〕</td><td>· <strong><code>↪</code> 管理学定性投影</strong>：阿吉里斯组织单环与双环学习（Argyris, 1977）<br/>· <strong>有限时间截断递归</strong>：在物理窗 <code>τ_phy &lt; +∞</code> 内由环外人类算子 <code>Φ</code> 截断“谁监控监控者”死循环<br/>▸ <strong>补充一步</strong>：公理 3 ＋ 第五律《因果残差定律》：顺最细粒度单据因果链 <code>O(K)</code>（<code>K</code> 为链路长度）倒查，取代盲目随机试错，导航新边界 <code>Φ : Π_k → Π_{k+1}</code>。</td></tr>
+<tr><td><strong>09 软罚击穿、硬制动与消恐惧</strong><br/>底线设成能拿钱抵扣的软罚款，算力越强、优化越猛越会被买断；唯有硬联锁封漏洞、明账免错责，才能同时清掉抢料与藏料。</td><td>· <strong>三段因果链 <code>⇒</code></strong>：<br/>① <strong>进攻性套利病灶</strong>：古德哈特定律（Goodhart, 1975）· 坎贝尔定律（Campbell, 1979）· 科尔激励扭曲（Kerr, 1975）· 多任务委托代理（Holmström &amp; Milgrom, 1991）· AI 奖励过优化（Zhuang &amp; Hadfield-Menell, 2020; Gao et al., 2023）〔数学基础：精确罚函数定理 Han &amp; Mangasarian, 1979，罚因子须超约束对偶乘子上界，否则最优点跑出可行域〕<br/>＋ ② <strong>防御性摩擦病灶</strong>：前景理论损失厌恶（Kahneman &amp; Tversky, 1979）· 戴明消除组织恐惧（Deming, 1986：错位追责逼出防御性虚报）<br/>⇒ ③ <strong>硬制动与解药</strong>：达马西奥躯体标记痛感制动（Damasio, 1994）· 钱学森航天“两总制”（Qian et al., 1978; Qian, 2001：行政总指挥与技术总设计师分权互制）</td><td>· <strong>自持稳态条件 <code>⇔</code></strong>：进攻抢料套利净收益 <code>r_off = 0</code> 且防御藏料虚报净收益 <code>r_def = 0</code> 时，无需天天盯防，如实守规就是唯一最优解<br/>▸ <strong>补充一步</strong>：《良知制动定律》派生击穿条件（套利收益 <code>r_arb &gt;</code> 软罚款 <code>λ_soft + 2 ×</code> 安全成本 <code>c_q ×</code> 安全缓冲量 <code>u_safe</code>）、算力越强越钻透软罚漏洞（反噬），以及“先锁硬规则、再免错责放活人”换轨次序。</td></tr>
+<tr><td><strong>10 有限脑带宽与人机双层共生</strong><br/>单个人脑一次装 4±1 件事，且五项串联能力受最短板一票否决；机器没痛感不担责，稳态解是人定界、机极算。</td><td>· <strong>推理链 <code>⇒</code></strong>：<br/>① <strong>生理带宽与节能脑</strong>：考恩工作记忆上限 <code>4±1</code>（Cowan, 2001；修正自 Miller, 1956 的 <code>7±2</code>）· 阿诺欣结果比较器（Anokhin, 1974）· 预测编码节能脑（Rao &amp; Ballard, 1999）<br/>＋ ② <strong>五维认知构件</strong>：卡特尔流体/晶体智力（Cattell, 1943, 1963）· 克莱因情境识别（Klein, 1998）· 弗拉维尔/纳尔逊元认知（Flavell, 1979; Nelson &amp; Narens, 1990）· 斯坦诺维奇三重心智（Stanovich, 2009）<br/>＋ ③ <strong>串联短板门槛</strong>：李比希最小因子木桶律（Liebig, 1840）· 必要条件分析 NCA（Dul, 2016：用上限空白区 ceiling zone 刻画“缺一不可”瓶颈门槛）<br/>⇒ ④ <strong>稳态解</strong>：钱学森“人机结合、以人为主”（Qian, Yu &amp; Dai, 1990）</td><td>· <strong><code>↔</code> 主客功能镜像配对</strong>（非数学伴随对偶）：主体五维心智能力 ↔ 客体五维难点（外部变化 <code>ΔX</code>、硬规、网络与存量、时间、边界）<br/>▸ <strong>补充一步</strong>：本体系将串联短板抽象为 <code>J^max = min c_i</code>（上限由最短板 <code>c_i</code> 决定）；给老经验贴“适用前提标签”（记清只在旧规则 <code>Π_k</code> 下走不通，换界就重算）解开经验僵化，确立人定界、机极算与高阶定界判断不外包。</td></tr>
+</tbody></table></div>
+<hr class="sec-hr"/>
+<h3>三、不同学派各在哪个前提下成立？（边界厘清后互补落位）</h3>
+<p>过去讨论复杂系统时常争论“到底该分治自治、宏观降维，还是建总体协议底座”。把前提摆到同一张桌上，各派各自守住一块领地：</p>
+<ul class="clean-ul">
+<li><strong>西蒙近可分解模块化（<code>↪</code> 弱耦合退化特例）</strong>：没有跨层强稀缺争抢（<code>Ω_feas = ∏ Ω_j</code>，各自独立可切），适合模块独立切分自治。</li>
+<li><strong>奥斯特罗姆多中心社区自治（<code>↪</code> 小尺度强耦合自治域）</strong>：确属强耦合公共池塘，但处在小规模、人类可观测、可反复博弈的尺度内，适合社区制度自治。</li>
+<li><strong>哈肯序参量与统计粗粒化（<code>⟶</code> 多对一宏观投影）</strong>：只做场外宏观趋势解释、不追单据级微观归属时非常高效。</li>
+<li><strong>钱学森总体设计部协议底座（<code>≅</code> 跨部门百万节点主干）</strong>：一旦跨部门百万节点共抢同一批实时硬稀缺资源（<code>Ω_feas ⊊ ∏ Ω_j</code>，相互卡死不能独立切），必须先立统一防撞协议与确定性计算闭环。</li>
+</ul>
+<p>各分支原本各有侧重（宏观机制解释、理论极限刻画、特定尺度仿真等）；本体系聚焦其中一个具体的工程硬骨头——存在物质守恒与排他契约的百万节点强耦合实时闭环。</p>
+<hr class="sec-hr"/>
+<h3>四、跨学科讨论五句“先对齐前提”速查尺（免得绕弯）</h3>
+<p>遇到术语打转时，先问清这五个前提：</p>
+<ul class="clean-ul">
+<li><strong>谈“去中心自组织 / 多智能体涌现”前</strong>：先看水下是不是共抢同一稀缺咽喉？独立域（<code>Ω_feas = ∏ Ω_j</code>，西蒙 <code>↪</code>）放手自治；小尺度池塘（奥斯特罗姆 <code>↪</code>）靠制度自治；百万节点强耦合实时网（<code>Ω_feas ⊊ ∏ Ω_j</code>）须先立协议底座。</li>
+<li><strong>谈“指标天然矛盾 / 权衡折中”前</strong>：先查总量与次序。真不够用才是物理硬冲突；总量够用却互相卡死（如高优单晚齐套却提前占死现货，卡死急单），是“早占现货”制造的耦合。</li>
+<li><strong>谈“宏观模型 / 汇总报表 / 控制塔”前</strong>：先分投影与自动下达。只展示汇总而无自动下达执行指令回路的大屏，属多对一影子（<code>⟶</code>，难反推微观、控制能力为 0）；带指令自动下达才算闭环。</li>
+<li><strong>谈“通用求解器 / 大模型直接接管”前</strong>：先看是否同时存在无固定汇率多目标、百万级 0-1 排他次序、来不及救火的分钟级时间窗 <code>τ_phy</code>，以及能不能花极低成本瞬间验算对错（验证器 <code>V_cheap</code>）。</li>
+<li><strong>谈“活系统 / 组织进化”前</strong>：先分清：说的是靠化学反应自维持的天然细胞（<code>≠</code>），还是靠人定规则的工厂/组织？老办法走不通时，是在旧规矩里打补丁，还是跳出旧规矩重划边界（二阶算子 <code>Φ : Π_k → Π_{k+1}</code>）？</li>
+</ul>
+      <img class="preview-img" src="../images/atlas_systems_laws_onepager.png" alt="系统与复杂性科学全谱系定律一屏速记卡" loading="lazy"/>
+    </div>
+  </div>
+
+  <!-- PANEL 4: NON-IID 2x2 & 9 FORMAL METHODS -->
+  <div class="panel" id="panel-non-iid">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>表 4｜物理强耦合 Non-IID 四象限矩阵、五层真包含链与学界 9 大形式化方法定界表</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="../3d/phase-spectrum.html">打开配套五维相态 3D 交互沙盘 →</a>
+          <a class="dl-btn" href="../#/docs/Phase_Spectrum_PhyNonIID" target="_blank" rel="noopener">阅读完整形式化证明专篇（含公式）</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#non-iid')">复制本表发群短链</button>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>五层严格真包含谱系（均在 Lean 4 <code>PhaseSpectrum_PhyNonIID.lean</code> 与 Z3 中给出分离见证）：</strong><br/>
+        <code>L1 广义打破 IID (¬I ∨ ¬ID)</code> ⊋ <code>L2 统计完全 Non-IID (¬I ∧ ¬ID，含冷饮与中暑纯共现)</code> ⊋ <code>L3 物理强耦合 Non-IID (do 干预排他传导)</code> ⊋ <code>L4 全部开放复杂巨系统 (含自然热带雨林)</code> ⊋ <code>L5 人造受控开放复杂巨系统 (D_PC-NonIID 统御核心区)</code>
+      </div>
+      <h3>4.1 原生 Non-IID 2×2 领域与主力工具定界矩阵</h3>
+      <div class="tbl-wrap">
+        <table class="atlas-tbl">
+          <thead><tr><th style="width:210px;">物理耦合度 ／ 异质与目标</th><th>同质 / 单一均匀标量（可折总分 J）</th><th>异质 / 多目标一体多面无固定物理汇率（¬ID）</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>独立 / 弱耦合 / 充裕态</b><br/><code>Ω_feas = ∏Ω_i</code>（各自合法拼起来也合法，水位 C ≥ ∑d_i）</td>
+              <td><b>象限 Q1（近 IID 均质独立区）</b><br/>• 领域：抛硬币抽样、互不关联单品门店、产能绝对富余标品线<br/>• 主力工具：经典统计、大数定律、基础 MRP / FIFO</td>
+              <td><b>象限 Q2（异质弱耦合与充裕退耦区）</b><br/>• 领域：互不相交独立订单树、高毛利浅 BOM 现制茶饮、西蒙近可分解系统<br/>• 旁注：盛夏冷饮销量与中暑急诊等无 <code>do(·)</code> 干预传导的统计共现；开放语义生成<br/>• 主力工具：按树分治、常规 ERP/MRP、机器学习预测与大语言模型</td>
+            </tr>
+            <tr>
+              <td><b>稀缺排他强耦合网</b><br/><code>Ω_feas ⊊ ∏Ω_i</code>（占甲即挤乙，水位 C &lt; ∑d_i，分配顺序不可交换）</td>
+              <td><b>象限 Q3（简单巨系统 + 单标量运筹网）</b><br/>• 物理涌现：伊辛自旋相变、贝纳德对流、哈肯激光、巴克沙堆、规则 110、单 SKU 啤酒游戏<br/>• 单目标运筹：只求总运费最少的最小费用网络流 LP、孤立单机总换型最短<br/>• 主力工具：统计物理/元胞自动机；<b>连续网络流 LP 多项式精确最优、局部小窗单目标 MILP 强项</b></td>
+              <td><b>象限 Q4（复杂性顶点 = 异质强耦合网）</b><br/>• 自然演化相（无人工契约）：热带雨林、生物大脑、自然流体湍流<br/>• 人造无统御冲突相 <code>B4</code>：多层共用料齐套死锁、无制动多智能体套利内耗<br/>• <b>人造受控统御进化相 <code>C4</code>（<code>D_PC-NonIID</code> 主战场）</b>：跨厂多层级制造供应网、三甲医院手术与床位排程、广域电网离散调度<br/>• 主力工具：<b>五维确定性统御计算引擎 + 环外人类 Φ 破界与良知制动</b>（解耦后局部小窗交回 MILP，开放语义与代码生成交回大模型）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.2 学界 9 大标准形式化方法与确定性统御计算（Deterministic Orchestration Computing）对账表</h3>
+      <div class="tbl-wrap">
+        <table class="atlas-tbl">
+          <thead><tr><th style="width:180px;">分组与血缘关系</th><th style="width:210px;">学界标准方法</th><th>优势主场（严格敬重其护城河）</th><th>面对百万离散强耦合现场（D_PC-NonIID）的射程边界</th></tr></thead>
+          <tbody>
+            <tr><td><b>第一组（6 项）</b><br/>明确不用作在线主计划核</td><td><b>1–2. 进化计算 / 群体智能</b></td><td>非光滑黑箱离线全局寻优、路由探索</td><td>随机启发式不保二次复跑位级一致，给不出车间与财务逐笔因果追溯（Pegging）账本</td></tr>
+            <tr><td>明确不用作在线主计划核</td><td><b>3. 强化学习 (RL)</b></td><td>围棋、规则封闭且有低成本死裁判的控制</td><td>依赖单标量奖励与海量试错；实体工厂禁不起停线试错，插单改规即发生策略漂移</td></tr>
+            <tr><td>明确不用作在线主计划核</td><td><b>4. 系统动力学 (SD)</b></td><td>宏观产业政策周期、长期牛鞭效应推演</td><td>宏观连续流体微分方程，看不见百万离散单据“哪张急单卡在哪颗共用料上”</td></tr>
+            <tr><td>明确不用作在线主计划核</td><td><b>5. 多主体建模 (ABM)</b></td><td>观察微观互动规则涌现的宏观群体趋势</td><td>重在演化观察与机制沙盘解释，不直接产出零守恒冲突的车间级齐套执行指令</td></tr>
+            <tr><td>明确不用作在线主计划核</td><td><b>6. 传统运筹学 (全局 MILP)</b></td><td>Q3 单标量网络流与正交解耦后的局部小窗精排</td><td>在 Q4 撞上“单遍内部异质不可合法相加（50万急单缺1台≠50块配件缺1个）+ 横纵二元次序联立指数爆炸”</td></tr>
+            <tr><td><b>第二组（3 项）</b><br/>吸收局部基因、重构实现形态</td><td><b>7. 符号智能</b></td><td>显式规则表达与逻辑合规可解释性</td><td>摒弃遇百万共享状态即爆炸的通用逻辑推理机，压入三态规范关系表与连续内存顺序算盘</td></tr>
+            <tr><td>吸收局部基因、重构实现形态</td><td><b>8. 复杂网络</b></td><td>超大规模图拓扑表示与级联瓶颈识别</td><td>吸收有向图与 <code>CSR</code> 连续稀疏拓扑扫描骨架；不算幂律统计指标，专算图上物质与产能守恒消纳</td></tr>
+            <tr><td>吸收局部基因、重构实现形态</td><td><b>9. 控制论</b></td><td>可观测可控性原理与执行偏差反馈闭环</td><td>吸收“三态可观测 + 带血缘残差 ΔX 反馈触发环外重划边界”，不套连续光滑信号拉普拉斯变换</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 5: ENTERPRISE 13 CLASSES -->
+  <div class="panel" id="panel-enterprise">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>表 5｜企业复杂系统 13 类全景：方案完备度、落地分工与产学研开放协同接口</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="../images/atlas_enterprise_13_classes.png" target="_blank" rel="noopener">查看/下载超清全景挂图 PNG</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#enterprise')">复制本表发群短链</button>
+        </div>
+      </div>
+      <p><strong>适用场景</strong>：面向跨学科复杂科学同行、AI/Agent 架构同路人及产业合作方展开产业落地分工与系统科学形式化同行评议探讨（不含内部商业报价与防御性内部策略词）。</p>
+<hr class="sec-hr"/>
+<h3>一、 核心前提：表一 13 类与开放复杂巨系统（OCGS）的分层边界</h3>
+<ul class="clean-ul">
+<li><strong>结构最小定义（Ashby 1956 + Ostrom 2005）</strong>：一组量在变化中始终遵守的、对取值组合的限制；自然律让某些组合不可能出现，人定规则让某些组合出现时要付代价。</li>
+<li><strong>13 类的物理分层</strong>：</li>
+<li><strong>非典型离散 OCGS（3 类）</strong>：连续流程炼油化工（物理方程已跑穿）、即时派单平台（单跳多项式二分图，巨头已跑穿）、市场营销与终端定价（纯反身性博弈，受卢卡斯批判封顶）；</li>
+<li><strong>强耦合实体硬账 OCGS（4 类高剪刀差主咽喉）</strong>：多品种制造供应链（含按单配置 CTO / 制造型按单设计 ETO）、强牌照大型工程与大修、集团资金与事前动态成本现金流（<code>Cost Forecast</code>）、复杂产品研发改图与测试台架；</li>
+<li><strong>人机耦合与制度立宪 OCGS（6 类软骨架）</strong>：顶层战略、考核防钻空、日常与改规分权、领军选将、重大组织变革、企业引入 AI 的分工与管控。</li>
+</ul>
+<hr class="sec-hr"/>
+<h3>二、 13 类全景：方案完备度 × 直达与合作边界 × 产学研接口</h3>
+<div class="tbl-wrap"><table class="atlas-tbl"><thead><tr>
+<th>领域（阶梯）</th>
+<th>OCGS 属性与现实死结</th>
+<th>物理可达 vs 现状 × 科学定律（A/B/C）</th>
+<th>我方方案完备度</th>
+<th>落地分工：直达 vs 生态合作</th>
+<th>产学研潜在协同接口（产业 × 学术）</th>
+</tr></thead><tbody>
+<tr><td><strong>0. 顶层战略与生态博弈</strong><br/>*(10 / 11 / 12 阶)*</td><td>人机制度 OCGS；静态预测押未来必失准，取舍与落地割裂成愿望单。</td><td>可达：低（人定边界 + AI 查算挑刺）｜现状：多靠经验清单。<br/><code>[A]</code> Ashby；<code>[B]</code> 诚实信号、复杂感染。</td><td><strong>方法论完备</strong><br/>结构定义 + 十柱约束 + 八关闭环。</td><td><strong>二楼公开共享</strong>；不单接纯战略咨询单，通过专著与文章向学界和顾问生态开放。</td><td>探讨复杂系统治理边界、制度经济学与组织架构演化的形式化建模与论文切磋。</td></tr>
+<tr><td><strong>1. 多品种生产与供应链（含 CTO / 制造型 ETO / 混合 / 分销）</strong><br/>*(4 / 7 阶叠加 11)*</td><td>核心实体 OCGS；跨订单抢共用料、治具与有限产能，人工调表越调越乱。</td><td><strong>可达：极高（日常闭环自动跑）｜现状：极低</strong>（最大剪刀差）。<br/><code>[A]</code> NP-完全、Little/Kingman；<code>[C]</code> 排序耦合、正交剪枝。</td><td><strong>100% 现成完备</strong><br/>IPC 统御计算引擎：第 1 层两百余张规范三态物理表与 SQL 透明底座 + 第 2 层 C++20 确定性内存核 + 20 项国家发明专利布局。</td><td><strong>第一象限核心直达</strong>（守底核与模型临床带教）；外围 ERP/MES 接口与多厂铺开让渡甲方 IT 或独立实施伙伴。</td><td>联合探索“外层 Agent 语义/异常编排 × 中层确定性统御计算核”；提供无菌反例与 Lean 4 / Z3 底座供同行评议检视。</td></tr>
+<tr><td><strong>2a. 连续流程炼油化工 / 2b. 特高压电网</strong><br/>*(5 / 6 / 7 阶)*</td><td>2a 属连续物理平衡（非离散 OCGS）；2b 高比例风光储跨区调度属典型 OCGS。</td><td>2a 可达极高且已成熟普及；2b 跨时空强耦合难度极高。<br/><code>[A]</code> 守恒律、电路与控制稳定判据。</td><td><strong>2a 无需另造</strong><br/><strong>2b 理论同构探索中</strong>（风洞切片阶段）。</td><td><strong>2a 放弃</strong>；<strong>2b 不亲自下场做工程</strong>，远期走学术同构出版与底层算法核授权给电力科研院所/头部主体。</td><td>适合在系统科学与控制论学术界联合验证跨行业物理同构（离散库存 vs 过时产能/储能）。</td></tr>
+<tr><td><strong>3. 即时派单平台</strong><br/>*(4 / 7 单跳)*</td><td>非多层齐套 OCGS；外卖/网约车属单跳瞬时撮合，无深层物料链。</td><td>可达极高且平台巨头已跑穿。<br/><code>[A]</code> Kuhn-Munkres 二分图多项式可解、Little 定律。</td><td><strong>无需另造</strong><br/>剪刀差为零。</td><td><strong>战略放弃</strong>，零带宽投入。</td><td>仅作“多项式单跳撮合 vs NP-完全多层齐套”论文对比基准，不涉产业开发。</td></tr>
+<tr><td><strong>4. 强牌照特大型工程与大修（EPC 建厂 / 船坞 / 航修 MRO）</strong><br/>*(4 / 7 / 10 阶)*</td><td>强耦合实体 OCGS；几万工序抢船坞、持证技师与长周期定制件（注：制造型 ETO 已并入第 1 类直达）。</td><td><strong>可达：高｜现状：低</strong>（静态甘特图 + 救火）。<br/><code>[A]</code> CPM、RCPSP（强 NP-难）；<code>[A/B]</code> 木桶短板律。</td><td><strong>底层同构算子已通</strong><br/>缺细分行业工艺单据与强监管牌照。</td><td><strong>第三象限生态合作</strong>：不自建重工驻场队，由持牌重工/MRO 软件商或央企数科挂载底核做行业封装交付。</td><td>寻找重工、航修、大型工程数科伙伴开展底层调度内核联合评测与行业化对接。</td></tr>
+<tr><td><strong>5. 集团资金、事前动态成本与现金流统筹（<code>Cost Forecast</code>）</strong><br/>*(5 / 7 阶)*</td><td>实体资金流 OCGS；ERP 强在事后实际成本还原，事前因替代料、加急空运与账期交织难算清真实毛利与现金缺口。</td><td><strong>可达：高｜现状：低</strong>（静态预算 + 事后记账）。<br/><code>[A]</code> 复式资金守恒、随机过程吸收壁。</td><td><strong>部分完备 + 规划补环</strong><br/>已有 IBP 复式三表，拟基于 DDM 物理血缘挂接事前 <code>Cost Forecast</code>。</td><td><strong>双轨</strong>：随第 1 类制造客户自然打通事前动态成本与现金流推演（直达）；独立金融司库系统不碰，与 ERP 互补共生。</td><td>产业侧直击 CFO 事前毛利与现金吸收壁痛点；学术侧探讨“物理供需血缘 $\to$ 动态成本现金流映射”形式化结构。</td></tr>
+<tr><td><strong>6. 复杂产品研发与改设计（ECN 连锁账与台架）</strong><br/>*(4 / 7 / 10 阶)*</td><td>强耦合变更 OCGS；中途改图连环废掉在途料、模具并撞车测试台架。</td><td><strong>可达：中高｜现状：极低</strong>（PDM/PLM 只管图档审批流）。<br/><code>[A]</code> DAG 变更传播；<code>[B]</code> Conway 定律。</td><td><strong>半边算子完备</strong><br/>ECN 软硬切与旧料追平消纳已内置；不做 PLM 图档管理。</td><td><strong>双轨</strong>：随第 1 类制造客户打通 ECN 改图连锁算账；独立 PLM 领域不直达，愿作国产/国际 PLM 的算账内核伙伴。</td><td>探索与 PLM 厂商及研发管理团队做“改图前 3 秒算清呆滞与延期总账”的接口合作。</td></tr>
+<tr><td><strong>7. 市场营销、渠道与终端定价</strong><br/>*(11 阶)*</td><td>纯活人反身性博弈；政策一出对手与渠道立刻变招，长远销量预测必失准。</td><td>可达：中低（反身性封顶）。<br/><code>[B]</code> 卢卡斯批判（1976）；<code>[A]</code> 博弈反身性。</td><td><strong>不可死算</strong><br/>仅多级分销渠道配额防窜货归第 1 类处理。</td><td><strong>战略放弃</strong>终端定价与纯营销预测，严守物理边界。</td><td>学术上用作反身性界限对照案例，说明为何确定性引擎不越界算人心。</td></tr>
+<tr><td><strong>8 / 9 / 11. 组织考核、分权与重大变革</strong><br/>*(9 / 11 / 12 阶)*</td><td>深水人机制度 OCGS；粗放考核逼出刷分与藏料，变革易遭地盘警报架空。</td><td>系统作真账尺子与权限硬锁，须叠 Ostrom 共议与阶梯纠偏。<br/><code>[B]</code> 古德哈特、多任务代理、Ostrom、Papert；<code>[C]</code> 认知对消。</td><td><strong>机制与理论完备</strong><br/>两总制 + 冷看结构暖放活人 + 带血缘审计台账。</td><td><strong>双轨</strong>：随第 1 类大单绑定直达保活（防烂尾）；<strong>不单接纯管理咨询单</strong>，全部开放给第三方咨询与商学院同盟使用。</td><td>极契合“AI 时代复杂组织架构”研究议题，适合与组织学者、咨询生态共创行动学习案例与方法论论文。</td></tr>
+<tr><td><strong>10. 核心领军与破局人才选拔（五维心智行为风洞）</strong><br/>*(12 阶)*</td><td>高阶识人 OCGS；传统面试与自陈问卷易被高智商低良知套利者演过，算总分平均放过致命短板。</td><td>可达：中（行为压力沙盘 + 高压切面实测，非问卷）｜现状：极低（靠履历与表态）。<br/><code>[B]</code> HEXACO、NCA 必要条件分析（Dul 2016）；<code>[C]</code> 非补偿极小值木桶瓶颈定理。</td><td><strong>实验设计完备 · 待常模标定</strong><br/>专著附录 B 已建两阶段物理隔离行为风洞（5 独立探针 + 20 分钟盲测突变任务），尚未做千人常模标定。</td><td><strong>自用 + 产学研合作（不自建 HR 销售队）</strong>：前期自用于选核心副手与大客户“两总制”骨干；学术侧联合高校做队列常模标定；标定后授权高管测评机构或大型企业大学封装落地。</td><td><strong>双线极佳合作口</strong>：① 联合高校心理学/管理学/认知神经团队跑大样本实证发顶刊；② 与专业人才测评机构或工程人才选拔平台共创行为风洞原型。</td></tr>
+<tr><td><strong>12. 企业引入 AI 的分工与管控</strong><br/>*(1–3 vs 7 vs 12 阶)*</td><td>人机混合 OCGS；AI 不担破产后果且会钻规则空子，员工长期依赖易触发自动化自满。</td><td><strong>可达：中高（确定性程序卡红线）｜现状：低</strong>（纯靠提示词祈祷）。<br/><code>[A]</code> 哥德尔/图灵边界；<code>[B]</code> 自动化自满（2010）；<code>[C]</code> 因果残差、良知制动。</td><td><strong>架构与护栏完备</strong><br/>外围 LLM“生成—验真”六场景与四道只读沙箱硬护栏。</td><td><strong>随单直达 + 开放架构合作</strong>：与大模型、Agent 架构伙伴共建“概率感知外壳 $\otimes$ 确定性内核 $\otimes$ 碳基划界”。</td><td><strong>学术与标准协同交汇点</strong>：外围 Agent 函子/组合编排如何同底层 Non-IID 确定性引擎正交耦合，既可做产业联合原型，也可共研形式化架构论文。</td></tr>
+</tbody></table></div>
+      <img class="preview-img" src="../images/atlas_enterprise_13_classes.png" alt="企业复杂系统13类全景与产学研接口" loading="lazy"/>
+    </div>
+  </div>
+
+  <!-- PANEL 6: EPISTEMOLOGY & 455 CROSS-DOMAIN MAP -->
+  <div class="panel" id="panel-epistemology">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>附表｜两千多年五次认识论台阶 × 几十亿年智能四阶演化 & 455 条跨学科同构库</h2>
+        <div class="action-row">
+          <a class="dl-btn primary" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">打开 455 条哲学·宗教·科学同构检索工作台 ↗</a>
+          <button class="dl-btn" onclick="vcpCopyShareUrl('#epistemology')">复制本页发群短链</button>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>认知发生单行道与逆向解压准则：</strong>单个大脑长出真结构必经 <code>动作 → 体验 → 认知 → 结构 → 形式化</code>；成人跨界阅读他人公式与经典（从右往左借力），必须靠体内严格同构的动作体验去接住。下方两张总图配齐了从古希腊/先秦到现代脑科学的认识论主线，点击右上按钮可直接进入 60 条系统规律 × 9 大传统 × 455 条核验原典在线工作台。
+      </div>
+      <img class="preview-img" src="../images/atlas_epistemology_evolution.png" alt="两千多年认识论与几十亿年智能演化四阶总表" loading="lazy"/>
+      <img class="preview-img" src="../images/atlas_three_rings_conscience.png" alt="跑赢时间窗的三层闭环与良知制动" loading="lazy" style="margin-top:18px;"/>
+    </div>
+  </div>
+</div>
+
+<script>
+function openAtlasTab(key) {
+  document.querySelectorAll(".at-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === key));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + key));
+  document.getElementById("kwInput").value = "";
+  filterRows("");
+  history.replaceState(null, "", "#" + key);
+}
+function filterRows(q) {
+  const kw = (q || "").trim().toLowerCase();
+  const activePanel = document.querySelector(".panel.active");
+  if (!activePanel) return;
+  activePanel.querySelectorAll("tbody tr").forEach(tr => {
+    tr.style.display = (!kw || tr.textContent.toLowerCase().includes(kw)) ? "" : "none";
+  });
+}
+function filterStructTier(lv, btn) {
+  document.querySelectorAll(".flt-chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll("#structTbl tbody tr").forEach(tr => {
+    tr.style.display = (lv === "all" || tr.dataset.tier === lv) ? "" : "none";
+  });
+}
+(function init() {
+  const h = (window.location.hash || "").replace("#", "");
+  if (["structures","tools","laws","non-iid","enterprise","epistemology"].includes(h)) openAtlasTab(h);
+})();
+</script>
+</body>
+</html>

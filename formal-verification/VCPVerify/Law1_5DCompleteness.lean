@@ -1,6 +1,6 @@
 /-
   Law1_5DCompleteness.lean
-  Foundational Monograph Root (SSRN 7751519): 五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理
+  Foundational Monograph SSOT: formal-verification/
 
   Machine-checked proofs of:
   1. Theorem 1A (`multi_demand_lineage_not_invertible` & `single_demand_invertible_boundary`):
@@ -13,7 +13,7 @@
      structure permanently traps an inconsistent system in the empty set.
   3. Theorem 2 (`surface_projection_non_injective_shock_divergence`):
      Surface dashboard projection `Pi_proj` (`dim(Sigma_surf) < dim(Sigma_ont)`) is strictly
-     non-injective (`¬ ∃ Pi_proj^{-1}`): two distinct dual-helix ontologies yield identical
+     non-injective (`¬ ∃ Pi_proj^{-1}`): two distinct state-operator coupled ontologies yield identical
      steady-state dashboards yet diverge under physical shock.
   4. Gate 1 Dimension-Ablation Witnesses (`ablate_dim1`..`ablate_dim5`):
      Concrete `by decide` witnesses demonstrating structural collapse when any of `<N, T, C, X, DeltaX>`
@@ -73,20 +73,24 @@ theorem single_demand_invertible_boundary (xPrev supply a1 b1 : Int)
 -- ============================================================================
 
 /--
-  When `cHard` is physically satisfiable (`∃ s dx, M_old.cHard s dx`), even if `M_old`
-  suffers empty feasible domain (`cHard ∩ cSoft = ∅`), separating `cSoft` allows a
-  `ValidRelocation` (`Phi`) that preserves `cHard` and restores non-empty feasibility.
+  When `cHard` is compatible with any non-trivial target soft rule `targetSoft`
+  (`∃ s dx, M_old.cHard s dx ∧ targetSoft s dx`), even if `M_old` suffers empty feasible
+  domain (`cHard ∩ cSoft = ∅`), separating `cSoft` allows a `ValidRelocation` (`Phi`)
+  that preserves `nodes`, `topo`, and `cHard`, installs `targetSoft`, and restores feasibility.
 -/
 theorem separated_relocation_restores_feasibility
     {Node TopoEdge State Lineage : Type}
-    (M_old : Manifold5D Node TopoEdge State Lineage)
-    (h_hard_nonempty : ∃ s dx, M_old.cHard s dx) :
-    ∃ M_new : Manifold5D Node TopoEdge State Lineage,
-      ValidRelocation M_old M_new ∧ (∃ s dx, IsFeasible M_new s dx) := by
-  rcases h_hard_nonempty with ⟨s0, dx0, h0⟩
-  let M_new : Manifold5D Node TopoEdge State Lineage :=
-    { M_old with cSoft := fun _ _ => True }
-  refine ⟨M_new, ⟨rfl, rfl, rfl⟩, ⟨s0, dx0, h0, trivial⟩⟩
+    (M_old : DiscreteStateModel5D Node TopoEdge State Lineage)
+    (targetSoft : State → Lineage → Prop)
+    (h_compat : ∃ s dx, M_old.cHard s dx ∧ targetSoft s dx) :
+    ∃ M_new : DiscreteStateModel5D Node TopoEdge State Lineage,
+      ValidRelocation M_old M_new ∧
+      M_new.cSoft = targetSoft ∧
+      (∃ s dx, IsFeasible M_new s dx) := by
+  rcases h_compat with ⟨s0, dx0, h_hard0, h_soft0⟩
+  let M_new : DiscreteStateModel5D Node TopoEdge State Lineage :=
+    { M_old with cSoft := targetSoft }
+  refine ⟨M_new, ⟨rfl, rfl, rfl⟩, rfl, ⟨s0, dx0, h_hard0, h_soft0⟩⟩
 
 /--
   Gate 1 Countermodel (Merging `C_soft` into Immutable `C_hard` Causes Permanent Deadlock):
@@ -95,9 +99,9 @@ theorem separated_relocation_restores_feasibility
 -/
 theorem merged_immutable_deadlock
     {Node TopoEdge State Lineage : Type}
-    (M_fused : Manifold5D Node TopoEdge State Lineage)
+    (M_fused : DiscreteStateModel5D Node TopoEdge State Lineage)
     (h_fused_empty : ¬ ∃ s dx, M_fused.cHard s dx)
-    (M_new : Manifold5D Node TopoEdge State Lineage)
+    (M_new : DiscreteStateModel5D Node TopoEdge State Lineage)
     (h_reloc : ValidRelocation M_fused M_new) :
     ¬ ∃ s dx, IsFeasible M_new s dx := by
   rintro ⟨s, dx, h_hard_new, _⟩
@@ -200,9 +204,16 @@ theorem stock_diff_map_not_surjective (a1 a2 : Nat) :
 
 #print axioms multi_demand_lineage_not_invertible
 #print axioms no_snapshot_decoder_exists
+#print axioms single_demand_invertible_boundary
 #print axioms separated_relocation_restores_feasibility
 #print axioms merged_immutable_deadlock
 #print axioms surface_projection_non_injective_shock_divergence
+#print axioms ablate_dim1_nodes_witness
+#print axioms ablate_dim2_topology_witness
+#print axioms ablate_dim3_constraints_witness
+#print axioms ablate_dim4_initial_state_witness
+#print axioms degree0_entity_separates_nodes_from_topology
+#print axioms stock_diff_map_not_surjective
 
 end Law1Completeness
 

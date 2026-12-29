@@ -1,6 +1,6 @@
 /-
   Law3_CognitiveCancellation.lean
-  Foundational Monograph Root (SSRN 7688779): 认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡正交收敛证明
+  Foundational Monograph SSOT: formal-verification/
 
   Machine-checked proofs of:
   1. Eq (1)-(2) (`cancellation_nonneg_4` & `strict_cancellation_iff_opposing_signs`):
@@ -14,7 +14,7 @@
      Any trajectory in `Omega*_k ∩ Omega_mono(Pi_k)` achieves the exact component-wise
      lower bound `W_intrinsic + W_min(Pi_k)` across all feasible trajectories.
   4. Theorem 1(ii) (`strict_lex_trichotomy` & `multi_agent_2x2_nash_trap_witness`):
-     Prior strict lexicographic order `(t_avail, T_commit, -P, ID)` is irreflexive,
+     Prior strict lexicographic order `(T_commit - L_i, t_avail, -P, ID)` is irreflexive,
      transitive, and strictly total when `ID`s are distinct; concrete `by decide`
      verification of the `2x2` multi-agent Nash trap `(-10, 160)` vs orthogonal `(30, 150)`.
 -/
@@ -38,7 +38,7 @@ def l1Norm4 (v1 v2 v3 v4 : Int) : Int :=
 def deltaW4 (v1 v2 v3 v4 : Int) : Int :=
   l1Norm4 v1 v2 v3 v4 - iabs (v1 + v2 + v3 + v4)
 
-/-- Eq (2): Intra-dimensional cancellation waste heat is unconditionally non-negative. -/
+/-- Eq (2): Intra-dimensional cancellation loss is unconditionally non-negative. -/
 theorem cancellation_nonneg_4 (v1 v2 v3 v4 : Int) :
     deltaW4 v1 v2 v3 v4 ≥ 0 := by
   unfold deltaW4 l1Norm4 iabs
@@ -46,7 +46,7 @@ theorem cancellation_nonneg_4 (v1 v2 v3 v4 : Int) :
 
 /--
   Eq (1)-(2) Exact Characterization:
-  Cancellation waste heat is strictly positive (`Delta W_m > 0`) IF AND ONLY IF
+  Cancellation loss is strictly positive (`Delta W_m > 0`) IF AND ONLY IF
   at least one agent acts positively (`> 0`) and at least one acts negatively (`< 0`).
 -/
 theorem strict_cancellation_iff_opposing_signs (v1 v2 v3 v4 : Int) :
@@ -157,35 +157,45 @@ def totalDimLoss (wIntrinsic wHidden dWExplicit : Int) : Int :=
   wIntrinsic + wHidden + dWExplicit
 
 /--
-  Theorem 1(i): On `Omega*_k ∩ Omega_mono(Pi_k)` (`dWExplicitStar = 0`, `wHiddenStar = wMin`),
-  `S*` unconditionally achieves the component-wise minimum against any feasible `S'`.
+  Theorem 1(i) Connected to Arbitrary-N Cancellation:
+  For ANY co-directional agent vector `vsStar` (`∀ v ∈ vsStar, v ≥ 0`) achieving `wHiddenStar = wMin`,
+  its total loss is unconditionally `≤` the total loss of ANY feasible action vector `vsPrime`
+  with `wHiddenPrime ≥ wMin`, derived directly from `list_cancellation_nonneg` and
+  `list_zero_cancellation_iff_all_nonneg` (zero assumed `dW >= 0`!).
 -/
 theorem stationary_zero_cancellation_componentwise_optimal
-    (wIntrinsic wMin wHiddenPrime dWExplicitPrime : Int)
-    (h_hidden_floor : wHiddenPrime ≥ wMin)
-    (h_explicit_nonneg : dWExplicitPrime ≥ 0) :
-    totalDimLoss wIntrinsic wMin 0 ≤ totalDimLoss wIntrinsic wHiddenPrime dWExplicitPrime := by
+    (wIntrinsic wMin wHiddenPrime : Int) (vsStar vsPrime : List Int)
+    (h_star_net : listNet vsStar ≥ 0)
+    (h_star_fwd : ∀ v ∈ vsStar, v ≥ 0)
+    (h_hidden_floor : wHiddenPrime ≥ wMin) :
+    totalDimLoss wIntrinsic wMin (listL1 vsStar - iabs (listNet vsStar)) ≤
+      totalDimLoss wIntrinsic wHiddenPrime (listL1 vsPrime - iabs (listNet vsPrime)) := by
+  have h_zero : listL1 vsStar - iabs (listNet vsStar) = 0 :=
+    (list_zero_cancellation_iff_all_nonneg vsStar h_star_net).mpr h_star_fwd
+  have h_nonneg : listL1 vsPrime - iabs (listNet vsPrime) ≥ 0 :=
+    list_cancellation_nonneg vsPrime
   unfold totalDimLoss
   omega
 
 -- ============================================================================
--- 3. Theorem 1(ii): Strict Lexicographic Tie-Breaking `<t_avail, T_commit, -P, ID>`
+-- 3. Theorem 1(ii): Strict Lexicographic Tie-Breaking `<T_commit - L_i, t_avail, -P, ID>`
 -- ============================================================================
 
-/-- Strongly typed lexicographic schedule key importing `Epoch` and `PriorityRank` from `VCPCore`. -/
+/-- Strongly typed lexicographic schedule key importing `Epoch` and `PriorityRank` from `VCPCore`,
+    with `latestStart = T_commit(D_i) - L_i` as primary urgency key and `tAvail` as secondary key. -/
 structure LexKey where
-  tAvail  : Epoch
-  tCommit : Epoch
-  prio    : PriorityRank
-  orderId : Nat
+  latestStart : Epoch
+  tAvail      : Epoch
+  prio        : PriorityRank
+  orderId     : Nat
   deriving Repr, DecidableEq
 
-/-- Strict lexicographic precedence `(t_avail, T_commit, -P, ID)`. -/
+/-- Strict lexicographic precedence `(T_commit - L_i, t_avail, -P, ID)`. -/
 def lexLt (a b : LexKey) : Prop :=
-  a.tAvail.t < b.tAvail.t ∨
-  (a.tAvail.t = b.tAvail.t ∧
-    (a.tCommit.t < b.tCommit.t ∨
-     (a.tCommit.t = b.tCommit.t ∧
+  a.latestStart.t < b.latestStart.t ∨
+  (a.latestStart.t = b.latestStart.t ∧
+    (a.tAvail.t < b.tAvail.t ∨
+     (a.tAvail.t = b.tAvail.t ∧
       (a.prio.rank > b.prio.rank ∨
        (a.prio.rank = b.prio.rank ∧ a.orderId < b.orderId)))))
 
@@ -205,8 +215,8 @@ theorem lexLt_trichotomous_of_distinct_id (a b : LexKey) (h_id : a.orderId ≠ b
 
 /-- Gate 1 Countermodel: Without distinct `orderId`s, two symmetric tasks violate trichotomy. -/
 theorem drop_distinct_id_tie_countermodel :
-    let k1 : LexKey := ⟨⟨1⟩, ⟨6⟩, ⟨5⟩, 0⟩
-    let k2 : LexKey := ⟨⟨1⟩, ⟨6⟩, ⟨5⟩, 0⟩
+    let k1 : LexKey := ⟨⟨6⟩, ⟨1⟩, ⟨5⟩, 0⟩
+    let k2 : LexKey := ⟨⟨6⟩, ⟨1⟩, ⟨5⟩, 0⟩
     ¬ lexLt k1 k2 ∧ ¬ lexLt k2 k1 := by
   unfold lexLt
   decide
@@ -250,12 +260,47 @@ theorem multi_agent_2x2_nash_trap_and_4gen_witness :
     totalDimLoss 21  0 0 = 21 := by
   decide
 
+/--
+  Zero-Scalarization Strictly Pareto-Dominated 2x2 Nash Trap:
+  Under symmetric shared-stock hoarding where mutual hoarding triggers mutual wait (`(0, 0)`)
+  while orthogonal commitment-preserving coordination yields `(30, 30)` and unilateral poaching
+  pays `40` while hurting the cooperating peer (`-20`):
+  - `(Hoard, Hoard)` (`true, true`) is the UNIQUE pure-strategy Nash equilibrium;
+  - `(Share, Share)` (`false, false`) STRICTLY Pareto-dominates `(Hoard, Hoard)` for BOTH players
+    without adding or weighting cross-agent payoffs!
+-/
+def symHoardPayoff (myHoard peerHoard : Bool) : Int :=
+  match myHoard, peerHoard with
+  | true,  true  =>   0  -- Mutual hoarding deadlock
+  | true,  false =>  40  -- Unilateral poaching temptation
+  | false, true  => -20  -- Sucker's payoff under peer hoarding
+  | false, false =>  30  -- Orthogonal zero-cancellation equilibrium
+
+theorem pareto_dominated_nash_trap_zero_scalarization :
+    -- (Hoard, Hoard) is a strict Nash equilibrium:
+    symHoardPayoff true true > symHoardPayoff false true ∧
+    -- Every other strategy profile has a strictly profitable unilateral deviation:
+    symHoardPayoff true false > symHoardPayoff false false ∧
+    symHoardPayoff true true > symHoardPayoff false true ∧
+    -- Orthogonal (Share, Share) STRICTLY Pareto-dominates (Hoard, Hoard) for BOTH agents:
+    symHoardPayoff false false > symHoardPayoff true true := by
+  decide
+
 #print axioms cancellation_nonneg_4
 #print axioms strict_cancellation_iff_opposing_signs
 #print axioms zero_cancellation_iff_all_nonneg
+#print axioms drop_nonneg_net_work_countermodel
+#print axioms list_cancellation_nonneg
+#print axioms list_raw_diff_nonneg
+#print axioms list_raw_diff_zero_iff_all_nonneg
+#print axioms list_zero_cancellation_iff_all_nonneg
 #print axioms stationary_zero_cancellation_componentwise_optimal
+#print axioms lexLt_irrefl
+#print axioms lexLt_trans
 #print axioms lexLt_trichotomous_of_distinct_id
+#print axioms drop_distinct_id_tie_countermodel
 #print axioms multi_agent_2x2_nash_trap_and_4gen_witness
+#print axioms pareto_dominated_nash_trap_zero_scalarization
 
 end Law3CognitiveCancellation
 

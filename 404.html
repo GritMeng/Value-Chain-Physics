@@ -271,14 +271,19 @@
           });
 
           hook.afterEach(function(html) {
-            // Bypass Docsify .md router for static PDF/HTML/DOCX files, LICENSE/BibTeX/CFF, Lean 4 proofs, and C++ benchmark sources
-            html = html.replace(/href="#\/?(?:\.\.\/)*((?:ipc-core-benchmark|formal-verification)\/[^"]+)"/gi, function(_, p) {
+            // Bypass Docsify .md router for standalone interactive channels, static PDF/HTML/DOCX files, LICENSE/BibTeX/CFF, Lean 4 proofs, and C++ benchmark sources
+            html = html.replace(/href="#\/?(?:\.\.\/)*((?:map|atlas|3d|videos|demo|en)(?:\/[^"]*)?)"/gi, function(_, p) {
+              var fixed = p.replace(/\?id=([^"&]+)$/, '#$1');
+              if (!/\.[a-z0-9]+(?:#.*)?$/i.test(fixed) && !fixed.includes('#') && !fixed.endsWith('/')) fixed += '/';
+              return 'href="' + fixed + '"';
+            });
+            html = html.replace(/href="#\/?(?:\.\.\/)*((?:ipc-core-benchmark|formal-verification)(?:\/[^"]*)?)"/gi, function(_, p) {
               var clean = p.replace(/\/+$/, '');
               var kind = /\.[a-z0-9]+$/i.test(clean) ? 'blob' : 'tree';
               return 'href="https://github.com/GritMeng/Value-Chain-Physics/' + kind + '/main/' + clean + '" target="_blank" rel="noopener"';
             });
             html = html.replace(/href="#\/?(?:\.\.\/)*(LICENSE|CITATION\.cff|GritMeng_Research_Outputs\.bib)"/gi, 'href="https://github.com/GritMeng/Value-Chain-Physics/blob/main/$1" target="_blank" rel="noopener"');
-            html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|xlsx|zip|html|mp4|mp3))"/gi, 'href="$1" target="_blank" rel="noopener"');
+            html = html.replace(/href="#\/?([^"]+\.(?:pdf|docx|xlsx|zip|html|mp4|mp3|gif|png))"/gi, 'href="$1" target="_blank" rel="noopener"');
             // Wrap all <table> elements in a responsive container and force notranslate
             return html.replace(/<table>/g, '<div class="table-container notranslate" translate="no"><table>')
                        .replace(/<\/table>/g, '</table></div>');

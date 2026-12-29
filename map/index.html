@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>全域知识母拓扑导览 · 人类与人机协同思考构建认知全景台 | Grit Meng</title>
+<meta name="description" content="一眼看清价值链物理学与系统科学 16 个核心原子节点、明牌三线拓扑（实线因果 > 黄虚线概率聚焦 > 红点线类比）与四类人群真同构解压地图。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="全域知识母拓扑导览 · 思考与认知构建全景台"/>
+<meta property="og:description" content="6 大系统 1 认知模块 + 16 个核心原子节点 × 明牌三线拓扑 + 四类人群一键同构解压，直达全部 3D 沙盘、对照总表与开源基准。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/map/"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/atlas_12_structures_ai_boundary.png"/>
+<style>
+:root {
+  --bg: #F4F6F9; --surface: #FFFFFF; --ink: #1A222C; --sub: #546274;
+  --muted: #8492A4; --border: #D5DEE8; --navy: #0E3A63; --teal: #146C60;
+  --amber: #B86B11; --red: #B82E28;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.sub-header {
+  background: #1A232E; color: #F5F2EA; padding: 12px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand-title { font-size: 17px; font-weight: 700; }
+.brand-sub { font-size: 12px; color: #B4C0CE; margin-top: 2px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn {
+  background: #283340; color: #D4DCE6; border: 1px solid #3E4D5E;
+  padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tab-btn.active { background: #D6A862; color: #161C22; border-color: #D6A862; font-weight: 700; }
+.motto-bar {
+  background: #FFFDF8; border-bottom: 1px solid #E5DEC9; padding: 8px 20px;
+  font-size: 12.8px; color: #3D3526; line-height: 1.55;
+}
+.motto-tag {
+  background: #0E3A63; color: #fff; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 4px; margin-right: 7px;
+}
+.view { display: none; flex: 1; }
+.view.active { display: flex; flex-wrap: wrap; }
+.os-canvas-wrap { flex: 1; min-width: 320px; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.os-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; }
+.os-card {
+  background: var(--surface); border-radius: 10px; border: 2px solid var(--border);
+  padding: 15px 17px; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.os-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(14,58,99,0.09); }
+.os-badge { font-size: 11.5px; font-weight: 700; color: #fff; padding: 3px 9px; border-radius: 5px; }
+.os-card h3 { margin: 8px 0 4px 0; font-size: 16px; }
+.os-sub { font-size: 12px; color: var(--sub); font-weight: 600; margin-bottom: 8px; }
+.os-core { font-size: 13px; line-height: 1.65; color: #2B3642; }
+.os-q { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--navy); font-weight: 600; }
+.os-flow-strip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.legend-pill {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 6px; background: #F6F8FB; border: 1px solid var(--border);
+}
+.line-demo-solid { width: 24px; border-top: 3px solid var(--teal); }
+.line-demo-dash { width: 24px; border-top: 3px dashed var(--amber); }
+.line-demo-dot { width: 24px; border-top: 3px dotted var(--red); }
+
+.topo-main { flex: 1; min-width: 320px; display: flex; flex-direction: column; }
+.toolbar {
+  background: var(--surface); border-bottom: 1px solid var(--border); padding: 9px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.flt-btn {
+  background: #F2F5F9; color: var(--ink); border: 1px solid var(--border);
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.flt-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.svg-stage { flex: 1; background: #F7F9FC; overflow: auto; padding: 8px; display: flex; justify-content: center; }
+svg#topoSvg { display: block; width: 100%; height: auto; max-width: 1520px; min-width: 920px; user-select: none; }
+.drawer {
+  width: 430px; max-width: 100%; background: var(--surface); border-left: 1px solid var(--border);
+  padding: 16px 18px; flex-shrink: 0;
+}
+@media (max-width: 1100px) {
+  .drawer { width: 100%; border-left: none; border-top: 1px solid var(--border); }
+}
+.drawer-tier { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.drawer h2 { margin: 0 0 10px 0; font-size: 18px; }
+.slot-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; margin-bottom: 11px; }
+.slot-title { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.slot-body { font-size: 13px; line-height: 1.65; color: #26313E; }
+.slot-body ul { margin: 4px 0 0 0; padding-left: 18px; }
+.slot-body li { margin-bottom: 5px; }
+.aud-tabs { display: flex; gap: 5px; margin-bottom: 8px; flex-wrap: wrap; }
+.aud-btn { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; color: var(--sub); }
+.aud-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.file-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; background: #fff; border: 1px solid var(--border); border-radius: 6px;
+  margin-top: 6px; text-decoration: none; color: var(--navy); font-size: 12.5px; font-weight: 600;
+}
+.file-link:hover { background: #EFF6FF; border-color: #93C5FD; }
+.badge-type { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #E6EEF8; color: var(--navy); white-space: nowrap; }
+.inc-wrap { padding: 20px; width: 100%; max-width: 1160px; margin: 0 auto; }
+.inc-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--amber); border-radius: 8px; padding: 15px 18px; margin-bottom: 14px; }
+.inc-card.high-risk { border-left-color: var(--red); }
+.inc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.inc-subbox { background: #F8FAFC; padding: 10px 12px; border-radius: 6px; border: 1px solid #E2E8F0; }
+</style>
+</head>
+<body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item active" href="../map/">母拓扑导览</a><a class="vcp-nav-item" href="../atlas/">五大对照表</a><a class="vcp-nav-item" href="../3d/">3D 交互馆</a><a class="vcp-nav-item" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
+<div class="sub-header">
+  <div>
+    <div class="brand-title">全域知识母拓扑总导览 · 人类（及人机协同）思考与认知构建全景台</div>
+    <div class="brand-sub">整座站点的交互总地图：点选任意节点即可查看高倍压缩骨头、实测数字、四类人群解压话术，并一键跳入对应 3D 沙盘、对照表与论文</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" id="btn-topo" onclick="switchTab('topo')">1. 全域知识母拓扑图（16 核心节点）</button>
+    <button class="tab-btn" id="btn-os" onclick="switchTab('os')">2. 思考与认知构建全景（6 大模块）</button>
+    <button class="tab-btn" id="btn-inc" onclick="switchTab('inc')">3. 开放前沿待证课题池（3 项）</button>
+  </div>
+</div>
+
+<div class="motto-bar">
+  <span class="motto-tag">总运转口诀</span>
+  <span id="mottoText"></span>
+</div>
+
+<div id="view-topo" class="view active">
+  <div class="topo-main">
+    <div class="toolbar">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--sub);">三线拓扑筛选：</span>
+        <button class="flt-btn active" onclick="setTopoFilter('all', this)">全量母拓扑（16 节点 / 23 连线）</button>
+        <button class="flt-btn" onclick="setTopoFilter('solid', this)">仅看已验因果实线</button>
+        <button class="flt-btn" onclick="setTopoFilter('pending', this)">只看 [悬而未决] 概率与类比线</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <span class="legend-pill"><span class="line-demo-solid"></span>实线：已验因果/真同构</span>
+        <span class="legend-pill"><span class="line-demo-dash"></span>黄虚线：概率探照灯聚焦</span>
+        <span class="legend-pill"><span class="line-demo-dot"></span>红点线：类比启发探路</span>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="topoSvg" viewBox="0 0 1560 820" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+  <div class="drawer" id="topoDrawer"></div>
+</div>
+
+<div id="view-os" class="view">
+  <div class="os-canvas-wrap">
+    <div class="os-flow-strip">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);">
+        外化“二阶元认知”的 6 大闭环模块：看熟后沉入“系统 1”肌肉直觉，把 4±1 窄工作台面腾给真正的破界问题
+      </div>
+    </div>
+    <div id="osGrid" class="os-grid"></div>
+  </div>
+  <div class="drawer" id="osDrawer"></div>
+</div>
+
+<div id="view-inc" class="view">
+  <div class="inc-wrap">
+    <h2 style="margin:0 0 6px 0;font-size:19px;color:var(--navy);">同构 / 异构解构与开放学术待证课题池</h2>
+    <div style="font-size:13px;color:var(--sub);margin-bottom:14px;">
+      严格执行明牌挂签纪律：凡尚未在全定义域完成物理因果闭环验证的交叉命题，一律明牌挂黄虚线或红点线，欢迎学界与产业界同行共建实证。
+    </div>
+    <div id="incList"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"meta": {"title": "人类（及人机协同）思考与认知构建全景台 · 全域知识母拓扑导览", "motto": "看到残差或差异才考量，没看到暂当不存在（划界保自洽）。遇差异先试同构，不通则解构重构。尽量用因果（实线），退用概率聚焦（黄虚线），再退用类比（红点线）：凡虚线点线必挂[悬而未决]风险签，有时间即剥洋葱追到底层因果。"}, "cognitive_os_modules": [{"id": "OS-1", "step": "01", "title": "动力、刹车与审美导航", "subtitle": "为什么动脑、哪条线绝不踩、往哪个方向嗅", "col": "#0E3A63", "bg": "#EFF5FB", "x": 60, "y": 40, "w": 340, "h": 210, "core": "油门靠爱与好奇心（恒定目的）；刹车靠良知一票否决（判该不该、不算值不值）；前置导航靠嫌丑求简的审美直觉。", "sys1_question": "我干这事的初心正不正？有没有为了眼前甜头去踩损人害己的底线？这个方案是不是绕得太丑太啰嗦？", "example": "良知一旦设成权重，只要对面利益够大就能抵扣底线；所以底线只能一票否决。看到打满补丁的方案先觉得丑，往往还没算完就已经闻出方向错了。"}, {"id": "OS-2", "step": "02", "title": "双点火入口与主动划界", "subtitle": "被动接现实残差 vs 主动造极端假想", "col": "#146C60", "bg": "#EDF8F5", "x": 450, "y": 40, "w": 360, "h": 210, "core": "日常保稳态：看到差异/残差才考量，没看到暂当不存在（先划有限界，保界内自洽不打架）。平静期防盲区：主动做反事实思想实验，自己找极端反例砸自己的实线。", "sys1_question": "眼下是该守住边界算清眼前残差，还是该跳出来反问一句“如果核心前提反过来会怎样”？", "example": "日常排产不把无关杂务卷进来；但走路散步时主动假想“如果核心原料断供两周、如果自上而下拆解全错了会怎样”，提前把隐患砸出来。"}, {"id": "OS-3", "step": "03", "title": "脑内明牌三线拓扑底图", "subtitle": "物理隔离因果、概率与类比（拒绝黑盒混锅）", "col": "#8A3B12", "bg": "#FDF5EE", "x": 860, "y": 40, "w": 380, "h": 210, "core": "实线＝已验因果与真同构（承重主干）；黄虚线＝统计概率（当探照灯收窄范围聚焦，挂[悬而未决]签）；红点线＝类比启发（临时借方向，挂[高风险]签）。死路记忆一律绑上当时生效前提标签。", "sys1_question": "我现在说的这条判断，到底是验过守恒的实线因果，还是暂时拿来聚焦的概率黄虚线，还是听着像的类比红点线？", "example": "大模型把因果、共现概率和比喻揉成一团黑盒权重；清醒的人脑明牌挂签：今天用概率聚焦，但凡有空就回头剥洋葱把它拆成因果实线。"}, {"id": "OS-4", "step": "04", "title": "台面三条构建路径（4±1 慢思考）", "subtitle": "原创单行道 · 同构解构剥洋葱 · 五维重划界", "col": "#1E242B", "bg": "#F3F5F7", "x": 60, "y": 310, "w": 430, "h": 230, "core": "① 原创必走：动作→体验→认知→结构→形式化；② 遇新知：先试同构（对上秒归位）→不通则解构出异构块→用概率聚焦+最小切片体验剥洋葱升实线→装回母图并反手合并砍薄旧节点；③ 整图失灵：启动五维心智废旧假设重划界。", "sys1_question": "这块新东西哪半边跟老骨架同构、哪半边是真异构？我亲手做最小算例体验过了吗？装回去能不能顺手砍掉两个旧节点？", "example": "看外部新架构图，十秒拆出同构底座与异构差异；拿“两单三料”最小算例验算清楚，母图越学越薄，常年不超百个原子节点。"}, {"id": "OS-5", "step": "05", "title": "后台潜意识孵化与系统一下沉", "subtitle": "卡壳松手碰线出顿悟 · 熟结构压回本能腾台面", "col": "#5B3278", "bg": "#F7F2FA", "x": 540, "y": 310, "w": 330, "h": 230, "core": "4±1 台面硬算顶牛时主动松手（散步、发呆、睡一觉），让后台潜意识在全脑记忆库远距离自由碰线出顿悟；走通的新结构反复看熟，压回不耗电的系统一直觉。", "sys1_question": "现在是不是在窄台面上硬顶牛过载了？该不该松手放后台孵一晚？走通的结构压成肌肉直觉了没有？", "example": "把这张全景图挂在屏幕上天天扫两眼，目的就是把原本极耗电的“二阶自我监控”压进系统一，省下八成脑力留给真破界。"}, {"id": "OS-6", "step": "06", "title": "体外三大接口（多脑 · 解压 · 硅基）", "subtitle": "多脑照盲区 · 最大概率真同构解压 · 碳硅正交分工", "col": "#A62626", "bg": "#FDF2F2", "x": 920, "y": 310, "w": 320, "h": 230, "core": "① 跟异质聪明人对撞照盲区（融合仍回单脑）；② 给人扩散：先卡真同构×挑目标人群最大概率体验（日常无同构就上3D动图/三行小账现造体验）+暖放活人护体面；③ 人定骨架与边界，大模型概率填空，计算机确定性实算。", "sys1_question": "对面这群人 90% 亲历过的真同构体验是什么？日常若没有，我的三行小账或 3D 动图挂好了吗？有没有把确定性算账误丢给大模型？", "example": "对大众用早高峰抢道/医院排手术解压；对高阶时空耦合不用假比喻，直接给 15 秒 3D 立体网动图当场造体验。"}], "nodes": [{"id": "N01", "title": "4±1 工作记忆与语言结构分离", "tier": "一、认知与划界底座", "x": 76, "y": 90, "bone": "人脑工作台面同一秒只能摆 4±1 个独立变量，且管说话的语言回路与管空间关系的结构回路物理分离：不压成拓扑骨架就转不动复杂问题，会接漂亮话不等于懂结构。", "stats": ["Cowan (2001)：人类短时工作记忆有效独立组块上限稳定在 4±1 个。", "Booth Sweeney & Sterman (2000)：MIT 斯隆研究生做单步延迟制造业存量题，89% 作答直接违背物质守恒。", "Cronin 等 (2009)：高学历成人读单点极值正确率 95%–96%，一问存量累积峰值跌至 44%、谷值仅 31%。", "Fedorenko 等 (2024, Nature) & Amalric (2016, PNAS)：临床与脑成像坐实语言网络与逻辑/空间推理回路双解离。"], "decompress": {"大众": "双手同时最多抛接三四个球，再扔两个上来整盘全掉地上（P>95% 亲历）。", "老板高管": "产销协调会上五个部门同时报数，听完第三个就已经忘了第一个的前提，最后只能拍脑袋折中。", "工程师与AI": "CPU 寄存器只有寥寥几个槽位；大模型语言流利度满分却会在 7 阶耦合账本上算漏守恒。", "学者与跨界": "对应西蒙有限理性生理根源与认知神经科学双解离实证。"}, "files": [{"label": "认识论与智能演化四阶对照总表", "type": "交互表", "url": "../atlas/#epistemology"}, {"label": "《良知驱动的五维心智模型》单行本", "type": "PDF", "url": "../docs/良知驱动的五维心智模型：重新定义问题与认知外推 —— 兼论复杂巨系统总设计师的心智画像与破局机制.pdf"}]}, {"id": "N02", "title": "动作→体验→认知→结构→形式化", "tier": "一、认知与划界底座", "x": 76, "y": 290, "bone": "单个大脑长出真知的唯一单行道；成人读别人的书或公式（从右往左借力），体内必须先有严格同构的动作体验去接住，否则只是飘在嘴上的空符号。", "stats": ["Shayer & Adey (1981)：约 1.4 万名英国 16 岁中学生实测，仅约 30% 达到早期形式运算（3A），仅约 11% 达成熟形式运算（3B）。", "Keating (1980)：欧美高校成年群体跨情境形式运算通过率仅 40%–60%，一脱离熟悉体验区即大幅滑坡。"], "decompress": {"大众": "看一百遍游泳分解图不下水呛两口，推下泳池照样沉底（P>90% 亲历）。", "老板高管": "花几百万买回标杆企业的流程图（只有干瘪经书、没走过取经路），自己团队没同构体验，落地照样烂尾。", "工程师与AI": "只背设计模式没接过凌晨两点生产死锁报警的人，写不出抗并发的底层架构；纯语料训练出的符号未接地。", "学者与跨界": "在皮亚杰发生认识论四阶段首尾各推进一刀：左拆动作与受痛体验，右延体外无歧义形式化（同构库：王阳明知行合一 / 佛学闻思修）。"}, "files": [{"label": "跑赢时间窗的三层闭环与良知制动图", "type": "PNG", "url": "../images/atlas_three_rings_conscience.png"}, {"label": "455 条哲学·宗教·科学 × 系统科学同构工作台", "type": "交互站", "url": "https://gritmeng.github.io/systems-cross-domain-map/"}]}, {"id": "N03", "title": "明牌三线拓扑（因果＞概率＞类比）", "tier": "一、认知与划界底座", "x": 76, "y": 490, "bone": "尽量用因果实线；未通处用统计概率黄虚线当探照灯收窄聚焦；再退用类比红点线借方向（凡虚线点线必挂[悬而未决]风险签，有空顺着剥洋葱追出因果，绝不与实线混锅）。", "stats": ["90 万字作者语料实证对照：纯手写稿以因果直推短句为主（均句 26.2 字），严控悬空类比与破折号（仅 1.66 次/万字）。"], "decompress": {"大众": "老刑警办案：铁证链画实线，监控高频出现画虚线重点蹲守排查，绝不拿“看着像坏人”直接定案。", "老板高管": "财务现金流底账必须用实线硬算；下季度市场销量用概率虚线划区间聚焦；同行故事只当红点线参考。", "工程师与AI": "对比大模型黑盒概率拓扑（把因果、共现与比喻压进同一套浮点权重）；显式类型图将 Verified Edge 与 Heuristic Edge 类型隔离。", "学者与跨界": "融合波普尔证伪主义、Pearl 因果阶梯与贝叶斯探照灯剪枝的元认知调度拓扑。"}, "files": [{"label": "近八十年 60+ 条系统科学定律同构对照总表", "type": "交互表", "url": "../atlas/#laws"}, {"label": "十二类主流 AI 与形式化工具边界总表", "type": "交互表", "url": "../atlas/#tools"}]}, {"id": "N04", "title": "划界与正交剪枝（第4定律）", "tier": "一、认知与划界底座", "x": 380, "y": 90, "bone": "看到差异/残差才纳入考量，没看到暂当不存在；先把互不争抢资源的独立枝节干净剪出去，只把共享稀缺资源的主干关进同一守恒域，保界内自洽不打架。", "stats": ["Simon (1962) 近可分解性原理：能存续的复杂系统内部连接极密、跨子系统稀疏；剪除九成外围伪耦合噪点后核心状态空间呈指数级收缩。"], "decompress": {"大众": "医院里门诊问路、开病假条直接分流走，只把抢同一间手术室、麻醉师和重症床的手术关进一张表排期。", "老板高管": "保护企业 95% 存量 ERP 业财合规与外围流程不动，只切出最痛的共享物料与产能排产主干重做闭环。", "工程师与AI": "并查集（DSU）连通分量切岛并行 + 广延物料流与刚性过时作废产能两阶段正交解耦，将全局指数空间压回 O(K·N log N)。", "学者与跨界": "爱因斯坦没推翻牛顿，只是给低速宏观划清适用边界；科学的第一刀永远是划界（Π）。"}, "files": [{"label": "第四定律《正交剪枝定律》（中英 PDF）", "type": "PDF", "url": "../docs/正交剪枝定律：结转物料与易逝产能分步消纳及可观测优先建造原理.pdf"}, {"label": "休眠料 0 空跑与跨厂一步对齐实机演示 (V06)", "type": "视频+沙盘", "url": "../videos/#v06"}]}, {"id": "N05", "title": "五维最小完备要素（第1定律）", "tier": "二、Non-IID 强耦合诊断", "x": 380, "y": 290, "bone": "刻画任何受守恒与规则约束的动态复杂系统，底账至少且只需收齐五样要素：对象节点（N）、连接拓扑（T）、硬软约束（C）、实时状态家底（X）、预期与现实的残差变化量（ΔX）。", "stats": ["少任何一维即出现不可观测盲区（dim C_ctrl <= dim O_obs）；多加冗余维度则塞爆 4±1 台面并引发口径打架。"], "decompress": {"大众": "导航开车五样缺一不可：有哪些路口（节点）、哪条路通哪（连接）、限速与单行线（约束）、此刻车在哪剩多少油（状态）、比预计晚了几分钟（残差）。", "老板高管": "很多企业上了几千万大屏还是天天停线，查到底就是只存了静态 BOM 和事后流水，缺了实时可用状态或没算残差血缘。", "工程师与AI": "五元组 <N, T, C, X(t), ΔX(t)> 构成强类型最小状态基底，直接映射为三态分离关系表与连续内存数组。", "学者与跨界": "控制论状态空间方程在离散异质强耦合网络上的最小完备公理化基底。"}, "files": [{"label": "第一定律《五维完备定律》（SSRN 7751519）", "type": "PDF", "url": "../docs/五维完备定律：开放复杂巨系统的五元最小完备基底与宏观投影不可逆原理.pdf"}, {"label": "企业复杂系统 13 类全景与产学研开放接口表", "type": "交互表", "url": "../atlas/#enterprise"}]}, {"id": "N06", "title": "一体多面不可通约与路径依赖（第2定律）", "tier": "二、Non-IID 强耦合诊断", "x": 380, "y": 490, "bone": "单笔交付瞬间同时冻结交期、工时稼动、库存周转与成本（异质量纲不可通约，哪怕单算缺货，50万急单整机缺1台与50块配件缺1个也不能1+1=2）；多笔订单横向抢共用料与产线，先给甲还是先给乙终点截然不同（路径依赖）。", "stats": ["Garey & Johnson (1979)：带共享排他资源与齐套依赖的全局二元次序联立属强 NP-hard；字典序连跑 N 遍在单遍内部依然退化为人工拍权重。"], "decompress": {"大众": "日常无高阶同构，直接看 50 万救命急单缺 1 台 vs 50 块普通配件缺 1 个不能 1+1=2，外加 15 秒 3D 时空立体网红波穿刺动图当场造体验。", "老板高管": "采购降本晚到两天、销售冲量早占共用现货、车间连排大单保稼动：各部门 KPI 全满分，合起来一边停线缺料、一边爆仓失血。", "工程师与AI": "破除全局 MILP / 帕累托 / 字典序及 NPU 矩阵加速充当主计划核的迷思：单遍标量求和必贴假权重，二元排序变量联立必组合爆炸。", "学者与跨界": "操龙兵 Non-IID（非独立同分布）理论在物质与工时守恒运营网络中的严格物理推论（排序耦合定律）。"}, "files": [{"label": "在线拖拽：四层时空多层立体强耦合网 3D 沙盘", "type": "3D交互", "url": "../3d/spatio-temporal-net.html"}, {"label": "在线拖拽：物理强耦合 Non-IID 与五维相态 3D 沙盘", "type": "3D交互", "url": "../3d/phase-spectrum.html"}, {"label": "200 套通用件五秒反例：在线看片与改数验真 (V01)", "type": "视频+沙盘", "url": "../videos/#v01"}]}, {"id": "N07", "title": "局部考核认知对消（第3定律）", "tier": "二、Non-IID 强耦合诊断", "x": 380, "y": 680, "bone": "把不可拆的强耦合整体按科层制切给多个部门分头考核，受 4±1 视野限制与古德哈特钻空子驱动，各部门越努力优化局部指标，在共享资源网上产生的反向拉扯对消越猛烈（人才黑洞）。", "stats": ["Dörner (1996)《失败的逻辑》模拟治理实测：高智商受试者按单线因果头痛医头，绝大多数在数轮内将带延迟耦合的虚拟城镇管至崩溃。", "典型强耦合制造现场因交叉锁料与局部排产错配，常年隐性吃掉 15%–30% 有效产能。"], "decompress": {"大众": "早高峰十字路口每辆车都抢快半秒顶进路口，结果四个方向彻底堵死、全城瘫痪（P>95% 亲历）。", "老板高管": "年终述职每个副总 PPT 全绿灯报喜，一看集团财报 ROIC 常年只有 3%–6%、存货跌价几个亿；投再多优秀人才进去也像掉进黑洞。", "工程师与AI": "多个无全局事务统御的微服务或 Multi-Agent 各自按局部奖励抢锁，引发活锁（Livelock）与抖动放大。", "学者与跨界": "Goodhart (1975) 定律 + 矢量内耗对消（同构库：庄子混沌开窍 / 扁鹊三兄弟 / 合成谬误）。"}, "files": [{"label": "第三定律《认知对消定律》（SSRN 7688779）", "type": "PDF", "url": "../docs/认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡证明.pdf"}, {"label": "医院手术 ↔ 制造车间 ↔ 纯拓扑网 1:1 同构沙盘", "type": "3D交互", "url": "../3d/hospital-factory.html"}]}, {"id": "N08", "title": "12阶工程与组织基础结构全谱系", "tier": "二、Non-IID 强耦合诊断", "x": 690, "y": 90, "bone": "从 1–4 阶连接结构（线性、树、矩阵正交、并发齐套）、5–6 阶动态反馈（延迟死区、水位衰减包线）、7–10 阶跨层演化（强耦合超图、分形嵌套、层级涌现、触零断崖相变）到 11–12 阶博弈激励与活人改界：多品种共用资源企业全都会用到且串成一体。", "stats": ["纯原生大语言模型在 1–3 阶极强、4–6 阶局部可用，从第 7 阶多维强耦合网起全局理解与从零建构彻底断层。", "其余 11 类主流 AI 与运筹仿真工具各自在单科主场极强，但无一能将 12 阶异质结构统御进同一套不打架的闭环。"], "decompress": {"大众": "单人做木工活只是第 1–2 阶；一家大型三甲医院或上千门店餐饮连锁每天的运转，是 12 层结构叠在一起转。", "老板高管": "一眼看明白为什么大模型写公文极溜、一碰排产就塌，以及为什么多品种共用资源的供应链计划引擎本身就是最复杂的 AI 之一。", "工程师与AI": "12 阶结构 × 大模型理解/建构边界 × 其他 AI 单科边界全景对账表，配底部 5 条单次运行首尾咬合的跨结构贯通链。", "学者与跨界": "将拓扑连接、非线性控制、多尺度分形、相变吸收壁与机制设计收进同一张工程实操坐标系。"}, "files": [{"label": "12 阶基础结构 × 大模型第 7 阶断层全景对表", "type": "交互表", "url": "../atlas/#structures"}, {"label": "十二类主流 AI 与形式化工具边界总表", "type": "交互表", "url": "../atlas/#tools"}]}, {"id": "N09", "title": "四道工程可计算门槛与粗粒化边界", "tier": "三、闭环可计算与界内最优", "x": 690, "y": 290, "bone": "复杂系统真落地“可计算”必须同时跨过四关：图灵规则确定有限步、库克-卡普现实分钟级时间窗算完、沃尔弗拉姆微观执行不可抄近道（宏观大盘可粗粒化估算，微观哪单卡哪料只能逐步实算守恒）、钱学森落回现场接反馈闭环。", "stats": ["中大型企业仅几千至几万笔有效需求 × 多层 BOM × 几十天跨度，展开后即达几十万至数百万离散耦合状态节点。", "工业级实测基线：普通单机笔记本/工作站（零 GPU），50 万需求 × 20 层 BOM × 200 万节点不到 5 分钟跑完核心计算与落盘。"], "decompress": {"大众": "天气预报看下周大概冷暖可以粗估（粗粒化），但火车调度哪趟车几点过哪个道岔差一秒就撞车，没法抄近道只能一步步算准。", "老板高管": "算一万年才出结果等于没算；只画趋势图下发不了车间工单也等于没算。几分钟内算出能直接发下去干活的齐套指令才叫可计算。", "工程师与AI": "明确区分图灵可计算性、NP 时间窗复杂性、微观计算不可约性与控制论可观测可控闭环四个互补工程维度。", "学者与跨界": "接续图灵(1936)、Cook-Karp(1971)、Wolfram(1985 PRL) 与钱学森(1990 OCGS) 四块基石的工程可计算框架。"}, "files": [{"label": "50 万需求 × 20 层 BOM × 220 万节点极限实测 (V14)", "type": "视频+沙盘", "url": "../videos/#v14"}, {"label": "C++17 八套件开源压测微内核与 Python 15 项对账", "type": "GitHub", "url": "https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark"}]}, {"id": "N10", "title": "三态分离显式守恒底座", "tier": "三、闭环可计算与界内最优", "x": 690, "y": 490, "bone": "把搅成一锅粥的数据严格拆成三层：静态规则与拓扑层（CDM 管规则边界）、实时客观家底层（ODM 如实反映此刻现货与在途）、动态推演决策层（DDM 随便重推演不污染真底账）。", "stats": ["第 1 层透明业务底座共 260 张物理表（含 234 张 ODM/CDM/DDM 规范业务表 + 26 张运行时表），与底层 C++20 内存核保持 |CPP - SQL| = 0 双层严格等价。"], "decompress": {"大众": "医院排手术：哪种手术配什么设备是固定规则（静），今晚空着 3 张重症床是此刻家底（实），明天 12 台排班表是推演方案（动）。半夜来急诊只改家底重推排班，绝不改乱手术规则。", "老板高管": "彻底终结“计划员导出 Excel 手改数字把 ERP 底账搞乱、月底对不上账”的顽疾，实现数据模型与业务算法即业务本体。", "工程师与AI": "Codd 关系规范 + Kalman 可观测性落地：ODM/CDM/DDM 物理隔离，支持零脏写沙盘重演与逐笔血缘审计。", "学者与跨界": "解决复杂巨系统内部状态可观测性（Observability）的形式化数据结构基础。"}, "files": [{"label": "《One Plan（IPC）企业级白皮书（公开版 PDF）》", "type": "PDF", "url": "../docs/One_Plan_IPC_企业级白皮书_公开版.pdf"}, {"label": "《十行数据早会验真试金题》网页互动算表", "type": "在线算表", "url": "../videos/#quiz"}]}, {"id": "N11", "title": "非补偿偏序与简单算子组合拳", "tier": "三、闭环可计算与界内最优", "x": 690, "y": 680, "bone": "拆到底全是十来分钟能看懂的有限简单原子算子（净算扣减、齐套水位、替代组、工时扣除、倒推交期）；核心壁垒是按“安全合规硬底线→齐套与排他守恒→严格先后破平”非补偿偏序，排成不死锁、不漏账的串并行+条件分支组合拳（统御计算）。", "stats": ["类比老医生看 500 个病人：底层药理与原子算子有限，数十步串并行与条件分支组合即可涌现应对海量现场状态的多样性（Ashby 必要多样性）。", "历史源流实证：连续 18 年日常计划 >95% 人在环外自动闭环，并在独立核算外部基地 1.5 年完成跨组织复现。"], "decompress": {"大众": "加减乘除人人都会，但把几十步加减乘除和条件判断排成一套几十万人同时买票绝不卖重座、绝不卡死的铁道出票逻辑，难在组合顺序。", "老板高管": "放弃“用一个黑盒总分公式求全局最优”的幻想，改成分步透明算清：不把紧俏料错锁给缺件单，算完直接下发工单和采购指令，人站到环外管异常。", "工程师与AI": "非补偿字典序偏序（前层不通后层归零）+ 广延物料拉动与过时作废产能有界单调无损置换（SWAP），确定性唯一可行均衡轨线。", "学者与跨界": "改写问题定义绕开单标量 NP 死胡同，确立“统御计算（Deterministic Orchestration Computing）”新品类。"}, "files": [{"label": "浏览器免安装：IPC 十三大交互验证沙盘", "type": "交互沙盘", "url": "../demo/"}, {"label": "工具箱单打独斗 vs 人建结构组合链对照板", "type": "PNG", "url": "../images/atlas_human_structure_ai_fill.png"}]}, {"id": "N12", "title": "可定位因果残差闭环（第5定律）", "tier": "三、闭环可计算与界内最优", "x": 1000, "y": 290, "bone": "预期与现实相减得出的缺口（残差）不能只报笼统平均数，必须顺着显式拓扑图精准定位到具体哪笔前置延误、哪颗共享短板料或哪条规则失灵；界内能调的局部微调，算不出可行解就诚实亮红灯报警，绝不编假数掩盖。", "stats": ["Friston (2010) 预测编码原理：智能系统只靠未被预测抵消的残差驱动动作纠偏与模型更新；平均数月报会掩盖 90% 的时空结构性真短缺。"], "decompress": {"大众": "汽车仪表盘不能只亮一个“车不太好”，必须精准报出“右后轮胎压低于 1.8”或“刹车油见底请立即停车”。", "老板高管": "真短缺从来不是空泛的“总量不够”，它一定带着明确的时间、地点和单据坐标；把九成假瓶颈解开后，只把一成真缺口递到领导桌上决策。", "工程师与AI": "残差反向血缘追踪（Causal Residual Attribution）：区分参数扰动（界内重排）与约束不可满足（UNSAT 越界报警触发人工改界）。", "学者与跨界": "卡尔曼滤波残差思想与波普尔“反常驱动科学革命”在离散运营图谱上的统一实现。"}, "files": [{"label": "第五定律《因果残差定律》（SSRN 7751598）", "type": "PDF", "url": "../docs/因果残差定律：携带因果血缘的残差回溯与元层规则重构切换原理.pdf"}, {"label": "连受 3 次突发冲击的全厂一体化联动 (V13)", "type": "视频+沙盘", "url": "../videos/#v13"}]}, {"id": "N13", "title": "五维心智与良知制动改界（第6定律）", "tier": "四、治理立宪与碳硅协同", "x": 1000, "y": 90, "bone": "旧规则被套利击穿或环境巨变时，唯有活人跑通“残差敏感→良知一票否决→带前提经验排雷→非语言空间重搭→二阶元认知重划边界”五棒串联（木桶极小值决定上限，缺良知刹车则算力越高破坏越大），完成从 Π_k 到 Π_{k+1} 的立宪改界。", "stats": ["Rooke & Torbert (2005, HBR) 4,310 名管理者实证：68% 停留在既定框内干活的专家型(38%)与成就者型(30%)，能审视规则反身性并重构边界的战略家型(4%)与炼金术士型(1%)合计仅 5%。", "Damasio (1994) 临床实证：腹内侧前额叶痛感/情绪接入受损者，智商正常却丧失现实取舍能力。"], "decompress": {"大众": "高智商却没底线的骗子比笨贼危害大一万倍；机器不会心疼也不会坐牢，关键路口踩刹车、改规则、担后果只能靠有良知的活人。", "老板高管": "科室故意把普通手术全报成“急诊”抢床位时，再调排班算法也没用，必须院长出面把科室私床重划为全院公共池并改考核规则。", "工程师与AI": "用 Agent 监控 Agent 只会掉进“谁来管监控者”的无限循环；紧支撑硬势垒截断局部套利，二阶改界权必须留在计算程序之外由责任人签字。", "学者与跨界": "把老子之“明”、孟子良知、亚里士多德实践智慧（Phronesis）与现代前额叶神经科学统一形式化为串联非补偿瓶颈模型。"}, "files": [{"label": "第六定律《良知制动定律》（SSRN 7754781）", "type": "PDF", "url": "../docs/良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅双层正交共生原理.pdf"}, {"label": "Lean 4 强量纲类型 167 定理与 Z3 五闸机器核验", "type": "Lean4+Z3", "url": "https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification"}]}, {"id": "N14", "title": "单脑融合与冷看结构暖放活人", "tier": "四、治理立宪与碳硅协同", "x": 1000, "y": 490, "bone": "强耦合的东西只能先在一个具备融合能力的脑子里打通成自洽整体，其他人才能在这副骨架上协同协奏（多脑碰撞只用来照盲区，按部门分头设计必成“分尸”）。落地时先冷看结构划清权责，再暖放活人护住团队体面并实现激励相容。", "stats": ["Brooks (1975)《人月神话》软件工程铁律：复杂系统的概念完整性必须出自单一总架构师或极小同频内核，按科层切分导致沟通成本按 N(N-1)/2 平方级爆炸。"], "decompress": {"大众": "一部好电影开拍前可以大家提意见，但总导演脑子里必须装下整部戏的完整结构；五个导演一人拍二十分钟拼起来必成烂片。", "老板高管": "业务画流程、IT 写代码、顾问讲概念四拨人各干各的叫“分尸”；实行钱学森“两总制”（一把手任行政总指挥护航组织利益，总设计师单脑统御全局结构），把历史乱账归因于 1960 年代无算力假设过期，让自家团队立功。", "工程师与AI": "破除康威定律负向制约：先由融合架构师打通业务、数据模型与算子骨架，再切出清晰接口供多人与大模型并行开发。", "学者与跨界": "钱学森总体设计部与“两总制”在现代企业强耦合治理中的核心组织原则。"}, "files": [{"label": "《开放复杂巨系统的生成、存续与进化（OCGS 同构）》", "type": "PDF", "url": "../docs/开放复杂巨系统的生成、存续与进化 —— 基于 Non-IID 第一性原理的推论推演与 OCGS 同构证明.pdf"}, {"label": "企业复杂系统 13 类全景与产学研开放接口表", "type": "交互表", "url": "../atlas/#enterprise"}]}, {"id": "N15", "title": "人建结构×AI两段填空×三足统战", "tier": "四、治理立宪与碳硅协同", "x": 1000, "y": 680, "bone": "企业数智化三足鼎立各司其职：ERP 守业财合规底账 + 确定性统御计算核管事前强耦合资源排产 + 大语言模型做开放语义与代码辅助。用大模型帮人打造系统（设计期写代码、造极端测试集提速数倍）并在运行期护栏外做语义填空，绝不拿它当运行期算账算力。", "stats": ["翁家翌 (2026) 代码 vs 神经网络实验佐证：围棋上纯 LLM 对局胜率仅 19%，而让 LLM 编写 2,000 行 C++ 显式代码执行胜率跃升至 75%（且强耦合企业无封闭死裁判，前期底层结构仍须由活人先定好）。"], "decompress": {"大众": "修高铁大桥：总工程师先算准力学图纸（人建结构），请挖掘机和焊机加速施工（AI 设计期填空），通车后靠钢轨硬护栏跑车，绝不让聊天机器人凭感觉扳道岔。", "老板高管": "不推翻现有 ERP（保护 95% 存量投资，仅关停孤立 MRP），不跟风买昂贵显卡堆大模型排产（纯 CPU 即可跑通），还能顺理成章接住企业 AI 辅助建模预算。", "工程师与AI": "明确神经符号融合在强耦合区的真实分界：确定性右侧不能只做被动冲突校验器（Verifier），必须直接充当无冲突统御计算核（Resolver），再将结果与残差回喂大模型与经验库。", "学者与跨界": "碳硅双层正交耦合架构：碳基守外层划界与立宪（Φ），硅基分担确定性实算与概率语义映射。"}, "files": [{"label": "工业级 AI 原生一阶四层透视决策舱实机演示 (V15)", "type": "实机视频", "url": "../videos/#v15"}, {"label": "工业级 AI 原生二阶一句话动态拼表沙盘演示 (V16)", "type": "实机视频", "url": "../videos/#v16"}, {"label": "引入 AI 权限隔离与防幻觉改账风控演示 (V12)", "type": "实机视频", "url": "../videos/#v12"}]}, {"id": "N16", "title": "真同构×人群最大概率体验解压律", "tier": "四、治理立宪与碳硅协同", "x": 1310, "y": 290, "bone": "对外扩散就是把高倍拓扑压缩包逆向解压：第一步严卡 100% 真同构（绝不降阶乱打比方），第二步按统计分布挑出目标人群亲历概率最高（80%–95%）的动作体验套上去讲；若高阶耦合在日常亲历概率接近 0，直接用三行小账或 3D 交互动图当场现造体验。", "stats": ["公域传播实证：钛媒体专栏 23 篇白描真账长文累计阅读破 531 万，证实高维结构经真账与高频同构体验解压后具备极强跨圈穿透力。"], "decompress": {"大众": "讲明白一件事不用掉书袋：对方干过什么，就拿他最熟、底层骨头又完全一样的那件事点一下，五秒就通。", "老板高管": "给总裁汇报不讲算法名词，只摆两页 A5 决策内参或 6 页两本代价失血账，拿他自己的库存跌价和月底翘尾真账当场体验。", "工程师与AI": "生成式压缩（记生成程序）的逆过程：以受众先验经验分布 P(Experience | Audience) 最大化为目标函数检索同构映射基。", "学者与跨界": "直接调度 跨学科同构对照库（systems-cross-domain-map）（60 条规律 × 9 大传统 × 454+ 条核验原典与避坑红榜），实现跨学科零失真翻译。"}, "files": [{"label": "455 条哲学·宗教·科学 × 系统科学同构对照库", "type": "交互站", "url": "https://gritmeng.github.io/systems-cross-domain-map/"}, {"label": "四大免安装 3D 与机理交互体验馆", "type": "3D体验馆", "url": "../3d/"}]}], "edges": [{"id": "E01", "from": "N01", "to": "N04", "kind": "推出", "confidence": "solid_causal", "label": "4±1受限必先划界"}, {"id": "E02", "from": "N01", "to": "N07", "kind": "推出", "confidence": "solid_causal", "label": "窄视野分科必对消"}, {"id": "E03", "from": "N02", "to": "N03", "kind": "推出", "confidence": "solid_causal", "label": "体验验真分层挂签"}, {"id": "E04", "from": "N02", "to": "N16", "kind": "推出", "confidence": "solid_causal", "label": "逆向唤醒同构体验"}, {"id": "E05", "from": "N03", "to": "N04", "kind": "组合", "confidence": "solid_causal", "label": "实线保界内自洽"}, {"id": "E06", "from": "N04", "to": "N05", "kind": "推出", "confidence": "solid_causal", "label": "界内锁定五维基底"}, {"id": "E07", "from": "N05", "to": "N06", "kind": "推出", "confidence": "solid_causal", "label": "共享节点导出强耦合"}, {"id": "E08", "from": "N06", "to": "N07", "kind": "推出", "confidence": "solid_causal", "label": "强耦合切碎即内耗"}, {"id": "E09", "from": "N06", "to": "N08", "kind": "同构", "confidence": "solid_causal", "label": "7-12阶强耦合核心"}, {"id": "E10", "from": "N04", "to": "N09", "kind": "推出", "confidence": "solid_causal", "label": "正交剪枝进时间窗"}, {"id": "E11", "from": "N05", "to": "N10", "kind": "推出", "confidence": "solid_causal", "label": "五维落地三态分离"}, {"id": "E12", "from": "N06", "to": "N11", "kind": "划界", "confidence": "solid_causal", "label": "否决单标量改偏序组合"}, {"id": "E13", "from": "N09", "to": "N11", "kind": "组合", "confidence": "solid_causal", "label": "四门槛锁算子骨架"}, {"id": "E14", "from": "N10", "to": "N11", "kind": "组合", "confidence": "solid_causal", "label": "双层等价零误差"}, {"id": "E15", "from": "N10", "to": "N12", "kind": "推出", "confidence": "solid_causal", "label": "显式图定位真残差"}, {"id": "E16", "from": "N11", "to": "N12", "kind": "推出", "confidence": "solid_causal", "label": "越界诚实报缺口"}, {"id": "E17", "from": "N12", "to": "N13", "kind": "推出", "confidence": "solid_causal", "label": "界内无解触发改界"}, {"id": "E18", "from": "N07", "to": "N14", "kind": "推出", "confidence": "solid_causal", "label": "防分尸必单脑融合"}, {"id": "E19", "from": "N13", "to": "N14", "kind": "组合", "confidence": "solid_causal", "label": "冷看结构暖放活人"}, {"id": "E20", "from": "N08", "to": "N15", "kind": "划界", "confidence": "solid_causal", "label": "第7阶断层定人机分工"}, {"id": "E21", "from": "N11", "to": "N15", "kind": "组合", "confidence": "solid_causal", "label": "人建骨架AI两段填空"}, {"id": "E23", "from": "N03", "to": "N16", "kind": "推出", "confidence": "dashed_prob", "label": "[悬而未决] 统计聚焦人群最高频体验分布"}, {"id": "E24P", "from": "N09", "to": "N12", "kind": "划界", "confidence": "dashed_prob", "label": "[悬而未决] 跨行业宏观粗粒化与微观血缘临界水位统计标定"}, {"id": "E25P", "from": "N01", "to": "N13", "kind": "同构", "confidence": "dotted_analogy", "label": "[高风险类比] 睡眠突触修剪类比慢思考沉入系统1本能（待电生理标定）"}], "incubation_pool": [{"id": "OPEN-01", "source": "跨尺度粗粒化跳变阈值的确定性判据（产学研开放课题）", "isomorphic_part": "单厂与多仓网络在时间、空间、信息三粒度上的资源排他守恒与五维状态基底严格同构。", "heteromorphic_part": "跨组织仓网在何种库存/运力水位比率下发生宏观粗粒化失效相变，如何建立事前确定性判据？", "line_state": "dashed_prob", "next_action": "基于多级分销与干线补货公开算例开展参数相图测绘，验证通过后升格为实线定理。"}, {"id": "OPEN-02", "source": "外层 Agent 经验资产演化 × 内层确定性统御计算核标准接口", "isomorphic_part": "外层概率语义理解/技能记忆与内层零容错守恒计算核实行读写物理隔离，架构完全自洽。", "heteromorphic_part": "当外层 AI 根据历史残差提议新增业务规则候选时，如何自动完成全局守恒与防套利沙盘预检？", "line_state": "dashed_prob", "next_action": "依托沙箱只读核验护栏开展多轮突变对抗压测，确保必须经担责活人签字方可升入静态规则层。"}, {"id": "OPEN-03", "source": "五维心智非补偿行为压力风洞的大样本常模标定", "isomorphic_part": "串联木桶极小值瓶颈定理（J_max = min c_i）与带前提域死路剪枝已在形式化内核中证毕。", "heteromorphic_part": "跨行业领军架构师与管理者的五项行为压力探针大样本分位数分布尚待高校联合实测标定。", "line_state": "dotted_analogy", "next_action": "欢迎高校认知神经科学、心理学与复杂系统团队基于公开实验规约开展联合预注册实证。"}]};
+let selectedOsId = "OS-1";
+let selectedNodeId = "N06";
+let selectedAudience = "老板高管";
+let topoFilter = "all";
+
+document.getElementById("mottoText").textContent = DATA.meta.motto;
+
+function switchTab(tab) {
+  ["topo","os","inc"].forEach(k => {
+    document.getElementById("btn-" + k).classList.toggle("active", k === tab);
+    document.getElementById("view-" + k).classList.toggle("active", k === tab);
+  });
+  history.replaceState(null, "", "#" + tab);
+}
+
+function wrapNodeTitle(t) {
+  if (t.length <= 13) return [t];
+  const p = t.indexOf("（");
+  if (p >= 7 && t.length - p <= 11) return [t.slice(0, p), t.slice(p)];
+  let cut = 12;
+  while (cut < t.length && "）)】》>".includes(t[cut])) cut++;
+  return [t.slice(0, cut), t.slice(cut)];
+}
+
+function setTopoFilter(flt, btn) {
+  topoFilter = flt;
+  document.querySelectorAll(".flt-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTopoSvg();
+}
+
+function selectNode(nid) {
+  selectedNodeId = nid;
+  history.replaceState(null, "", "#" + nid);
+  renderTopoSvg();
+}
+
+function renderTopoSvg() {
+  const svg = document.getElementById("topoSvg");
+  const visibleNodes = DATA.nodes;
+  let edges = DATA.edges.slice();
+  if (topoFilter === "solid") edges = edges.filter(e => e.confidence === "solid_causal");
+  if (topoFilter === "pending") edges = edges.filter(e => e.confidence !== "solid_causal");
+
+  const connectedEdges = new Set();
+  const neighborNodes = new Set([selectedNodeId]);
+  edges.forEach(e => {
+    if (e.from === selectedNodeId || e.to === selectedNodeId) {
+      connectedEdges.add(e.id); neighborNodes.add(e.from); neighborNodes.add(e.to);
+    }
+  });
+
+  const NW = 232, NH = 108;
+  const nodeById = {}; visibleNodes.forEach(n => nodeById[n.id] = n);
+  const bands = [
+    { title: "一、认知与划界底座", x: 52, w: 288, bg: "#EEF4FA", bd: "#C5D7EA", col: "#0E3A63" },
+    { title: "二、Non-IID 强耦合诊断", x: 356, w: 288, bg: "#FDF4EE", bd: "#EBD0BC", col: "#8A3B12" },
+    { title: "三、闭环可计算与界内最优", x: 664, w: 288, bg: "#EDF8F5", bd: "#BFE3DA", col: "#146C60" },
+    { title: "四、治理立宪与同构解压", x: 972, w: 564, bg: "#F5F2FA", bd: "#D8CCE8", col: "#4C2868" }
+  ];
+
+  let s = `<defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#146C60"/></marker>
+    <marker id="arr-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B86B11"/></marker>
+    <marker id="arr-dot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B82E28"/></marker>
+  </defs>`;
+
+  bands.forEach(b => {
+    s += `<rect x="${b.x}" y="18" width="${b.w}" height="786" rx="12" fill="${b.bg}" stroke="${b.bd}" stroke-width="1.5"/>
+          <text x="${b.x + 16}" y="48" font-size="14" font-weight="700" fill="${b.col}">${b.title}</text>`;
+  });
+
+  const pills = [];
+  function evalBezier(x1, y1, cx1, cy1, cx2, cy2, x2, y2, t) {
+    const u = 1 - t;
+    return {
+      x: u*u*u*x1 + 3*u*u*t*cx1 + 3*u*t*t*cx2 + t*t*t*x2,
+      y: u*u*u*y1 + 3*u*u*t*cy1 + 3*u*t*t*cy2 + t*t*t*y2
+    };
+  }
+  function boxOverlaps(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+    return ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1;
+  }
+  function placeCleanPill(x1, y1, cx1, cy1, cx2, cy2, x2, y2, text, stroke) {
+    const pw = Math.max(78, text.length * 11.6 + 14);
+    const tCands = [0.50, 0.36, 0.64, 0.27, 0.73, 0.43, 0.57, 0.20, 0.80];
+    const dyCands = [0, -14, 14, -24, 24];
+    let best = null, bestPenalty = 1e9;
+    for (const t of tCands) {
+      const pt = evalBezier(x1, y1, cx1, cy1, cx2, cy2, x2, y2, t);
+      for (const dy of dyCands) {
+        const mx = Math.max(pw/2 + 8, Math.min(1552 - pw/2, pt.x));
+        const my = pt.y + dy;
+        const px1 = mx - pw/2 - 4, py1 = my - 15, px2 = mx + pw/2 + 4, py2 = my + 8;
+        let pen = Math.abs(t - 0.5) * 12 + Math.abs(dy) * 0.4;
+        for (const n of visibleNodes) {
+          if (boxOverlaps(px1, py1, px2, py2, n.x - 3, n.y - 3, n.x + NW + 3, n.y + NH + 3)) pen += 5000;
+        }
+        for (const p of pills) {
+          if (boxOverlaps(px1, py1, px2, py2, p.mx - p.pw/2 - 4, p.my - 15, p.mx + p.pw/2 + 4, p.my + 8)) pen += 2500;
+        }
+        if (pen < bestPenalty) {
+          bestPenalty = pen;
+          best = { mx, my, pw, text, stroke };
+          if (pen < 5) return best;
+        }
+      }
+    }
+    return best;
+  }
+
+  edges.forEach((e) => {
+    const a = nodeById[e.from], b = nodeById[e.to];
+    if (!a || !b) return;
+    let x1, y1, x2, y2;
+    if (b.x > a.x + 60) { x1 = a.x + NW; y1 = a.y + NH/2; x2 = b.x; y2 = b.y + NH/2; }
+    else if (b.x < a.x - 60) { x1 = a.x; y1 = a.y + NH/2; x2 = b.x + NW; y2 = b.y + NH/2; }
+    else if (b.y >= a.y) { x1 = a.x + NW/2; y1 = a.y + NH; x2 = b.x + NW/2; y2 = b.y; }
+    else { x1 = a.x + NW/2; y1 = a.y; x2 = b.x + NW/2; y2 = b.y + NH; }
+
+    const isHi = connectedEdges.has(e.id);
+    const dim = topoFilter === "all" && !isHi;
+    let stroke = "#146C60", dash = "", mk = "url(#arr-solid)", sw = isHi ? 2.8 : 1.7;
+    if (e.confidence === "dashed_prob") { stroke = "#B86B11"; dash = "7,5"; mk = "url(#arr-dash)"; sw = isHi ? 3.0 : 2.1; }
+    else if (e.confidence === "dotted_analogy") { stroke = "#B82E28"; dash = "2.5,5"; mk = "url(#arr-dot)"; sw = isHi ? 3.0 : 2.2; }
+    const isCurve = Math.abs(x2 - x1) > 40;
+    const dx = Math.abs(x2 - x1) * 0.42;
+    const cx1 = isCurve ? (x2 >= x1 ? x1 + dx : x1 - dx) : x1;
+    const cx2 = isCurve ? (x2 >= x1 ? x2 - dx : x2 + dx) : x2;
+    const d = isCurve ? `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}` : `M ${x1} ${y1} L ${x2} ${y2}`;
+    s += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}" opacity="${dim ? 0.24 : 0.96}" marker-end="${mk}"/>`;
+    if (isHi || topoFilter === "pending") {
+      pills.push(placeCleanPill(x1, y1, cx1, y1, cx2, y2, x2, y2, `${e.kind}·${e.label}`, stroke));
+    }
+  });
+
+  visibleNodes.forEach(n => {
+    const isSel = n.id === selectedNodeId;
+    const op = (topoFilter === "all" && !neighborNodes.has(n.id)) ? 0.48 : 1.0;
+    const lines = wrapNodeTitle(n.title);
+    s += `<g transform="translate(${n.x},${n.y})" opacity="${op}" style="cursor:pointer;" onclick="selectNode('${n.id}')">
+      <rect x="0" y="0" width="${NW}" height="${NH}" rx="9" fill="#FFFFFF" stroke="${isSel ? '#0E3A63' : '#94A3B8'}" stroke-width="${isSel ? 3.2 : 1.6}"/>
+      <rect x="10" y="10" width="44" height="20" rx="4" fill="#0E3A63"/>
+      <text x="32" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">${n.id}</text>
+      <rect x="${NW - 64}" y="10" width="54" height="20" rx="4" fill="#E6F4F1"/>
+      <text x="${NW - 37}" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5E54">${n.files.length} 入口</text>
+      <text x="12" y="52" font-size="13.2" font-weight="700" fill="#1A222C">${lines[0]}</text>
+      ${lines[1] ? `<text x="12" y="71" font-size="13.2" font-weight="700" fill="#1A222C">${lines[1]}</text>` : ""}
+      <text x="12" y="94" font-size="11.5" fill="#64748B">点击展开四人群解压与直达入口 →</text>
+    </g>`;
+  });
+
+  pills.forEach(lb => {
+    const pw = lb.pw || Math.max(78, lb.text.length * 11.6 + 14);
+    s += `<g pointer-events="none">
+      <rect x="${lb.mx - pw/2}" y="${lb.my - 13}" width="${pw}" height="19" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="${lb.stroke}" stroke-width="1"/>
+      <text x="${lb.mx}" y="${lb.my}" text-anchor="middle" font-size="11" font-weight="700" fill="${lb.stroke}">${lb.text}</text>
+    </g>`;
+  });
+
+  svg.innerHTML = s;
+  renderTopoDrawer();
+}
+
+function renderTopoDrawer() {
+  const n = DATA.nodes.find(x => x.id === selectedNodeId) || DATA.nodes[0];
+  const nodeMap = {}; DATA.nodes.forEach(x => nodeMap[x.id] = x);
+  const auds = ["大众", "老板高管", "工程师与AI", "学者与跨界"];
+  const filesHtml = n.files.map(f => `<a class="file-link" href="${f.url}" ${f.url.startsWith('http') || f.url.endsWith('.pdf') ? 'target="_blank" rel="noopener"' : ''}>
+    <span>${f.label}</span><span class="badge-type">${f.type}</span>
+  </a>`).join("");
+
+  const fmtE = (e, dir) => {
+    const o = nodeMap[dir === "out" ? e.to : e.from];
+    if (!o) return "";
+    const b = e.confidence === "solid_causal" ? `<span style="color:#146C60;font-weight:700;">[实线]</span>` : (e.confidence === "dashed_prob" ? `<span style="color:#B86B11;font-weight:700;">[黄虚线]</span>` : `<span style="color:#B82E28;font-weight:700;">[红点线]</span>`);
+    return `<li style="cursor:pointer;" onclick="selectNode('${o.id}')">${b} ${dir==='out'?'→ 推出':'← 承接'} <b>${o.id} ${o.title}</b>（${e.label}）</li>`;
+  };
+  const wave = [...DATA.edges.filter(e => e.to===n.id).map(e => fmtE(e,"in")), ...DATA.edges.filter(e => e.from===n.id).map(e => fmtE(e,"out"))].join("");
+
+  document.getElementById("topoDrawer").innerHTML = `
+    <div class="drawer-tier">${n.id} · ${n.tier}</div>
+    <h2>${n.title}</h2>
+    <div class="slot-box"><div class="slot-title">第 1 格｜骨头（拓扑压缩内核）</div><div class="slot-body">${n.bone}</div></div>
+    <div class="slot-box"><div class="slot-title">第 2 格｜数字（统计分布与实测铁证）</div><div class="slot-body"><ul>${n.stats.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>
+    <div class="slot-box" style="background:#F2FBF9;border-color:#BFE3DA;">
+      <div class="slot-title" style="color:#0F5E54;">第 3 格｜按受众一键同构解压 + 在线交互直达</div>
+      <div class="aud-tabs">${auds.map(a=>`<button class="aud-btn ${a===selectedAudience?'active':''}" onclick="selectedAudience='${a}';renderTopoDrawer();">${a}</button>`).join("")}</div>
+      <div class="slot-body" style="font-weight:600;color:#163A35;">${n.decompress[selectedAudience]}</div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #BFE3DA;">
+        <div style="font-size:12px;font-weight:700;color:#0F5E54;margin-bottom:4px;">点开本站交互沙盘 / 对照表 / 论文：</div>
+        ${filesHtml}
+      </div>
+    </div>
+    <div class="slot-box"><div class="slot-title">上下游因果链（点击节点名跳转）</div><div class="slot-body"><ul>${wave}</ul></div></div>
+  `;
+}
+
+function renderOsView() {
+  document.getElementById("osGrid").innerHTML = DATA.cognitive_os_modules.map(m => `
+    <div class="os-card" style="border-color:${m.id===selectedOsId?m.col:'#D5DEE8'};background:${m.id===selectedOsId?m.bg:'#FFF'};" onclick="selectedOsId='${m.id}';renderOsView();">
+      <div>
+        <span class="os-badge" style="background:${m.col};">模块 ${m.step}</span>
+        <h3>${m.title}</h3>
+        <div class="os-sub">${m.subtitle}</div>
+        <div class="os-core">${m.core}</div>
+      </div>
+      <div class="os-q">系统 1 秒问：${m.sys1_question}</div>
+    </div>
+  `).join("");
+  const cur = DATA.cognitive_os_modules.find(x => x.id === selectedOsId) || DATA.cognitive_os_modules[0];
+  document.getElementById("osDrawer").innerHTML = `
+    <div class="drawer-tier" style="color:${cur.col};">模块 ${cur.step} · 系统 1 内化详单</div>
+    <h2>${cur.title}</h2>
+    <div class="slot-box"><div class="slot-title">核心运转机制</div><div class="slot-body">${cur.core}</div></div>
+    <div class="slot-box" style="background:#FFFDF7;border-color:#E6D7B8;"><div class="slot-title" style="color:#8A4B08;">3 秒肌肉反射自检问句</div><div class="slot-body" style="font-weight:600;">“${cur.sys1_question}”</div></div>
+    <div class="slot-box"><div class="slot-title">真实例子锚点</div><div class="slot-body">${cur.example}</div></div>
+  `;
+}
+
+function renderInc() {
+  document.getElementById("incList").innerHTML = DATA.incubation_pool.map(it => `
+    <div class="inc-card ${it.line_state==='dotted_analogy'?'high-risk':''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <b style="font-size:15.5px;">${it.id}｜${it.source}</b>
+        <span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;background:${it.line_state==='dotted_analogy'?'#FEE2E2':'#FEF3C7'};color:${it.line_state==='dotted_analogy'?'#991B1B':'#92400E'};">
+          ${it.line_state==='dotted_analogy'?'红点线｜高风险启发待证':'黄虚线｜统计聚焦待拆因果'}
+        </span>
+      </div>
+      <div class="inc-grid">
+        <div class="inc-subbox"><b>已验同构底座：</b><br/>${it.isomorphic_part}</div>
+        <div class="inc-subbox"><b>开放待证疑问（ΔX）：</b><br/>${it.heteromorphic_part}</div>
+      </div>
+      <div style="margin-top:9px;font-size:12.5px;color:var(--navy);font-weight:600;">下一步实证路线：${it.next_action}</div>
+    </div>
+  `).join("");
+}
+
+(function initFromHash() {
+  const h = (window.location.hash || "").replace("#", "");
+  if (h === "os" || h === "inc" || h === "topo") switchTab(h);
+  else if (/^N\d\d$/.test(h)) { selectedNodeId = h; }
+  renderTopoSvg(); renderOsView(); renderInc();
+})();
+</script>
+</body>
+</html>

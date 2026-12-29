@@ -1,6 +1,6 @@
 /-
   Law5_CausalResidual.lean
-  Foundational Monograph Root (SSRN 7751598): 因果残差定律：携带因果血缘的残差对偶回溯与元层规则重构判决原理
+  Foundational Monograph SSOT: formal-verification/
 
   Machine-checked proofs of:
   1. Theorem 1(i) (`scalar_error_non_invertible_100_servers`):
@@ -8,13 +8,17 @@
      surplus `+100` are identical across Regime I (`delta_1`, transient setup slip,
      `Omega_feasible != ∅`) and Regime II (`delta_2`, VIP static lock vs Friday bracket,
      `Omega_feasible = ∅`), proving no scalar-only classifier can separate the two regimes.
-  2. Theorem 1(ii) (`dual_regime_complete_and_exclusive` & `retrograde_hops_le_depth_K`):
+  2. Theorem 1(ii) (`dual_regime_complete_and_exclusive`, `acyclic_dag_terminates_within_rank`,
+     & `cyclic_pointer_never_terminates`):
      Lineage-bearing causal residual `DeltaX_residual = X_real ⊖ (X ⊕ DeltaX_causal)`
-     yields an exact mutually exclusive, collectively exhaustive binary partition in
-     `<= K` retrograde blocking-pointer hops along a depth-`K` DAG.
-  3. Eq (3) (`second_order_relocation_iff_hard_satisfiable`):
-     2nd-order constitutional relocation `Phi` (`ValidRelocation` preserving `cHard`)
-     restores non-empty feasibility IF AND ONLY IF `cHard` itself is satisfiable (`C_hard != ∅`).
+     yields an exact mutually exclusive, collectively exhaustive binary partition; on any
+     strictly rank-decreasing DAG (`rank p < rank u`), retrograde pointer chasing provably
+     terminates at a causal root (`blockingPtr root = none`) in `<= rank u` hops (independent
+     of fuel), whereas a cyclic pointer graph never terminates (Gate 1 countermodel).
+  3. Eq (3) (`second_order_relocation_iff_target_compatible` & `hard_infeasible_blocks_all_relocations`):
+     2nd-order meta-level rule reconfiguration `Phi` (`ValidRelocation` preserving `cHard`)
+     installs a target policy `targetSoft` and restores feasibility IF AND ONLY IF `cHard ∩ targetSoft != ∅`;
+     if `cHard = ∅`, NO `ValidRelocation` can restore feasibility (requiring `ExpandedRelocation`).
 -/
 
 import VCPVerify.VCPCore
@@ -37,7 +41,7 @@ structure ServerEpisode where
   blockingHops     : Nat
   deriving Repr, DecidableEq
 
-/-- Lineage-free ERP / Control-Tower scalar report `(y_real - y_plan, chip_excess)`. -/
+/-- Lineage-free summary / control-tower scalar report `(y_real - y_plan, chip_excess)`. -/
 def scalarReport (ep : ServerEpisode) : Int × Int :=
   (Int.ofNat ep.realServers.qty - Int.ofNat ep.plannedServers.qty, ep.sharedChipExcess)
 
@@ -45,15 +49,15 @@ def scalarReport (ep : ServerEpisode) : Int × Int :=
 def isFeasibleRegime (ep : ServerEpisode) : Bool :=
   ep.hardFeasible && ep.softCompatible
 
-/-- Regime I twin (`delta_1`): transient 1-shift nozzle slip, shared chips unlocked (`Feasible = true`). -/
+/-- Regime I twin (`delta_1`): transient 1-shift nozzle slip, shared chips unlocked (`Feasible = true`, `3` hops). -/
 def episodeDelta1 : ServerEpisode :=
   { plannedServers := ⟨100⟩, realServers := ⟨0⟩, sharedChipExcess := 100,
-    hardFeasible := true, softCompatible := true, blockingHops := 2 }
+    hardFeasible := true, softCompatible := true, blockingHops := 3 }
 
-/-- Regime II twin (`delta_2`): VIP static rule locks 100 chips waiting for Friday bracket (`Feasible = false`). -/
+/-- Regime II twin (`delta_2`): VIP static rule locks 100 chips waiting for Friday bracket (`Feasible = false`, `7` hops). -/
 def episodeDelta2 : ServerEpisode :=
   { plannedServers := ⟨100⟩, realServers := ⟨0⟩, sharedChipExcess := 100,
-    hardFeasible := true, softCompatible := false, blockingHops := 4 }
+    hardFeasible := true, softCompatible := false, blockingHops := 7 }
 
 /--
   Theorem 1(i) Concrete Twin Proof (`by decide`, aligned 1:1 with `Appendix_A_Causal_Residual_Verification.py`
@@ -87,7 +91,7 @@ theorem no_scalar_regime_classifier_exists (cls : Int × Int → Bool) :
 def RegimeWorldDeviated (omegaNonempty : Bool) (resNorm theta : Int) : Prop :=
   omegaNonempty = true ∧ resNorm ≤ theta
 
-/-- State 2 ("Model Broken" -> 2nd-Order Constitutional Revision `Phi`): infeasible OR residual > threshold. -/
+/-- State 2 ("Model Broken" -> 2nd-Order Meta-Level Rule Reconfiguration `Phi`): infeasible OR residual > threshold. -/
 def RegimeModelBroken (omegaNonempty : Bool) (resNorm theta : Int) : Prop :=
   omegaNonempty = false ∨ resNorm > theta
 
@@ -121,59 +125,116 @@ theorem drop_infeasible_trigger_countermodel :
   decide
 
 -- ============================================================================
--- 3. O(K) Retrograde Blocking-Pointer Chain Hop Bound Along Depth-K DAG
+-- 3. O(K) Well-Founded Rank-Decreasing DAG Traversal & Cyclic Countermodel
 -- ============================================================================
 
-/-- Fuel-bounded retrograde traversal along instantiated blocking pointer `blockingPtr`. -/
-def retrogradeHops (blockingPtr : Nat → Option Nat) : Nat → Nat → Nat
-  | 0,     _ => 0
+/-- Retrograde traversal returning `(hopsTaken, terminalNode)` given step budget `k`. -/
+def retrogradeTrace (blockingPtr : Nat → Option Nat) : Nat → Nat → Nat × Nat
+  | 0,     u => (0, u)
   | k + 1, u =>
     match blockingPtr u with
-    | none   => 0
-    | some p => 1 + retrogradeHops blockingPtr k p
+    | none   => (0, u)
+    | some p =>
+      let res := retrogradeTrace blockingPtr k p
+      (1 + res.1, res.2)
 
-/-- Across any depth-`K` acyclic BOM lineage chain, retrograde localization takes at most `K` pointer hops. -/
-theorem retrograde_hops_le_depth_K (blockingPtr : Nat → Option Nat) (K u : Nat) :
-    retrogradeHops blockingPtr K u ≤ K := by
-  induction K generalizing u with
+/--
+  Genuine Well-Founded Acyclic DAG Termination & O(K) Bound:
+  Whenever `blockingPtr` strictly decreases topological `rank` (`∀ u p, blockingPtr u = some p → rank p < rank u`),
+  for ANY budget `k ≥ rank u`, `retrogradeTrace` genuinely terminates at a causal root
+  (`blockingPtr terminalNode = none`) in at most `rank u` hops — NOT merely by exhausting fuel!
+-/
+theorem acyclic_dag_terminates_within_rank
+    (blockingPtr : Nat → Option Nat) (rank : Nat → Nat)
+    (h_dag : ∀ u p, blockingPtr u = some p → rank p < rank u) :
+    ∀ (k u : Nat), rank u ≤ k →
+      (retrogradeTrace blockingPtr k u).1 ≤ rank u ∧
+      blockingPtr (retrogradeTrace blockingPtr k u).2 = none := by
+  intro k
+  induction k with
   | zero =>
-    simp [retrogradeHops]
-  | succ k ih =>
+    intro u h_le
     cases h_ptr : blockingPtr u with
     | none =>
-      simp [retrogradeHops, h_ptr]
+      simp [retrogradeTrace, h_ptr]
     | some p =>
-      simp [retrogradeHops, h_ptr]
-      have h_sub := ih p
+      have h_lt := h_dag u p h_ptr
       omega
+  | succ k ih =>
+    intro u h_le
+    cases h_ptr : blockingPtr u with
+    | none =>
+      simp [retrogradeTrace, h_ptr]
+    | some p =>
+      have h_lt := h_dag u p h_ptr
+      have h_sub := ih p (by omega)
+      simp only [retrogradeTrace, h_ptr]
+      refine ⟨by omega, h_sub.2⟩
+
+/--
+  Gate 1 Countermodel (Dropping Acyclicity Breaks Root Termination):
+  On a 2-cycle `0 <-> 1`, `retrogradeTrace` exhausts ANY finite budget `k` without ever
+  reaching a causal root (`cyclePtr terminal ≠ none`).
+-/
+def cyclePtr (u : Nat) : Option Nat :=
+  some (1 - u % 2)
+
+theorem cyclic_pointer_never_terminates (k u : Nat) :
+    (retrogradeTrace cyclePtr k u).1 = k ∧
+    cyclePtr (retrogradeTrace cyclePtr k u).2 ≠ none := by
+  induction k generalizing u with
+  | zero =>
+    simp [retrogradeTrace, cyclePtr]
+  | succ k ih =>
+    have h_sub := ih (1 - u % 2)
+    simp only [retrogradeTrace, cyclePtr]
+    exact ⟨by omega, h_sub.2⟩
 
 -- ============================================================================
--- 4. Eq (3): 2nd-Order Relocation `Phi` Restores Feasibility IFF `C_hard != ∅`
+-- 4. Eq (3): 2nd-Order Relocation `Phi` Compatibility & Hard-Physics Boundary
 -- ============================================================================
 
 /--
-  Exact IFF Characterization of 2nd-Order Relocation `Phi` (Gate 1 + Gate 3):
-  A `ValidRelocation` (`M_new.cHard = M_old.cHard`) restoring non-empty `IsFeasible M_new`
-  exists IF AND ONLY IF objective physical hard constraints `M_old.cHard` are satisfiable
-  (otherwise cross-period node/buffer expansion `N_k -> N_{k+1}` is physically required).
+  Non-Vacuous IFF Characterization of 2nd-Order Relocation `Phi`:
+  For ANY non-trivial target soft rule `targetSoft`, a `ValidRelocation` (`M_new.cHard = M_old.cHard`)
+  installing `targetSoft` and restoring non-empty feasibility exists IF AND ONLY IF
+  `M_old.cHard` is compatible with `targetSoft` (`∃ s dx, M_old.cHard s dx ∧ targetSoft s dx`).
 -/
-theorem second_order_relocation_iff_hard_satisfiable
+theorem second_order_relocation_iff_target_compatible
     {Node TopoEdge State Lineage : Type}
-    (M_old : Manifold5D Node TopoEdge State Lineage) :
-    (∃ M_new : Manifold5D Node TopoEdge State Lineage,
-      ValidRelocation M_old M_new ∧ ∃ s dx, IsFeasible M_new s dx) ↔
-    (∃ s dx, M_old.cHard s dx) := by
+    (M_old : DiscreteStateModel5D Node TopoEdge State Lineage)
+    (targetSoft : State → Lineage → Prop) :
+    (∃ M_new : DiscreteStateModel5D Node TopoEdge State Lineage,
+      ValidRelocation M_old M_new ∧
+      M_new.cSoft = targetSoft ∧
+      ∃ s dx, IsFeasible M_new s dx) ↔
+    (∃ s dx, M_old.cHard s dx ∧ targetSoft s dx) := by
   constructor
-  · rintro ⟨M_new, h_reloc, s, dx, h_hard_new, _⟩
+  · rintro ⟨M_new, h_reloc, h_soft_eq, s, dx, h_hard_new, h_soft_new⟩
     rw [h_reloc.preserves_hard_physics] at h_hard_new
-    exact ⟨s, dx, h_hard_new⟩
-  · rintro ⟨s0, dx0, h_hard0⟩
-    refine ⟨{ M_old with cSoft := fun _ _ => True }, ⟨rfl, rfl, rfl⟩, ⟨s0, dx0, h_hard0, trivial⟩⟩
+    rw [h_soft_eq] at h_soft_new
+    exact ⟨s, dx, h_hard_new, h_soft_new⟩
+  · rintro ⟨s0, dx0, h_hard0, h_soft0⟩
+    refine ⟨{ M_old with cSoft := targetSoft }, ⟨rfl, rfl, rfl⟩, rfl, ⟨s0, dx0, h_hard0, h_soft0⟩⟩
+
+/-- If immutable `cHard` itself is unsatisfiable, NO `ValidRelocation` with ANY `cSoft` can restore feasibility. -/
+theorem hard_infeasible_blocks_all_relocations
+    {Node TopoEdge State Lineage : Type}
+    (M_old M_new : DiscreteStateModel5D Node TopoEdge State Lineage)
+    (h_hard_empty : ¬ ∃ s dx, M_old.cHard s dx)
+    (h_reloc : ValidRelocation M_old M_new) :
+    ¬ ∃ s dx, IsFeasible M_new s dx := by
+  rintro ⟨s, dx, h_hard_new, _⟩
+  rw [h_reloc.preserves_hard_physics] at h_hard_new
+  exact h_hard_empty ⟨s, dx, h_hard_new⟩
 
 #print axioms scalar_error_non_invertible_100_servers
 #print axioms no_scalar_regime_classifier_exists
 #print axioms dual_regime_complete_and_exclusive
-#print axioms retrograde_hops_le_depth_K
-#print axioms second_order_relocation_iff_hard_satisfiable
+#print axioms drop_infeasible_trigger_countermodel
+#print axioms acyclic_dag_terminates_within_rank
+#print axioms cyclic_pointer_never_terminates
+#print axioms second_order_relocation_iff_target_compatible
+#print axioms hard_infeasible_blocks_all_relocations
 
 end Law5CausalResidual

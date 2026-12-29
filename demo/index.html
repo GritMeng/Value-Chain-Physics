@@ -297,8 +297,78 @@
     .st-bad { color:#B03A2E;font-weight:700; }
     .st-warn { color:#9A5B13;font-weight:700; }
   </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IPC 十三大免安装交互验证沙盘 · 亲手改数对比传统 APS 与统御计算" />
+  <meta property="og:description" content="浏览器点开即算：覆盖 200 套通用件反例、省 110 万沉没老料、副料 30% 红线、推拉防波堤、ECN 四笔账与滚动成本预测。" />
+  <meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/demo/" />
+  <meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/ipc_v01_v16_showcase_grid.png" />
 </head>
 <body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item" href="../map/">母拓扑导览</a><a class="vcp-nav-item" href="../atlas/">五大对照表</a><a class="vcp-nav-item" href="../3d/">3D 交互馆</a><a class="vcp-nav-item" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item active" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
   <div class="wrap">
     <header>
       <div class="top-rule"></div>

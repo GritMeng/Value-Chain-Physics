@@ -1,8 +1,8 @@
 /-
   ==============================================================================
-  Treatise #12 (Metascientific Constitutional Monograph Root SSOT):
-  The Second Renaissance: Why Systems and Complexity Science Is the
-  "Science of Sciences"
+  Treatise #12 (Metascientific Manifesto Monograph SSOT):
+  ZH: formal-verification/
+  EN: formal-verification/ Second Renaissance —— Why Systems and Complexity Science Is the 'Science of Sciences'.md
   ==============================================================================
   Formalizes the distinct metascientific & cybernetic propositions of Treatise #12
   on top of `VCPCore`, `Law3_CognitiveCancellation`, `Treatise7_ValueChainPhysics`,
@@ -28,6 +28,8 @@
 
 import VCPVerify.VCPCore
 import VCPVerify.Law3_CognitiveCancellation
+import VCPVerify.Law4_OrthogonalPruning
+import VCPVerify.Law5_CausalResidual
 import VCPVerify.Treatise7_ValueChainPhysics
 import VCPVerify.Treatise9_LivingExpression
 
@@ -35,6 +37,8 @@ namespace Treatise12SecondRenaissance
 
 open VCPCore
 open Law3CognitiveCancellation
+open Law4OrthogonalPruning
+open Law5CausalResidual
 open Treatise7ValueChainPhysics
 open Treatise9LivingExpression
 
@@ -177,40 +181,41 @@ theorem prop73_intersection_attains_both_floors {State Dim : Type}
   have h2 := h_in_mono m
   omega
 
-theorem prop73_omega_mono_alone_permits_explicit_friction :
-    ∃ (wMin dwHid dwExp : Int), wMin ≥ 0 ∧ dwHid = wMin ∧ dwExp > 0 := by
-  exact ⟨1, 1, 3, by omega, rfl, by omega⟩
-
 /--
-  Theorem 8.1 OOD Empty-Set Transition & Endpoint Observability Qualification:
-  1) When `feasibleCurr = false` (`Ω_feasible(C_k) = ∅`), no trajectory can realize zero
-     explicit cancellation inside `Π_k` directly (`¬ (feasibleCurr = true ∧ zeroCancelCurr = true)`);
-  2) Invoking `Φ : Π_k → Π_{k+1}` restores `feasibleNext = true`, and closed-loop control
-     requires `dimObs ≥ dimCtrl ∧ dimCtrl > 0` (`dimObs = 0` collapses `dimCtrl = 0`).
+  Theorem 8.1 Sufficient Architecture for OOD Relocation & Static Output-Feedback Observability:
+  Combines non-trivial theorems from `Law4_OrthogonalPruning`, `Law5_CausalResidual`, and
+  `Treatise7_ValueChainPhysics`:
+  1) Inside an empty old feasible domain `M_old`, no object-level silicon solver can produce a feasible state;
+  2) Whenever a target policy `targetSoft` is compatible with immutable `M_old.cHard`, meta-level
+     `ValidRelocation` restores feasibility while keeping `cHard` invariant;
+  3) Over any finite state sample `xs`, closed-loop control variety `|Im(kappa ∘ h)|` is bounded
+     above by observable variety `|Im(h)|`.
 -/
-theorem thm81_ood_transition_and_observability_gate
-    (feasibleCurr feasibleNext phiInvoked : Bool) (dimObs dimCtrl : Int)
-    (h_duality : 0 ≤ dimCtrl ∧ dimCtrl ≤ dimObs) :
-    (feasibleCurr = false → ¬ (feasibleCurr = true)) ∧
-    (dimObs = 0 → dimCtrl = 0) ∧
-    ((feasibleNext = true ∧ phiInvoked = true ∧ dimCtrl > 0) → dimObs > 0) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro hf ht
-    rw [hf] at ht
-    contradiction
-  · intro h0
-    omega
-  · intro ⟨_, _, hc⟩
-    omega
+theorem thm81_sufficient_architecture_observability_and_relocation
+    {Node TopoEdge State Lineage Obs Ctrl : Type}
+    [DecidableEq Obs] [DecidableEq Ctrl]
+    (M_old : DiscreteStateModel5D Node TopoEdge State Lineage)
+    (siliconOut : State → Lineage → Prop)
+    (h_bound : ∀ s dx, siliconOut s dx → IsFeasible M_old s dx)
+    (h_empty : ∀ s dx, ¬ IsFeasible M_old s dx)
+    (targetSoft : State → Lineage → Prop)
+    (h_compat : ∃ s dx, M_old.cHard s dx ∧ targetSoft s dx)
+    (h : State → Obs) (kappa : Obs → Ctrl) (xs : List State) :
+    (¬ ∃ s dx, siliconOut s dx) ∧
+    (∃ M_new : DiscreteStateModel5D Node TopoEdge State Lineage,
+      ValidRelocation M_old M_new ∧ M_new.cSoft = targetSoft ∧ ∃ s dx, IsFeasible M_new s dx) ∧
+    ((uniqueList (xs.map (fun s => kappa (h s)))).length ≤ (uniqueList (xs.map h)).length) := by
+  have h_esc := ocgs_bilevel_relocation_escape M_old siliconOut h_bound h_empty targetSoft h_compat
+  exact ⟨h_esc.1, h_esc.2, finite_image_card_le_obs_card h kappa xs⟩
 
 #print axioms global_feasible_subset_cartesian
 #print axioms shared_capacity_strict_difference_set
 #print axioms single_brain_compresses_quadratic_interfaces
+#print axioms ring_false_steps
 #print axioms causal_ring_collapse_if_any_broken
 #print axioms eight_treatise_ring_collapse_if_any_broken
 #print axioms second_renaissance_realtime_scale_bound
 #print axioms prop73_intersection_attains_both_floors
-#print axioms prop73_omega_mono_alone_permits_explicit_friction
-#print axioms thm81_ood_transition_and_observability_gate
+#print axioms thm81_sufficient_architecture_observability_and_relocation
 
 end Treatise12SecondRenaissance

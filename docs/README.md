@@ -23,10 +23,27 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 [![Industrial Scale](https://img.shields.io/badge/Industrial_Scale-500K_Orders_%C2%B7_20--Level_BOM_%C2%B7_2M_Nodes_%C2%B7_%3E95%25_Closed--Loop-8957e5?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
 [![Invention Patents](https://img.shields.io/badge/Invention_Patents-20_Coupled_Patents_(5_Granted_%C2%B7_15_in_Exam%2FPub)-0969da?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
 [![Open Benchmark](https://img.shields.io/badge/Code_Verification-C%2B%2B17_8--Suite_Benchmark-f78166?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)
-[![Interactive Sandbox](https://img.shields.io/badge/Try_Live-13--Scenario_Web_Sandbox-b03a2e?style=flat-square)](https://gritmeng.github.io/Value-Chain-Physics/demo/)
+[![Formal Proofs](https://img.shields.io/badge/Lean_4_%2B_Z3-14_Modules_%C2%B7_167_Theorems_%C2%B7_0_sorry-0e8a16?style=flat-square)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification)
+[![Interactive Sandbox](https://img.shields.io/badge/Try_Live-3D_Sandboxes_%C2%B7_16_Videos_%C2%B7_5_Atlases-b03a2e?style=flat-square)](https://gritmeng.github.io/Value-Chain-Physics/map/)
 
-**官方门户 / Official Portal：** [https://gritmeng.github.io/Value-Chain-Physics/](https://gritmeng.github.io/Value-Chain-Physics/)  
+**官方门户 / Official Portal：** [https://gritmeng.github.io/Value-Chain-Physics/](https://gritmeng.github.io/Value-Chain-Physics/) · [**English Portal (`/en/`)**](https://gritmeng.github.io/Value-Chain-Physics/en/)  
+**跨学科同构对照库 / Cross-Domain Map：** [https://gritmeng.github.io/systems-cross-domain-map/](https://gritmeng.github.io/systems-cross-domain-map/)（哲学·宗教·科学 × 60 条系统与复杂性科学规律 · 455 条核验原典）  
 **联系邮箱 / Email：** gritmeng@outlook.com  
+
+---
+
+## 六大免安装在线交互频道（手机微信 / 学术交流 / 企业高管短链直达）
+
+所有独立交互频道均为**零外部 CDN 纯前端单页**，在手机微信与桌面浏览器内秒开，且每个频道右上角均支持**一键复制当前子表 / 单集视频 / 单个 3D 沙盘的专属发群短链接**：
+
+| 交互频道与一键短链 | 核心内容与使用场景 |
+| :--- | :--- |
+| [**1. 全域母拓扑导览 (`/map/`)**](https://gritmeng.github.io/Value-Chain-Physics/map/) | **整套体系的一屏交互总地图**：6 大“系统 1”认知构建模块 + 16 个核心原子节点 × 明牌三线拓扑（实线已验因果 / 黄虚线统计聚焦 / 红点线类比探路），点任意节点按“大众 / 老板高管 / 工程师与AI / 学者”四档真同构解压并直跳沙盘与论文 |
+| [**2. 五大全景对照总表中心 (`/atlas/`)**](https://gritmeng.github.io/Value-Chain-Physics/atlas/) | **网页实时检索 + 超清挂图直取**：① [12 阶基础结构 × 大模型第 7 阶断层表](https://gritmeng.github.io/Value-Chain-Physics/atlas/#structures)；② [十二类主流 AI 与形式化工具边界表](https://gritmeng.github.io/Value-Chain-Physics/atlas/#tools)；③ [近八十年 60+ 条系统科学定律十组对照表](https://gritmeng.github.io/Value-Chain-Physics/atlas/#laws)（附 [12 页独立 PDF](系统与复杂性科学全谱系定律同构总表_12页独立读本.pdf)）；④ [物理强耦合 Non-IID 2×2 矩阵与 9 大方法定界表](https://gritmeng.github.io/Value-Chain-Physics/atlas/#non-iid)；⑤ [企业 13 类复杂系统与产学研开放接口表](https://gritmeng.github.io/Value-Chain-Physics/atlas/#enterprise) |
+| [**3. 四大免安装 3D 交互体验馆 (`/3d/`)**](https://gritmeng.github.io/Value-Chain-Physics/3d/) | **15 秒当场获得高阶强耦合直观体感**（支持电脑鼠标与手机单指 360° 旋转）：① [从独立树到四层时空立体强耦合网](https://gritmeng.github.io/Value-Chain-Physics/3d/spatio-temporal-net.html)；② [物理强耦合 Non-IID 与五维相态滑块沙盘](https://gritmeng.github.io/Value-Chain-Physics/3d/phase-spectrum.html)；③ [医院手术 ↔ 制造车间 ↔ 纯拓扑 1:1 同构沙盘](https://gritmeng.github.io/Value-Chain-Physics/3d/hospital-factory.html)；④ [树状可积分 vs 高共用强耦合六步推演](https://gritmeng.github.io/Value-Chain-Physics/3d/tree-vs-coupled.html) + 5 支 1080p 纯拓扑在线短片 |
+| [**4. 16 集在线看片 + 早会试金表 (`/videos/`)**](https://gritmeng.github.io/Value-Chain-Physics/videos/) | **免下几百兆附件，手机点开即播 `V01–V16` 全套 1080p 真机原声演示**（含最新 `V15` 工业级 AI 原生四层因果透视决策舱、`V16` 早会一句话动态拼表与多维策略沙盘），同页内置免装 Excel 的 [**网页互动版《十行数据早会验真试金题》(`#quiz`)**](https://gritmeng.github.io/Value-Chain-Physics/videos/#quiz) |
+| [**5. IPC 十三大改数交互沙盘 (`/demo/`)**](https://gritmeng.github.io/Value-Chain-Physics/demo/) | **13 个可调参数工业算法沙盘**：亲手改库存、交期、掺用上限、配额与现金红线，实时对比现有 MRP/APS 与 IPC 统御计算引擎的逐笔守恒对账 |
+| [**6. 455 条跨界同构库 & 国际英文站 (`/en/`)**](https://gritmeng.github.io/Value-Chain-Physics/en/) | [**《哲学·宗教·科学 × 系统科学》455 条一手核验原典检索台**](https://gritmeng.github.io/systems-cross-domain-map/)（60 条规律 × 9 大传统 × 38 条防硬凑红榜） · [**International English Research & Verification Portal (`/en/`)**](https://gritmeng.github.io/Value-Chain-Physics/en/) |
 
 ---
 
@@ -34,32 +51,34 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 
 ![为什么传统计划框图“施不了工”，而 IPC 能闭环？](../images/ipc_vs_apics_blueprint.png)
 
-> **核心白皮书、免安装沙盘、早会 Excel 试金题与一键实测包直取**：[**《One Plan（IPC）企业级白皮书（公开版 PDF）》**](One_Plan_IPC_企业级白皮书_公开版.pdf) · [**打开免安装十三大交互沙盘 (`demo/`)**](https://gritmeng.github.io/Value-Chain-Physics/demo/) · [**下载《十行数据早会验真试金题（带公式 .xlsx）》**](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [**下载免编译 Windows 一键压测包 v2.4 与 14 集高清实机视频 (`Releases`)**](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos) · [横屏 4K 施工对比图（PNG）](../images/ipc_vs_apics_blueprint.png) · [手机竖屏大字版（PNG）](../images/ipc_vs_apics_mobile.png)
+> **核心白皮书、免安装沙盘、早会试金题与一键实测包直取**：[**《One Plan（IPC）企业级白皮书（公开版 PDF）》**](One_Plan_IPC_企业级白皮书_公开版.pdf) · [**全域母拓扑总导览 (`/map/`)**](https://gritmeng.github.io/Value-Chain-Physics/map/) · [**五大对照总表中心 (`/atlas/`)**](https://gritmeng.github.io/Value-Chain-Physics/atlas/) · [**四大 3D 交互体验馆 (`/3d/`)**](https://gritmeng.github.io/Value-Chain-Physics/3d/) · [**16 集在线看片与早会互动试金表 (`/videos/`)**](https://gritmeng.github.io/Value-Chain-Physics/videos/) · [**打开十三大交互沙盘 (`/demo/`)**](https://gritmeng.github.io/Value-Chain-Physics/demo/) · [**下载《十行数据早会验真试金题（带公式 .xlsx）》**](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [**下载免编译 Windows 一键压测包 (`Releases`)**](https://github.com/GritMeng/Value-Chain-Physics/releases)
 
 ---
 
-## 14 集真机实操演示与可复现验证全集 (V01–V14 Live Demos & Open Verification Map)
+## 16 集真机实操演示与可复现验证全集 (V01–V16 Live Demos & Open Verification Map)
 
-面向制造企业负责人、计划总监、财务总监、供应链架构师与学术同行，以下 **14 个完整工业场景（`V01–V14`）** 已全部打通“**1080p 真机实操原声视频 -> 浏览器免安装亲手改数 -> 十行数据 Excel 公式表早会验真 -> 本地 C++17 / Python 源码一键压测**”四重验证路径（高清原片与免安装 `.exe` 压测包统一归档于仓库 [GitHub Releases (`v2.4-video-demos`)](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos)）：
+面向制造企业负责人、计划总监、财务总监、供应链架构师与学术同行，以下 **16 个完整工业场景（`V01–V16`，含最新 `V15–V16` 工业级 AI 原生一阶四层因果透视与二阶动态拼表沙盘）** 已全部贯通“**浏览器免下载在线流式看片 -> 免安装亲手改数沙盘 -> 十行数据早会试金表（网页版 + Excel 公式版） -> 本地 C++17 / Python 源码一键压测**”四重验证路径（点击每集 `在线看片` 可直接在网页内流式点播，高清原片与免安装 `.exe` 压测包同步归档于 [GitHub Releases](https://github.com/GritMeng/Value-Chain-Physics/releases)）：
 
-![V01–V14 十四集真机实操场景总览](../images/ipc_v01_v14_showcase_grid.png)
+![V01–V16 十六集真机实操场景总览](../images/ipc_v01_v16_showcase_grid.png)
 
-| 集数与高清视频直下 | 核心业务场景与日常真问题 | 实测数字与对账结果 | 免安装网页试算 (`demo/`) | Excel 试金题 / 开源复现目标 |
+| 集数（在线流式播 / 原片） | 核心业务场景与日常真问题 | 实测数字与对账结果 | 免安装网页试算 (`demo/`) | 早会试金题 / 开源复现目标 |
 | :---: | :--- | :--- | :---: | :--- |
-| [**V01**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V01_DEMO01_200sets_5sec_counterexample.mp4) | **200 套通用件怎么分**：预测 100% 准、库存一分不差，为什么按客户级别抢现货反而会把常规急单拖成违约？ | 大客户晚单（D4）自动匹配 D3 在途、把 D0 现货让给 D2 急单：不多买一颗料，两笔订单 **100% 按时交货**（双引擎偏差 = 0） | [沙盘 1](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab1) | [Excel 题1](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_delivery_precision`](../ipc-core-benchmark/benchmarks/test_delivery_precision.cpp) |
-| [**V02**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V02_DEMO02_zero_forecast_consumption_quota.mp4) | **紧缺料三大区不抢货**：取消滑窗“预测冲减”后，各销售大区怎么分开守额度、到期没用完怎么不浪费？ | 北美 `3,525` : 拉美 `2,100` : 欧洲 `375` 独立守住额度互不挤占，截单日 `400` 颗备池自动释出救急，既保高毛利市场又零余料闲置 | [沙盘 4](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab4) · [沙盘 9](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab9) | [Excel 题4](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_push_pull_router`](../ipc-core-benchmark/benchmarks/test_push_pull_router.cpp) |
-| [**V03**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V03_DEMO03_group_sub_sunk_cost_rescue.mp4) | **省 110 万老库存呆滞**：库里躺着 110 万老主芯片、只缺 10 万配角小料，换新套组要 120 万，怎么选才不亏现金？ | 已入库老料沉没成本记 `0`，只比还要新掏多少现金：花 **10 万**买齐配角小料救活 100 颗老主芯片（现有系统重买整套多掏 110 万并憋死老料） | [沙盘 2](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab2) | [Excel 题2](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_substitution_rules`](../ipc-core-benchmark/benchmarks/test_substitution_rules.cpp) |
-| [**V04**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V04_DEMO04_sub_30pct_cap_and_pure_set_swap.mp4) | **副料最多掺 30% 与跨单凑整套**：主料临时短缺时怎么守住品质掺用上限？零散尾料禁止混装时怎么跨订单凑整套？ | 主料仅够 500 套时严控副料 **214 颗（29.97%）** 不越 30% 红线；借兼容订单一步对调余料，当场盘活 **100 套**纯组整机出货 | [沙盘 6](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab6) · [沙盘 10](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab10) | [Excel 题3](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V05**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V05_DEMO05_finite_capacity_leftshift_swap.mp4) | **产线 0 超载让位与同款连做省换线**：产线排满又来急单时，怎么把交期宽裕的订单提前做腾机器、还不偷吃急单早料？ | 宽裕单仅在自身已齐套缓冲窗内提前生产并顺手同款合批省换线工时，腾出瓶颈日产线给急单，实现 **0 超载** 且原承诺交期 100% 兑现 | [沙盘 12](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab12) | [`test_two_stage_iop_network`](../ipc-core-benchmark/benchmarks/test_two_stage_iop_network.cpp) |
-| [**V06**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V06_DEMO06_dormant_pruning_and_multisite_sync.mp4) | **停产料 0 空跑与多供方凑盘零超买**：没订单的老料怎么直接跳过省掉空算？跨厂调货与整盘包装（300 颗/盘）怎么不超买？ | 无需求休眠料直接跳过（生成计划单 `0`）；1,000 颗需求按 `50:30:20` 与 300/盘动态重算剩余比例，精准买回 **1,000 颗**（消除 200 颗超买） | [沙盘 5](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab5) · [沙盘 8](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab8) | [Excel 题4](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`stress_benchmark_2m`](../ipc-core-benchmark/benchmarks/stress_benchmark_2m.cpp) |
-| [**V07**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V07_DEMO07_supplier_5gate_dampening.mp4) | **采购少折腾供方与未点头不瞎承诺**：早过期的失效送货单怎么防虚占库存？供方没签字确认拉快前能不能对外提前承诺？ | 逾期失效在途单进场清零防停线；差一两天小波动自动过滤免催单；供方未回签前严守原定到货日，真要花钱加急先算清净赚 **+3.76 万** | [沙盘 12](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab12) | [`cross_validator.py`](../ipc-core-benchmark/verifier/cross_validator.py) |
-| [**V08**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V08_DEMO08_eto_shared_dock_rcpsp.mp4) | **大型工程多项目抢同一座船坞/台架**：两个大项目撞上同一稀缺场地或测试台架时，谁先用、谁顺延几天怎么提前看清？ | 项目专料独立保护不乱挪；共用场地/台架冲突时按优先级与违约成本自动重排，提前算准并行项目顺延 **6–8 天**，告别虚假静态甘特图 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V09**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V09_DEMO09_treasury_26week_cash_barrier.mp4) | **26 周滚动现金流与产品滚动成本预测**：采购排产和原料涨价怎么直连公司资金账与周毛利，防住账面赚钱却断了现金流？ | 按客户回款账期、供方付款账期与银行授信逐周推演，提前标出 **8 个资金缺口周**与源头大额采购单，并按老料->在途->新购穿透每周真实毛利 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) · [沙盘 13](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab13) | [Excel 题5](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V10**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V10_DEMO10_ecn_4bill_predecision_cost.mp4) | **研发改图（ECN）签字前先算四笔账**：马上硬切新图纸还是把老库存用完再软切，到底差多少钱？ | 签字前同屏算清老料报废、旧模未摊销、新开模费与占测试台架拖慢邻单罚金（全集实测 **101.2 万**；无菌沙盘软切 `54 万` vs 硬切 `65 万`） | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [Excel 题5](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V11**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V11_DEMO11_five_industries_unified_foundation.mp4) | **1 套底座管 5 类业务**：多阶离散组装、芯片晶圆分档降级、化工医药效期储罐、按单工程与海运重泡拼柜能不能共用一套底账？ | 同一套五维数据模型与统一计算核同时跑通 5 类业态（含沙漏通用半成品共池省 **62.5%** 库存资金），免除买四五套软件来回导表 | [沙盘 3](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab3) · [沙盘 7](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab7) | [`test_codp_positioning`](../ipc-core-benchmark/benchmarks/test_codp_positioning.cpp) · [`test_two_stage_iop_network`](../ipc-core-benchmark/benchmarks/test_two_stage_iop_network.cpp) |
-| [**V12**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V12_DEMO12_ai_permission_guard_and_audit.mp4) | **引入 AI 怎么防越权乱改账**：怎么既用好大模型查数辅助，又绝对不让 AI 幻觉虚构库存或替公司签字改规则？ | AI 仅允许只读查数与调用沙箱试算，硬性拦住 **8 类越权写库操作**；改业务规则必须真人三方签字留痕，C++20 与纯 SQL 两套算法全链透明可审 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V13**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V13_TierB_coupled_oneplan_3shocks.mp4) | **连扛 3 次突发冲击的全厂联动**：同一家企业连遇“突发插急单 + 研发改图纸 + 集团卡资金底线”，各部门怎么看同一本真账拍板？ | 销售配额、成套替代、研发改图、项目共用台架与周度资金池同源实时传导，几秒内算清牵一发动全身的连锁损益，双引擎结果完全一致 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
-| [**V14**](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V14_2M_SKU_500K_orders_20level_benchmark.mp4) | **超大工厂算不算得动**：50 万笔需求穿透 20 层物料清单、220 万个物料节点（含 20 万休眠料），普通笔记本离线多久排完？ | 普通商用笔记本（零 GPU）离线全网排产与常规落盘**不到 5 分钟**（纯内存核心不到 1 分钟，写盘全链约 3 分钟），插单局部试算 **11 毫秒**，复跑结果分毫不差 | [沙盘 8](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab8) | [`stress_benchmark_2m`](../ipc-core-benchmark/benchmarks/stress_benchmark_2m.cpp) |
+| [**V01 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v01)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V01_DEMO01_200sets_5sec_counterexample.mp4) | **200 套通用件怎么分**：预测 100% 准、库存一分不差，为什么按客户级别抢现货反而会把常规急单拖成违约？ | 大客户晚单（D4）自动匹配 D3 在途、把 D0 现货让给 D2 急单：不多买一颗料，两笔订单 **100% 按时交货**（双引擎偏差 = 0） | [沙盘 1](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab1) | [在线题1](https://gritmeng.github.io/Value-Chain-Physics/videos/#quiz) · [Excel](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_delivery_precision`](../ipc-core-benchmark/benchmarks/test_delivery_precision.cpp) |
+| [**V02 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v02)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V02_DEMO02_zero_forecast_consumption_quota.mp4) | **紧缺料三大区不抢货**：取消滑窗“预测冲减”后，各销售大区怎么分开守额度、到期没用完怎么不浪费？ | 北美 `3,525` : 拉美 `2,100` : 欧洲 `375` 独立守住额度互不挤占，截单日 `400` 颗备池自动释出救急，既保高毛利市场又零余料闲置 | [沙盘 4](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab4) · [沙盘 9](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab9) | [Excel 题4](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_push_pull_router`](../ipc-core-benchmark/benchmarks/test_push_pull_router.cpp) |
+| [**V03 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v03)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V03_DEMO03_group_sub_sunk_cost_rescue.mp4) | **省 110 万老库存呆滞**：库里躺着 110 万老主芯片、只缺 10 万配角小料，换新套组要 120 万，怎么选才不亏现金？ | 已入库老料沉没成本记 `0`，只比还要新掏多少现金：花 **10 万**买齐配角小料救活 100 颗老主芯片（现有系统重买整套多掏 110 万并憋死老料） | [沙盘 2](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab2) | [在线题2](https://gritmeng.github.io/Value-Chain-Physics/videos/#quiz) · [Excel](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_substitution_rules`](../ipc-core-benchmark/benchmarks/test_substitution_rules.cpp) |
+| [**V04 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v04)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V04_DEMO04_sub_30pct_cap_and_pure_set_swap.mp4) | **副料最多掺 30% 与跨单凑整套**：主料临时短缺时怎么守住品质掺用上限？零散尾料禁止混装时怎么跨订单凑整套？ | 主料仅够 500 套时严控副料 **214 颗（29.97%）** 不越 30% 红线；借兼容订单一步对调余料，当场盘活 **100 套**纯组整机出货 | [沙盘 6](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab6) · [沙盘 10](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab10) | [在线题3](https://gritmeng.github.io/Value-Chain-Physics/videos/#quiz) · [Excel](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V05 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v05)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V05_DEMO05_finite_capacity_leftshift_swap.mp4) | **产线 0 超载让位与同款连做省换线**：产线排满又来急单时，怎么把交期宽裕的订单提前做腾机器、还不偷吃急单早料？ | 宽裕单仅在自身已齐套缓冲窗内提前生产并顺手同款合批省换线工时，腾出瓶颈日产线给急单，实现 **0 超载** 且原承诺交期 100% 兑现 | [沙盘 12](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab12) | [`test_two_stage_iop_network`](../ipc-core-benchmark/benchmarks/test_two_stage_iop_network.cpp) |
+| [**V06 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v06)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V06_DEMO06_dormant_pruning_and_multisite_sync.mp4) | **停产料 0 空跑与多供方凑盘零超买**：没订单的老料怎么直接跳过省掉空算？跨厂调货与整盘包装（300 颗/盘）怎么不超买？ | 无需求休眠料直接跳过（生成计划单 `0`）；1,000 颗需求按 `50:30:20` 与 300/盘动态重算剩余比例，精准买回 **1,000 颗**（消除 200 颗超买） | [沙盘 5](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab5) · [沙盘 8](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab8) | [Excel 题4](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`stress_benchmark_2m`](../ipc-core-benchmark/benchmarks/stress_benchmark_2m.cpp) |
+| [**V07 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v07)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V07_DEMO07_supplier_5gate_dampening.mp4) | **采购少折腾供方与未点头不瞎承诺**：早过期的失效送货单怎么防虚占库存？供方没签字确认拉快前能不能对外提前承诺？ | 逾期失效在途单进场清零防停线；差一两天小波动自动过滤免催单；供方未回签前严守原定到货日，真要花钱加急先算清净赚 **+3.76 万** | [沙盘 12](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab12) | [`cross_validator.py`](../ipc-core-benchmark/verifier/cross_validator.py) |
+| [**V08 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v08)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V08_DEMO08_eto_shared_dock_rcpsp.mp4) | **大型工程多项目抢同一座船坞/台架**：两个大项目撞上同一稀缺场地或测试台架时，谁先用、谁顺延几天怎么提前看清？ | 项目专料独立保护不乱挪；共用场地/台架冲突时按优先级与违约成本自动重排，提前算准并行项目顺延 **6–8 天**，告别虚假静态甘特图 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V09 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v09)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V09_DEMO09_treasury_26week_cash_barrier.mp4) | **26 周滚动现金流与产品滚动成本预测**：采购排产和原料涨价怎么直连公司资金账与周毛利，防住账面赚钱却断了现金流？ | 按客户回款账期、供方付款账期与银行授信逐周推演，提前标出 **8 个资金缺口周**与源头大额采购单，并按老料->在途->新购穿透每周真实毛利 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) · [沙盘 13](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab13) | [Excel 题5](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V10 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v10)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V10_DEMO10_ecn_4bill_predecision_cost.mp4) | **研发改图（ECN）签字前先算四笔账**：马上硬切新图纸还是把老库存用完再软切，到底差多少钱？ | 签字前同屏算清老料报废、旧模未摊销、新开模费与占测试台架拖慢邻单罚金（全集实测 **101.2 万**；无菌沙盘软切 `54 万` vs 硬切 `65 万`） | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [Excel 题5](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) · [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V11 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v11)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V11_DEMO11_five_industries_unified_foundation.mp4) | **1 套底座管 5 类业务**：多阶离散组装、芯片晶圆分档降级、化工医药效期储罐、按单工程与海运重泡拼柜能不能共用一套底账？ | 同一套五维数据模型与统一计算核同时跑通 5 类业态（含沙漏通用半成品共池省 **62.5%** 库存资金），免除买四五套软件来回导表 | [沙盘 3](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab3) · [沙盘 7](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab7) | [`test_codp_positioning`](../ipc-core-benchmark/benchmarks/test_codp_positioning.cpp) · [`test_two_stage_iop_network`](../ipc-core-benchmark/benchmarks/test_two_stage_iop_network.cpp) |
+| [**V12 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v12)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V12_DEMO12_ai_permission_guard_and_audit.mp4) | **引入 AI 怎么防越权乱改账**：怎么既用好大模型查数辅助，又绝对不让 AI 幻觉虚构库存或替公司签字改规则？ | AI 仅允许只读查数与调用沙箱试算，硬性拦住 **8 类越权写库操作**；改业务规则必须真人三方签字留痕，C++20 与纯 SQL 两套算法全链透明可审 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V13 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v13)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V13_TierB_coupled_oneplan_3shocks.mp4) | **连受 3 次突发冲击的全厂联动**：同一家企业连遇“突发插急单 + 研发改图纸 + 集团卡资金底线”，各部门怎么看同一本真账拍板？ | 销售配额、成套替代、研发改图、项目共用台架与周度资金池同源实时传导，几秒内算清牵一发动全身的连锁损益，双引擎结果完全一致 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V14 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v14)<br>[MP4直下](https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V14_2M_SKU_500K_orders_20level_benchmark.mp4) | **超大工厂算不算得动**：50 万笔需求穿透 20 层物料清单、220 万个物料节点（含 20 万休眠料），普通笔记本离线多久排完？ | 普通商用笔记本（零 GPU）离线全网排产与常规落盘**不到 5 分钟**（纯内存核心不到 1 分钟，写盘全链约 3 分钟），插单局部试算 **11 毫秒**，复跑结果分毫不差 | [沙盘 8](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab8) | [`stress_benchmark_2m`](../ipc-core-benchmark/benchmarks/stress_benchmark_2m.cpp) |
+| [**V15 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v15)<br>[动态实录](../images/v15_ai_native_preview.gif) | **[新增·AI原生一阶] 四层因果透视决策舱**：高管用自然语言追问缺口与风险，怎么既用好大模型语义交互又零硬编码假数？ | 真大模型现场调用受控 MCP 只读护栏工具链，一键穿透“经营指标 -> 订单缺口 -> 共享短板料 -> 替代/调拨方案”四层因果血缘，账本零幻觉 | [沙盘 11](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab11) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
+| [**V16 在线播**](https://gritmeng.github.io/Value-Chain-Physics/videos/#v16)<br>[动态实录](../images/v16_ai_native_preview.gif) | **[新增·AI原生二阶] 早会一句话动态拼表与策略沙盘**：临时提出跨表组合视角与多方案比选，怎么秒级出表还不污染底账？ | 外层 AI 自动编排跨表只读聚合与多维策略沙盘对比，底层确定性计算核严守 SHA-256 底账零脏写，真正实现“人定边界、核保守恒、AI 填空” | [沙盘 13](https://gritmeng.github.io/Value-Chain-Physics/demo/#tab13) | [`test_coupled_enterprise_chain`](../ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp) |
 
 ![IPC 全链路计划控制塔：第 2 层 C++20 内存计算核与第 1 层集合 SQL 引擎现场交叉核对零偏差实机画面](../images/ipc_control_tower_dual_engine_zero_diff.png)
 
@@ -76,7 +95,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 | **I. 元科学公理层**<br>*(Axiomatic Foundations)* | 强耦合非独立同分布（Non-IID）开放复杂巨系统为何不可还原、如何生成并存续秩序？ | 确立五阶认知主干（定性八论 $\to$ 闭环可计算 $\to$ 界内最优 $\to$ 秩序 $\to$ 五维心智）与五维双螺旋流形（$S = \mathcal{M}_{\text{model}} \otimes \mathcal{A}$），证明五维最小完备性、因果深度有限性（$K < +\infty$）与时空残差三阶统一定理 | SSRN [`7251098`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7251098) · [`7557878`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7557878) · [`7496118`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7496118) · [`7557899`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7557899) · [`7451920`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7451920) · [三部曲纲领 PDF](元科学体系三部曲全息架构纲领_公理_活体_投影.pdf) |
 | **II. 六大原创定律层**<br>*(Six Foundational Laws)* | 复杂巨系统的实体流形、排序卡死、认知内耗、组合爆炸、残差归因与治理心智如何构成闭环？ | 二十四字总纲：**五维完备、排序耦合、认知对消、正交剪枝、因果残差、良知制动**；6 部独立中英双语形式化证明单行本，全部补齐显式定理（`Q.E.D.`）与波普尔可证伪判据 | SSRN [`7751519`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751519) · [`7640758`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640758) · [`7688779`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7688779) · [`7704718`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7704718) · [`7751598`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751598) · [`7754781`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7754781) · [六大定律总纲 PDF](六大原创定律总纲_6字4词标准冠名与全息导读.pdf) |
 | **III. 工业实证层**<br>*(Longitudinal Validation)* | 多项式闭环可计算定理（$T(N) = O(K \cdot N \log N) \in \mathbf{P}$）能否在超大规模真实离散制造网络中长期自治运行？ | **联想集团全球供应链（2008–2026）18 年底层执行闭环实证**与独立通用 **IPC 统御计算引擎（IPC Orchestration Compute Engine）**：覆盖 **500,000 需求订单、20 层 BOM、2,000,000 物料节点、150,000 不等式约束**，实现 **>95% 人在环外（HOOTL）闭环运行** | SSRN [`7442100`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442100) · [中文 PDF](价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究.pdf) · [EN PDF](Value%20Chain%20Physics%20——%20Formal%20Proof%20of%20Open%20Complex%20Giant%20Systems%20and%20Full-Domain%20Computability%20Based%20on%20Non-IID%20Dynamics.pdf) |
-| **IV. 算子与形式验证层**<br>*(Reproducible Benchmarks & Lean 4)* | 如何在单台普通电脑上消除多阶 BOM 与替代料组合爆炸，并以强量纲类型内核机器验证全部核心定理？ | CPU 连续内存 SoA 调度与零堆内存回滚（50 万需求协同耗时 **< 45 ms**）+ Lean 4 强量纲类型内核机器证明（`14` 模块、`0 sorry`、`0` 自定义公理） | [`ipc-core-benchmark/`](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)（C++17 源码 + 双发验证器）· [`formal-verification/`](../formal-verification/)（Lean 4 `VCPVerify`）· **20 项强耦合发明专利矩阵** |
+| **IV. 算子与形式验证层**<br>*(Reproducible Benchmarks & Lean 4 + Z3)* | 如何在单台普通电脑上消除多阶 BOM 与替代料组合爆炸，并以强量纲类型内核机器验证全部核心定理？ | CPU 连续内存 SoA 调度与零堆内存回滚（50 万需求协同耗时 **< 45 ms**）+ Lean 4 强量纲类型内核机器证明（`14` 模块、`167` 条核心定理、`0 sorry`、`0` 自定义公理）+ Z3 零随机反例猎杀与希尔伯特公理独立性验证 | [`ipc-core-benchmark/`](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark)（C++17 源码 + 15 项双发验证）· [`formal-verification/`](../formal-verification/)（Lean 4 `VCPVerify` + Z3）· **20 项强耦合发明专利矩阵** |
 
 ---
 
@@ -112,7 +131,8 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 | **3. 《十行数据早会验真试金题》（带原生公式 Excel 可改数版）** | 专为企业董事长、计划总监、采购与财务总监准备的 6 页纯公式 `.xlsx` 核对表（零宏、零外网依赖，浅黄底格子随便改数自动重算守恒差值 = 0），下载即可在早会上拿十行数据实测自家现有 ERP / APS 系统 | [**直接下载 Excel 试金题 (`demo/IPC_十行数据早会验真试金题_带公式版.xlsx`)**](../demo/IPC_十行数据早会验真试金题_带公式版.xlsx) |
 | **4. Windows x64 免装编译器一键实测包 (`v2.4`) + 14 集 1080p 实机演示视频** | 内含静态编译 8 套 `.exe` 压测程序（零运行库依赖，`v2.4` 含 20 万休眠剪枝、复跑哈希校验与 220 万料号在线插单试算）、离线 13 场景网页沙盘、带公式 Excel 试金题、C++17 源码与双击即跑的 `RUN_BENCHMARK.bat`；同页提供 `V01–V14` 全套 14 集 1080p 实机原声视频直下 | [**前往 GitHub Releases (`v2.4-video-demos`) 下载实测包与 14 集视频**](https://github.com/GritMeng/Value-Chain-Physics/releases/tag/v2.4-video-demos) |
 | **5. C++17 八套件开源压测源码与 Python 15 项双发对账** | CSR 邻接索引 + 预分配游标真零堆内存回滚、连续平坦防波堤（50 万需求协同 `~45 ms`）、多区域触顶循环注水切分、跨单余料原子置换、有限产能让位、滚动成本预测、全链路强耦合一盘棋传导与 220 万节点剪枝及先序区间索引，支持 `RUN_DEMO.bat` 免编译器一键验真及 `MSVC / g++ / clang++` 编译 | [查看源码与编译指南 (`ipc-core-benchmark/`)](https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark) |
-| **6. Lean 4 强量纲类型形式化证明验证套件 (`VCPVerify`)** | 强量纲不可加类型内核 `VCPCore` 与 14 模块零 `sorry`、零自定义公理机器验证（覆盖六大原创定律与六部总论核心定理） | [查看 Lean 4 证明套件 (`formal-verification/`)](../formal-verification/) |
+| **6. Lean 4 强量纲类型形式化证明与 Z3 反例猎杀套件 (`VCPVerify`)** | 强量纲不可加类型内核 `VCPCore` 与 14 模块 `167` 条定理零 `sorry`、零自定义公理机器验证 + `verify_z3_and_hilbert_gates.py` 希尔伯特独立性与 Z3 反例猎杀（覆盖六大定律、六部总论与[物理强耦合 Non-IID 相态谱系专篇](Phase_Spectrum_PhyNonIID.md)） | [查看 Lean 4 + Z3 证明套件 (`formal-verification/`)](../formal-verification/) |
+| **7. 《哲学·宗教·科学 × 系统与复杂性科学》跨学科对照库（CC BY 4.0）** | 60 条系统与复杂性科学基础规律 × 9 大东西方哲学/宗教/科学传统 · 455 条一手核验原典（全配大白话翻译、8 档匹配标尺与 38 条跨界避坑红榜），免下载在线检索并附 Excel/Markdown 全本 | [**打开在线跨学科对照库 (`systems-cross-domain-map`)**](https://gritmeng.github.io/systems-cross-domain-map/) · [公开仓与下载](https://github.com/GritMeng/systems-cross-domain-map) |
 
 ---
 
@@ -125,7 +145,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 > * **通道 A（面向制造企业决策者、供应链架构师、工业工程与运筹学学者，从“六大定律与工业实证”切入）**：  
 >   请先阅读上方 **最小完备反例推演** 与下方 **第一部分：六大原创定律**（推荐从 **第 2 篇《排序耦合定律》** 与 **六大原创定律总纲导读** 切入），看清传统 S&OP 与 MRP/APS 死锁的生成机制，以及为什么企业各项运营 KPI 同属单一物理耦合态的不同切面（非独立零和权衡）。随后阅读 **第 7 篇《价值链物理学》** 及文末 **C++17 百万级节点计算基准**。
 > * **通道 B（面向系统科学、复杂性科学、AI 与认知科学学者，从“元科学公理与可计算性”切入）**：  
->   请按 **五阶认知主干** 与下方 **第二部分（第 8 篇 $\to$ 第 12 篇）** 顺序阅读：**范式导论**（《第二次文艺复兴》）$\longrightarrow$ **公理母算法**（《秩序的生成、存续与进化》）$\longrightarrow$ **动力学可计算证明**（《活体表达与闭环可计算性》）$\longrightarrow$ **Non-IID 与钱学森 OCGS 同构证明**（《开放复杂巨系统的生成、存续与进化》）$\longrightarrow$ **主体认知底座**（《良知驱动的五维心智模型》及 [`formal-verification/`](../formal-verification/) Lean 4 机器证明验证套件）。
+>   请按 **五阶认知主干** 与下方 **第二部分（第 8 篇 $\to$ 第 12 篇）** 顺序阅读：**范式导论**（《第二次文艺复兴》）$\longrightarrow$ **公理母算法**（《秩序的生成、存续与进化》）$\longrightarrow$ **动力学可计算证明**（《活体表达与闭环可计算性》）$\longrightarrow$ **Non-IID 与钱学森 OCGS 同构证明**（《开放复杂巨系统的生成、存续与进化》）$\longrightarrow$ **主体认知底座**（《良知驱动的五维心智模型》及 [`formal-verification/`](../formal-verification/) Lean 4 机器证明验证套件）。需要跨学科转译或查阅东西方经典与各派科学对照时，可配合公共工具 [**《哲学·宗教·科学 × 系统与复杂性科学》跨学科对照库**](https://gritmeng.github.io/systems-cross-domain-map/) 使用。
 
 ---
 
@@ -137,11 +157,11 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 
 * **总纲导读 PDF**：[六大原创定律总纲_6字4词标准冠名与全息导读.pdf](六大原创定律总纲_6字4词标准冠名与全息导读.pdf)
 
-#### 1. [本体与流形基底] 《五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理》 (SSRN 7751519)
+#### 1. [本体与流形基底] 《五维完备定律：开放复杂巨系统的五元最小完备基底与宏观投影不可逆原理》 (SSRN 7751519)
 
 
 * **核心内容**：严格证明任何闭环可计算形式模型须具备 $\mathcal{M}_{\text{model}}=\langle \mathcal{N},\mathcal{T},\mathcal{C},X,\Delta X\rangle$ 五维最小完备正交基底（定理 1），并证明由高维业务本体向表层流程与控制塔大屏的映射为非单射有损投影（$\nexists \Pi_{\text{proj}}^{-1}$，定理 2），故抄流程、抄大屏与“业务提需求+IT写代码”在数学上不可逆。
-* **中文版 PDF**：[五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理.pdf](五维完备定律：开放复杂巨系统的最小完备基底与涌现单向不可逆原理.pdf)
+* **中文版 PDF**：[五维完备定律：开放复杂巨系统的五元最小完备基底与宏观投影不可逆原理.pdf](五维完备定律：开放复杂巨系统的五元最小完备基底与宏观投影不可逆原理.pdf)
 * **英文版 PDF**：[The_Law_of_5D_Completeness.pdf](The_Law_of_5D_Completeness.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7751519](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751519)
 
@@ -153,35 +173,35 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 * **英文版 PDF**：[The Law of Sequencing Coupling: Genesis Mechanism and Orthogonal Governance of KPI Conflicts in S&OP.pdf](The%20Law%20of%20Sequencing%20Coupling%20——%20Genesis%20Mechanism%20and%20Orthogonal%20Governance%20of%20KPI%20Conflicts%20in%20S&OP.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7640758](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640758)
 
-#### 3. [内耗与界内驻值] 《认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡正交收敛证明》 (SSRN 7688779)
+#### 3. [内耗与界内驻值] 《认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡证明》 (SSRN 7688779)
 
 
 * **核心内容**：建立三源损耗分解 $W_{\text{loss}}^{\text{total}}(S\mid\Pi_k)=W_{\text{intrinsic}}(\mathcal{C}_{\text{hard}})+\Delta W_{\text{hidden}}(S\mid\Pi_k)+\Delta W_{\text{heat}}^{\text{explicit}}(S\mid\Pi_k)$，在同量纲逐维非负抵消项上实现无跨维主观权重判零，严格证明单调邻域 $\Omega_{\text{mono}}(\Pi_k)$ 内的最小对冲驻值下界与合取先验严格字典序 $\prec_{\text{lex}}$ 下的唯一执行轨线（定理 1）。
-* **中文版 PDF**：[第三定律《认知对消定律》中文版 PDF（SSRN 7688779 同步版）](%E8%AE%A4%E7%9F%A5%E5%AF%B9%E6%B6%88%E5%AE%9A%E5%BE%8B%EF%BC%9A%E5%A4%8D%E6%9D%82%E7%B3%BB%E7%BB%9F%E4%B8%AD%E8%AE%A4%E7%9F%A5%E5%86%85%E8%80%97%E5%BA%9F%E7%83%AD%E7%9A%84%E7%94%9F%E6%88%90%E6%9C%BA%E5%88%B6%E4%B8%8E%E8%B5%B0%E9%80%9A%E5%8D%B3%E6%9C%80%E4%BC%98%E6%AD%A3%E4%BA%A4%E6%94%B6%E6%95%9B%E8%AF%81%E6%98%8E.pdf)
+* **中文版 PDF**：[认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡证明.pdf](认知对消定律：复杂系统中同维对消损耗的生成机制与零对消唯一均衡证明.pdf)
 * **英文版 PDF**：[The_Law_of_Cognitive_Cancellation.pdf](The_Law_of_Cognitive_Cancellation.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7688779](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7688779)
 
-#### 4. [复杂度坍缩与建造律] 《正交剪枝定律：结转资源与易逝容量分步消纳及对偶建造原理》 (SSRN 7704718)
+#### 4. [复杂度坍缩与建造律] 《正交剪枝定律：结转物料与易逝产能分步消纳及可观测优先建造原理》 (SSRN 7704718)
 
 
-* **核心内容**：揭示 $\mathcal{O}(N!)$ 组合爆炸源于将可跨期存续的结转资源与过时作废的易逝容量混入同一矩阵；基于正离散时钟同拍无环 DAG、一阶前向持久化不变式与整数缺口势函数严格单调递减，证明两阶段正交剪枝实现多项式闭环可计算 $T_{\text{step}}(N)=\mathcal{O}(K\cdot N\log N)\in\mathbf{P}$（定理 1）与双向对偶建造原理。
-* **中文版 PDF**：[第四定律《正交剪枝定律》中文版 PDF（SSRN 7704718 同步版）](%E6%AD%A3%E4%BA%A4%E5%89%AA%E6%9E%9D%E5%AE%9A%E5%BE%8B%EF%BC%9A%E5%B9%BF%E5%BB%B6%E6%B5%81%E4%B8%8E%E5%88%9A%E6%80%A7%E5%AE%B9%E9%87%8F%E5%88%86%E6%AD%A5%E6%B6%88%E7%BA%B3%E5%8F%8A%E5%AF%B9%E5%81%B6%E5%BB%BA%E9%80%A0%E5%8E%9F%E7%90%86.pdf)
+* **核心内容**：揭示 $\mathcal{O}(N!)$ 组合爆炸源于将可跨期存续的结转物料与过时作废的易逝产能混入同一矩阵；基于正离散时钟同拍无环 DAG、一阶前向持久化不变式与整数缺口势函数严格单调递减，证明两阶段正交剪枝实现多项式闭环可计算 $T_{\text{step}}(N)=\mathcal{O}(K\cdot N\log N)\in\mathbf{P}$（定理 1）与可观测优先对偶建造原理。
+* **中文版 PDF**：[正交剪枝定律：结转物料与易逝产能分步消纳及可观测优先建造原理.pdf](正交剪枝定律：结转物料与易逝产能分步消纳及可观测优先建造原理.pdf)
 * **英文版 PDF**：[The_Law_of_Orthogonal_Pruning.pdf](The_Law_of_Orthogonal_Pruning.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7704718](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7704718)
 
-#### 5. [闭环归因与重构] 《因果残差定律：携带因果血缘的残差对偶回溯与元层规则重构判决原理》 (SSRN 7751598)
+#### 5. [闭环归因与重构] 《因果残差定律：携带因果血缘的残差回溯与元层规则重构切换原理》 (SSRN 7751598)
 
 
 * **核心内容**：证明无血缘标量误差映射具有非平凡核空间而无法逆推故障源头，依托带因果血缘残差 $\Delta X_{\text{residual}} = X_{\text{real}} \ominus X_{\text{plan}}$ 建立 $\mathcal{O}(K)$ 对偶二元完备可判定理（定理 1），精准区分一阶硅基自愈与二阶碳基元层规则重构 $\Phi: \Pi_k \overset{\Delta X}{\longrightarrow} \Pi_{k+1}$。
-* **中文版 PDF**：[第五定律《因果残差定律》中文版 PDF（SSRN 7751598 同步版）](%E5%9B%A0%E6%9E%9C%E6%AE%8B%E5%B7%AE%E5%AE%9A%E5%BE%8B%EF%BC%9A%E6%90%BA%E5%B8%A6%E5%9B%A0%E6%9E%9C%E8%A1%80%E7%BC%98%E7%9A%84%E6%AE%8B%E5%B7%AE%E5%AF%B9%E5%81%B6%E5%9B%9E%E6%BA%AF%E4%B8%8E%E4%BA%8C%E9%98%B6%E4%BF%AE%E5%AE%AA%E5%88%A4%E5%86%B3.pdf)
+* **中文版 PDF**：[因果残差定律：携带因果血缘的残差回溯与元层规则重构切换原理.pdf](因果残差定律：携带因果血缘的残差回溯与元层规则重构切换原理.pdf)
 * **英文版 PDF**：[The_Law_of_Causal_Residual.pdf](The_Law_of_Causal_Residual.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7751598](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751598)
 
-#### 6. [主体制动与碳硅耦合] 《良知制动定律：二阶重界五维心智的非补偿性木桶极小值与双层正交耦合原理》 (SSRN 7754781)
+#### 6. [主体制动与碳硅耦合] 《良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅双层正交共生原理》 (SSRN 7754781)
 
 
 * **核心内容**：在对称闭区间 $[-\theta_{\text{dead}}, +\theta_{\text{dead}}]$ 上由 $|\Delta X| \le \theta_{\text{dead}}$ 直接导出方差上界 $\text{Var}(\Delta X) \le \theta_{\text{dead}}^2$（定理 1）及五棒串联门控非补偿性木桶极小值定理（定理 2），贯通生物脑有限高势垒至外化硅基硬联锁的死区极限，配套 Lean 4 强类型证明模块 [`formal-verification/VCPVerify/Law6_ConscienceBraking.lean`](../formal-verification/VCPVerify/Law6_ConscienceBraking.lean)。
-* **中文版 PDF**：[第六定律《良知制动定律》中文版 PDF（SSRN 7754781 同步版）](%E8%89%AF%E7%9F%A5%E5%88%B6%E5%8A%A8%E5%AE%9A%E5%BE%8B%EF%BC%9A%E4%BA%8C%E9%98%B6%E9%87%8D%E7%95%8C%E4%BA%94%E7%BB%B4%E5%BF%83%E6%99%BA%E7%9A%84%E9%9D%9E%E8%A1%A5%E5%81%BF%E6%80%A7%E6%9C%A8%E6%A1%B6%E6%9E%81%E5%B0%8F%E5%80%BC%E4%B8%8E%E7%A2%B3%E7%A1%85%E5%BC%A0%E9%87%8F%E5%85%B1%E7%94%9F%E5%8E%9F%E7%90%86.pdf)
+* **中文版 PDF**：[良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅双层正交共生原理.pdf](良知制动定律：二阶重界五维心智的非补偿性木桶极小值与碳硅双层正交共生原理.pdf)
 * **英文版 PDF**：[The_Law_of_Conscience_Braking.pdf](The_Law_of_Conscience_Braking.pdf)
 * **SSRN 官方预印本**：[SSRN Abstract 7754781](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7754781)
 
@@ -243,7 +263,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 
 ## Elsevier SSRN 预印本平台官方确权总表 (SSRN Author Dashboard)
 
-作者在 Elsevier SSRN 预印本平台已登记并同步最新版（`2026-11-27`）全部 **12 部**核心学术论著：
+作者在 Elsevier SSRN 预印本平台已登记并维护（`2026-12-29` 核验）全部 **12 部**核心学术论著（另附两篇开放延伸专篇：[《物理强耦合 Non-IID 划界与复杂性相态统一谱系》](Phase_Spectrum_PhyNonIID.md) 与 [《系统与复杂性科学全谱系定律同构总表（12 页读本）》](系统与复杂性科学全谱系定律同构总表_12页独立读本.pdf)）：
 
 | 体系板块 | SSRN ID | 论文英文标题 (Scholarly Paper Title) | 当前状态 | 官方直达链接 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -274,7 +294,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 | **4. 两阶段推拉排产与网络代数** | 跨 CODP 受限 `Push-IOP + Pull-IOP` + 先序区间 `[rank..end]` $O(1)$ 子树、维度规格 `GE/EQ` 与认证位掩码剪枝、菱形守恒及 `Where-Used`（[`sandbox_operators.cpp`](https://github.com/GritMeng/Value-Chain-Physics/blob/main/ipc-core-benchmark/src/sandbox_operators.cpp)） | 消除静态提前期爽约，$O(1)$ 无连接子树查询 | `bin/test_two_stage_iop_network.exe` |
 | **5. 50万需求 / 200万物料压测** | CPU 连续内存 SoA 调度，20 层 DAG 拓扑消纳 + 50 万需求平坦防波堤 + 200 万节点先序区间索引（[`stress_benchmark_2m.cpp`](https://github.com/GritMeng/Value-Chain-Physics/blob/main/ipc-core-benchmark/benchmarks/stress_benchmark_2m.cpp)） | 单机无 GPU 消纳 **500,000 需求 / 2,000,000 物料 / 100 万次子树查询** | `bin/stress_benchmark_2m.exe` |
 | **6. 跨组孤腿置换与全链强耦合传导** | 禁混跨组孤腿 `A1@G1+B2@G2` 一跳伴随腿原子置换 + 冻结期 LBL 计划单上限封顶；组替代清尾 $\leftrightarrow$ 拍板前 ECN 总账 $\leftrightarrow$ 共用测试台架 RCPSP $\leftrightarrow$ 周现金流吸收壁 $\leftrightarrow$ AI 红队拦截与三方盲签（[`test_coupled_enterprise_chain.cpp`](https://github.com/GritMeng/Value-Chain-Physics/blob/main/ipc-core-benchmark/benchmarks/test_coupled_enterprise_chain.cpp)） | 盘活 `100` 套纯组零孤腿且计划越界 `0`；软/硬切 ECN `54.0万 -> 65.0万`、台架顺延 `8天`、现金与红队硬拦截 | `bin/test_coupled_enterprise_chain.exe` |
-| **7. Lean 4 形式化证明验证套件 (`VCPVerify`)** | 强量纲不可加类型内核 `VCPCore` 与 14 模块机器证明（[`formal-verification/`](../formal-verification/)） | `14` 模块零 `sorry`、零自定义公理，覆盖六大定律与六部总论核心定理 | `cd formal-verification && lake build` |
+| **7. Lean 4 形式化证明与 Z3 反例猎杀套件 (`VCPVerify`)** | 强量纲不可加类型内核 `VCPCore` 与 14 模块机器证明 + Z3/希尔伯特五闸验证（[`formal-verification/`](../formal-verification/)） | `14` 模块 `167` 条核心定理零 `sorry`、零自定义公理，Z3 五闸全通过 | `cd formal-verification && lake build` |
 
 > [!NOTE]
 > **本地一键验证与知识产权说明（20 项强耦合发明专利矩阵）**：  
@@ -284,7 +304,7 @@ Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global
 
 ## 引用与学术元数据 (Complete 12-Paper BibTeX & Citation)
 
-完整 `.bib` 文件请直取 [`GritMeng_Research_Outputs.bib`](GritMeng_Research_Outputs.bib)（同步维护于 [`CITATION.cff`](../CITATION.cff)）：
+完整 `.bib` 文件请直取 [`GritMeng_Research_Outputs.bib`](../GritMeng_Research_Outputs.bib)（同步维护于 [`CITATION.cff`](../CITATION.cff)）：
 
 ```bibtex
 @article{Meng2026Law5DCompleteness,

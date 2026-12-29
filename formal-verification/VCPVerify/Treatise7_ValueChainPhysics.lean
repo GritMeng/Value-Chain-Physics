@@ -1,7 +1,7 @@
 /-
   Treatise7_ValueChainPhysics.lean
-  Foundational Monograph Root (SSRN 7442100):
-    价值链物理学：基于非独立同分布（Non-IID）的开放复杂巨系统形式化证明与全域可计算性研究
+  Foundational Monograph SSOT:
+    formal-verification/
 
   Machine-checked proofs of Value Chain Physics Synthesis & Theorem 4 (Qian Xuesen's 3 OCGS Principles):
   1. Theorem 1 (`l1_unit_basis_zero_artifact` & `roic_erosion_under_cancellation`):
@@ -72,7 +72,7 @@ theorem roic_strictly_decreases_under_cancellation_leakage
 -- ============================================================================
 
 /--
-  Theorem 3 Real-Time Survival Criterion:
+  Theorem 3 Real-Time Instability-Window Criterion:
   If `tBar` is monotonically non-decreasing (`n1 <= n2 -> tBar n1 <= tBar n2`), `cHw >= 0`,
   and `tWall N <= cHw * tBar N`, then `cHw * tBar nMax <= tauPhy` guarantees `tWall N <= tauPhy`
   for ALL `N <= nMax`.
@@ -90,7 +90,7 @@ theorem realtime_horizon_bound_of_monotone_envelope
     Int.mul_le_mul_of_nonneg_left h_step h_chw
   omega
 
-/-- Gate 1 Countermodel: Without monotone envelope `tBar`, `t(2) = 10 > 6 >= t(3) = 5` violates survival at `N=2`! -/
+/-- Gate 1 Countermodel: Without monotone envelope `tBar`, `t(2) = 10 > 6 >= t(3) = 5` violates instability-window bound at `N=2`! -/
 theorem drop_envelope_monotonicity_countermodel :
     let tRaw : Nat → Int := fun n => if n == 2 then 10 else 5
     let tauPhy : Int := 6
@@ -152,15 +152,40 @@ theorem ocgs_tarski_object_closure_necessity {State : Type}
   rintro ⟨s, hs⟩
   exact h_inconsistent s (h_bound_to_ck s hs)
 
-theorem ocgs_bilevel_human_machine_sufficiency {State : Type}
-    (c_k1 : State → Prop)
-    (h_phi_restores : ∃ s, c_k1 s) :
-    ∃ s, c_k1 s :=
-  h_phi_restores
+/--
+  Theorem 4(3) Bilevel Human-Machine Escape Under Empty Object-Level Domain:
+  When `M_old` has empty feasible domain (`∀ s dx, ¬ IsFeasible M_old s dx`), NO object-level
+  silicon operator bound to `M_old` can produce a feasible state; yet whenever a meta-level
+  target policy `targetSoft` is compatible with immutable `M_old.cHard`, a `ValidRelocation`
+  preserves `nodes`, `topo`, and `cHard` while restoring feasibility.
+-/
+theorem ocgs_bilevel_relocation_escape
+    {Node TopoEdge State Lineage : Type}
+    (M_old : DiscreteStateModel5D Node TopoEdge State Lineage)
+    (siliconOut : State → Lineage → Prop)
+    (h_bound : ∀ s dx, siliconOut s dx → IsFeasible M_old s dx)
+    (h_empty : ∀ s dx, ¬ IsFeasible M_old s dx)
+    (targetSoft : State → Lineage → Prop)
+    (h_compat : ∃ s dx, M_old.cHard s dx ∧ targetSoft s dx) :
+    (¬ ∃ s dx, siliconOut s dx) ∧
+    (∃ M_new : DiscreteStateModel5D Node TopoEdge State Lineage,
+      ValidRelocation M_old M_new ∧
+      M_new.cSoft = targetSoft ∧
+      ∃ s dx, IsFeasible M_new s dx) := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨s, dx, h_out⟩
+    exact h_empty s dx (h_bound s dx h_out)
+  · rcases h_compat with ⟨s0, dx0, h_hard0, h_soft0⟩
+    exact ⟨{ M_old with cSoft := targetSoft }, ⟨rfl, rfl, rfl⟩, rfl, ⟨s0, dx0, h_hard0, h_soft0⟩⟩
 
+#print axioms l1_unit_basis_zero_artifact
 #print axioms roic_strictly_decreases_under_cancellation_leakage
 #print axioms realtime_horizon_bound_of_monotone_envelope
+#print axioms drop_envelope_monotonicity_countermodel
 #print axioms ocgs_overall_design_sufficiency
+#print axioms ocgs_uncoordinated_scarcity_cancellation
+#print axioms abundant_supply_no_cancellation_boundary
 #print axioms ocgs_tarski_object_closure_necessity
+#print axioms ocgs_bilevel_relocation_escape
 
 end Treatise7ValueChainPhysics

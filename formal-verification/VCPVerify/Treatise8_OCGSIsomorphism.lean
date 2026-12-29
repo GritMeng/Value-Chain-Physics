@@ -1,34 +1,33 @@
 /-
   ==============================================================================
   Treatise #8 (Monograph Root SSOT):
+  formal-verification/ —— 基于 Non-IID 第一性原理的推论推演与 OCGS 同构证明.md
   The Generation, Persistence, and Evolution of Open Complex Giant Systems:
   First-Principles Deductions from Non-IID Dynamics & OCGS Isomorphism Proof
   ==============================================================================
   Formalizes the unique mathematical & cybernetic pillars of Treatise #8 on top
   of `VCPCore`, `Law3_CognitiveCancellation`, `Law4_OrthogonalPruning`, and
   `Treatise7_ValueChainPhysics`:
-    1. Deduction V (Mechanism — Arrow's Impossibility & Nash Shared-Resource Deadlock):
+    1. Deduction V (Mechanism — Arrow's Impossibility & Nash Shared-Resource Prisoner's Dilemma):
        - Full deductive proof of Arrow's Impossibility Theorem over all 6^36
          social welfare rules `F : Ord3 → Ord3 → Ord3` for `|X| = 3` schedules:
          Pareto Unanimity + Independence of Irrelevant Alternatives (IIA)
          forces either Agent 1 or Agent 2 to be a dictator!
-       - Gate 1 Boundary (`|X| = 2`): Over 2 alternatives, symmetric tie-broken
-         or majority rules exist without dictatorship where ties are broken by
-         the Overall Design Department's constitutional arbiter.
-       - Nash Shared-Resource Hoarding Deadlock: Under scarce kitting capacity `C > 0`,
-         unilateral hoarding `(C, C)` strictly dominates unilateral restraint under
-         uncoordinated local KPIs yet violates `C + C ≤ C`.
+       - Parameterized 2-Player Shared-Resource Hoarding Prisoner's Dilemma:
+         Under `temptGain > 0` and `crashPenalty > temptGain`, `Hoard` strictly
+         dominates `Share`, `(Hoard, Hoard)` is the unique pure-strategy Nash
+         equilibrium, and `(Share, Share)` strictly Pareto-dominates `(Hoard, Hoard)`.
     2. Deduction VII (Dynamics — Qian Xuesen's Dual-Chief Orthogonal Alignment):
        - Forward co-directional alignment (`vAdmin ≥ 0 ∧ vArch ≥ 0`) guarantees
          `vAdmin * vArch ≥ 0`, zero intra-dimensional cancellation (`ΔW = 0`),
          and lossless net forward progress (`vAdmin + vArch ≥ 0`);
        - Executive overreach opposing physical kitting readiness (`vAdmin > 0 ∧ vArch < 0`)
          strictly generates governance cancellation (`ΔW > 0`).
-    3. Part III Bridge Lemma & Component-Wise Non-Increasing Re-Delineation (`≤`):
-       - Proves why re-delineation `Φ : Π_k → Π_{k+1}` satisfies component-wise
-         non-increase `W_min(Π_{k+1}) ≤ W_min(Π_k)` (strictly dropping on newly
-         absorbed coupling coordinates while preserving `0 ≤ 0` on already-modeled
-         coordinates).
+    3. Part III Bridge Guarantee — Stationary Unmodeled-Residual Refinement (`≤` & `<`):
+       - Proves across an arbitrary stationary coupling list `(cid, cost)` (`cost ≥ 0`)
+         that refining coverage (`modeledCurr id → modeledNext id`) yields
+         `W_min(Π_{k+1} | Ξ_k) ≤ W_min(Π_k | Ξ_k)` (strictly `<` when absorbing a
+         positive-cost blind spot, plus a Gate 1 non-stationary shock countermodel).
 -/
 
 import VCPVerify.VCPCore
@@ -218,15 +217,47 @@ theorem arrow_impossibility_three_schedules (F : Ord3 → Ord3 → Ord3)
     exact dict2_via_swap F hP hI hBC_2
 
 /--
-  Deduction V (Nash Shared-Resource Hoarding Deadlock vs Overall Design Department):
-  When two departments contend for shared kitting stock `cap > 0` where hoarding `cap` gives
-  local payoff `gain > 0` over unilateral restraint `0`, mutual hoarding `(cap, cap)` is the
-  unique dominant strategy profile yet strictly violates physical conservation `cap + cap > cap`.
+  Deduction V (Parameterized 2-Player Shared-Resource Hoarding Prisoner's Dilemma):
+  Under scarce shared kitting stock where unilateral poaching yields `+temptGain` (`temptGain > 0`)
+  and opponent hoarding inflicts `-crashPenalty` (`crashPenalty > temptGain`):
+  (i) `Hoard` (`true`) strictly dominates `Share` (`false`) against EVERY opponent strategy;
+  (ii) `(Hoard, Hoard)` is the UNIQUE pure-strategy Nash equilibrium across all 4 profiles;
+  (iii) `(Share, Share)` strictly Pareto-dominates `(Hoard, Hoard)` for BOTH players (zero scalarization!).
 -/
-theorem nash_shared_resource_hoarding_deadlock (cap gain : Int)
-    (hcap : cap > 0) (hgain : gain > 0) :
-    gain > 0 ∧ cap + cap > cap ∧ (cap + 0 ≤ cap) := by
-  omega
+def hoardGamePayoff (myHoard otherHoard : Bool) (shareVal temptGain crashPenalty : Int) : Int :=
+  match myHoard, otherHoard with
+  | false, false => shareVal
+  | true,  false => shareVal + temptGain
+  | false, true  => shareVal - crashPenalty
+  | true,  true  => shareVal + temptGain - crashPenalty
+
+def isPureNash (a1 a2 : Bool) (shareVal temptGain crashPenalty : Int) : Prop :=
+  hoardGamePayoff a1 a2 shareVal temptGain crashPenalty ≥
+    hoardGamePayoff (!a1) a2 shareVal temptGain crashPenalty ∧
+  hoardGamePayoff a2 a1 shareVal temptGain crashPenalty ≥
+    hoardGamePayoff (!a2) a1 shareVal temptGain crashPenalty
+
+theorem nash_shared_resource_prisoners_dilemma
+    (shareVal temptGain crashPenalty : Int)
+    (h_tempt : temptGain > 0)
+    (h_crash : crashPenalty > temptGain) :
+    -- (i) Hoard strictly dominates Share against both opponent actions:
+    (∀ opp : Bool,
+      hoardGamePayoff true opp shareVal temptGain crashPenalty >
+      hoardGamePayoff false opp shareVal temptGain crashPenalty) ∧
+    -- (ii) (Hoard, Hoard) is the UNIQUE pure-strategy Nash equilibrium:
+    (∀ a1 a2 : Bool,
+      isPureNash a1 a2 shareVal temptGain crashPenalty ↔ (a1 = true ∧ a2 = true)) ∧
+    -- (iii) (Share, Share) strictly Pareto-dominates (Hoard, Hoard) for BOTH agents:
+    (hoardGamePayoff false false shareVal temptGain crashPenalty >
+      hoardGamePayoff true true shareVal temptGain crashPenalty) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro opp
+    cases opp <;> simp [hoardGamePayoff] <;> omega
+  · intro a1 a2
+    cases a1 <;> cases a2 <;> simp [isPureNash, hoardGamePayoff] <;> omega
+  · simp [hoardGamePayoff]
+    omega
 
 -- ============================================================================
 -- 2. Deduction VII: Qian Xuesen's Dual-Chief Orthogonal Alignment
@@ -263,23 +294,102 @@ theorem dual_chief_opposition_strict_cancellation (vAdmin vArch : Int)
   exact ocgs_uncoordinated_scarcity_cancellation vAdmin vArch ha hb
 
 -- ============================================================================
--- 3. Part III Bridge Guarantee: Component-Wise Non-Increasing Re-Delineation (`≤`)
+-- 3. Part III Bridge Guarantee: Stationary Unmodeled-Residual Refinement (`≤` & `<`)
 -- ============================================================================
 
-/--
-  Verifies why `Φ : Π_k → Π_{k+1}` obeys component-wise `≤` (rather than strict `<` on all coordinates):
-  when Coordinate 1 is already modeled (`w1 = 0`) and Coordinate 2 is an unmodeled blind spot (`w2 > 0`),
-  absorbing Coordinate 2 yields `(0, 0) ≤ (0, w2)` component-wise with strict total drop `0 + 0 < 0 + w2`,
-  whereas naive component-wise strict `<` (`0 < 0`) would be false!
--/
-theorem re_delineation_componentwise_nonincreasing (w2 : Int) (hw2 : w2 > 0) :
-    (0 : Int) ≤ 0 ∧ (0 : Int) ≤ w2 ∧ ((0 : Int) + 0 < 0 + w2) ∧ ¬ ((0 : Int) < 0) := by
-  omega
+/-- Aggregate unmodeled residual floor over a stationary list of physical coupling `(id, cost)` pairs. -/
+def unmodeledResidualSum (modeled : Nat → Bool) : List (Nat × Int) → Int
+  | [] => 0
+  | (cid, cost) :: tl =>
+    (if modeled cid then 0 else cost) + unmodeledResidualSum modeled tl
 
+/--
+  Stationary Refinement Non-Increase Theorem (`W_min(Pi_{k+1} | Xi_k) <= W_min(Pi_k | Xi_k)`):
+  Under a FIXED stationary physical coupling set `couplings` (all non-negative costs),
+  refining coverage (`∀ id, modeledCurr id = true → modeledNext id = true`) unconditionally
+  yields `unmodeledResidualSum modeledNext couplings ≤ unmodeledResidualSum modeledCurr couplings`.
+-/
+theorem stationary_refinement_nonincreasing_unmodeled_floor
+    (modeledCurr modeledNext : Nat → Bool)
+    (h_refine : ∀ cid, modeledCurr cid = true → modeledNext cid = true)
+    (couplings : List (Nat × Int))
+    (h_nonneg : ∀ p ∈ couplings, p.2 ≥ 0) :
+    unmodeledResidualSum modeledNext couplings ≤ unmodeledResidualSum modeledCurr couplings := by
+  induction couplings with
+  | nil =>
+    simp [unmodeledResidualSum]
+  | cons p tl ih =>
+    rcases p with ⟨cid, cost⟩
+    have hcost : cost ≥ 0 := h_nonneg (cid, cost) (List.mem_cons_self ..)
+    have htl := ih (fun q hq => h_nonneg q (List.mem_cons_of_mem (cid, cost) hq))
+    unfold unmodeledResidualSum
+    cases hc : modeledCurr cid with
+    | true =>
+      have hn : modeledNext cid = true := h_refine cid hc
+      simp [hn]
+      omega
+    | false =>
+      cases modeledNext cid <;> simp <;> omega
+
+/--
+  Strict Blind-Spot Reduction Theorem:
+  If in addition `modeledNext` absorbs at least one previously unmodeled coupling `(cid0, cost0)`
+  with `cost0 > 0`, the stationary unmodeled residual floor STRICTLY drops (`<`).
+-/
+theorem stationary_refinement_strict_drop_on_blind_spot
+    (modeledCurr modeledNext : Nat → Bool)
+    (h_refine : ∀ cid, modeledCurr cid = true → modeledNext cid = true)
+    (couplings : List (Nat × Int))
+    (h_nonneg : ∀ p ∈ couplings, p.2 ≥ 0)
+    (cid0 : Nat) (cost0 : Int)
+    (h_mem : (cid0, cost0) ∈ couplings)
+    (h_pos : cost0 > 0)
+    (h_old_blind : modeledCurr cid0 = false)
+    (h_new_mod : modeledNext cid0 = true) :
+    unmodeledResidualSum modeledNext couplings < unmodeledResidualSum modeledCurr couplings := by
+  induction couplings with
+  | nil => cases h_mem
+  | cons p tl ih =>
+    rcases p with ⟨cid, cost⟩
+    have hcost : cost ≥ 0 := h_nonneg (cid, cost) (List.mem_cons_self ..)
+    have htl_nonneg : ∀ q ∈ tl, q.2 ≥ 0 := fun q hq => h_nonneg q (List.mem_cons_of_mem (cid, cost) hq)
+    unfold unmodeledResidualSum
+    rcases List.mem_cons.mp h_mem with h_eq | h_in_tl
+    · cases h_eq
+      have htl_le := stationary_refinement_nonincreasing_unmodeled_floor modeledCurr modeledNext h_refine tl htl_nonneg
+      simp [h_old_blind, h_new_mod]
+      omega
+    · have htl_lt := ih htl_nonneg h_in_tl
+      cases hc : modeledCurr cid with
+      | true =>
+        have hn : modeledNext cid = true := h_refine cid hc
+        simp [hn]
+        omega
+      | false =>
+        cases modeledNext cid <;> simp <;> omega
+
+/--
+  Gate 1 Countermodel (Non-Stationary Shock Breaks Unconditional Monotone Drop):
+  Under an exogenous structural shock appending a new unmodeled coupling `(99, 50)`,
+  even a strict refinement (`modeledNext` covers `1`) has higher unmodeled residual (`50 > 10`)!
+-/
+theorem nonstationary_shock_refutes_unconditional_drop :
+    let mCurr : Nat → Bool := fun id => id == 0
+    let mNext : Nat → Bool := fun id => id == 0 || id == 1
+    let xiOld : List (Nat × Int) := [(0, 10), (1, 10)]
+    let xiNew : List (Nat × Int) := [(0, 10), (1, 10), (99, 50)]
+    unmodeledResidualSum mNext xiOld < unmodeledResidualSum mCurr xiOld ∧
+    unmodeledResidualSum mNext xiNew > unmodeledResidualSum mCurr xiOld := by
+  decide
+
+#print axioms prefers_trans
+#print axioms prefers_total_of_ne
 #print axioms arrow_impossibility_three_schedules
-#print axioms nash_shared_resource_hoarding_deadlock
+#print axioms nash_shared_resource_prisoners_dilemma
 #print axioms dual_chief_forward_zero_cancellation
 #print axioms dual_chief_opposition_strict_cancellation
-#print axioms re_delineation_componentwise_nonincreasing
+#print axioms stationary_refinement_nonincreasing_unmodeled_floor
+#print axioms stationary_refinement_strict_drop_on_blind_spot
+#print axioms nonstationary_shock_refutes_unconditional_drop
 
 end Treatise8OCGSIsomorphism

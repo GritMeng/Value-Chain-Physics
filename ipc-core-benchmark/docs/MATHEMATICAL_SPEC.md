@@ -1,6 +1,6 @@
-# IPC Core Open Benchmarks v2.3 数学规范 (Mathematical Specification)
+# IPC Core Open Benchmarks v2.4 数学规范 (Mathematical Specification)
 
-本规范给出公开无菌验证套件（`ipc-core-benchmark` v2.3）所覆盖的十一大供应链决策、跨组孤腿置换、网络代数与全链路强耦合传导机理的形式化定义与对账方程。所有算子均采用洁净室原生三态命名（`SkuNodeRecord` / `BomEdgeRecord` / `DemandOrderRecord` / `QuotaFirewallKey`），不含任何商业引擎底层内存实现细节。
+本规范给出公开无菌验证套件（`ipc-core-benchmark` v2.4）所覆盖的十三大供应链决策、20 万休眠剪枝与复跑确定性哈希、有限产能左移让位、在途五道门防抖、产品滚动成本预测、跨组孤腿置换、网络代数与全链路强耦合传导机理的形式化定义与对账方程。所有算子均采用洁净室原生三态命名（`SkuNodeRecord` / `BomEdgeRecord` / `DemandOrderRecord` / `QuotaFirewallKey`），不含任何商业引擎底层内存实现细节。
 
 ---
 
@@ -105,3 +105,27 @@ $$Q_{\text{sub}} \le \min\left(D_{\text{gross}} - Q_{\text{main}},\; S_{\text{su
 1. **组替代老料消纳与拍板前 ECN 总账联动**：设总需求 $D_{\text{tot}} = \max(0, D_{\text{base}} + D_{\text{rush}})$。当采用软切清尾且短板补齐单价低于新套片整购单价（$c_{\text{short}} < c_{G2}$）时，老长板优先消纳 $Q_{\text{abs}} = \min(D_{\text{tot}}, \max(0, S_{G1}))$，新套片实购量 $Q_{G2} = \max(0, D_{\text{tot}} - Q_{\text{abs}})$，老料报废为 $0$；若强制立即硬切（$Q_{\text{abs}} = 0$），未消纳老长板产生现货报废损失 $C_{\text{scrap}} = \max(0, S_{G1} - Q_{\text{abs}}) v_{G1} / 10^4$（万元）。叠加专模未摊销冲销 $C_{\text{mold}} = \max(0, V_{\text{mold}} r_{\text{rem}})$、改模投资 $C_{\text{retool}} \ge 0$ 与台架挤占违约金 $C_{\text{rig}} = \max(0, d_{\text{ECN}}) \cdot p_\beta$，拍板前一次性输出 ECN 总账 $C_{\text{ECN}} = C_{\text{scrap}} + C_{\text{mold}} + C_{\text{retool}} + C_{\text{rig}}$（标准算例软切 `54.0 万` $\to$ 硬切 `65.0 万`）；
 2. **共用测试台架资源受限项目排期（RCPSP）传导**：项目 $\alpha$ 台架完工日 $T_\alpha^{\text{fin}} = \text{ES}_\alpha + \max(0, d_\alpha)$，叠加 ECN 复测占台架 $\max(0, d_{\text{ECN}})$ 天后释放台架时刻为 $T_{\text{free}} = T_\alpha^{\text{fin}} + \max(0, d_{\text{ECN}})$，迫使共用同一台架的并行项目 $\beta$ 开工日推迟至 $\text{ES}_\beta^* = \max(\text{ES}_\beta, T_{\text{free}})$，跨项目顺延 $\Delta T_\beta = \max(0, \text{ES}_\beta^* - \text{ES}_\beta)$（标准算例顺延 `8 天`）；
 3. **集团周现金流吸收壁与人机权责宪章门禁**：当周物料采购现金流出为 $C_{\text{proc}} = (Q_{\text{abs}} c_{\text{short}} + Q_{G2} c_{G2}) / 10^4$（万元），期末可用流动性 $L_{\text{end}} = (\max(0, B_{\text{open}}) + \max(0, B_{\text{credit}})) - (C_{\text{proc}} + \max(0, C_{\text{retool}}) + \max(0, C_{\text{opex}}))$，一旦跌穿吸收壁红线 $B_{\text{min}}$（$L_{\text{end}} - B_{\text{min}} < 0$）即触发刚性拦截；外部 AI 试图注入任何未核实虚构供给（$Q_{\text{fake}} > 0$）立即由确定性红队门禁硬阻断，且当 $C_{\text{ECN}} \ge 50\text{ 万}$、现金破壁或红队告警时强制升级自然人三方盲签。
+
+---
+
+## 11. 有限产能齐套内左移让位省换线与供应商在途五道门防抖（`V05 / V07`）
+
+1. **齐套窗内有限产能左移让位与同族合批**：当瓶颈日 $t^*$ 面临新插急单产能越界时，仅允许物理齐套下界 $T_{\min}(j) \le t_{\text{prev}} < t^*$ 的宽裕订单在自身已齐套缓冲窗内左移填谷（严禁未齐套订单虚占前移或偷吃急单早料），若前移目标桶已排同工艺族工单则合并省去换线准备工时 $\Delta C_{\text{setup}}$，实现 0 超载且原承诺 100% 守约。
+2. **供应商在途五道门防抖**：① 历史逾期未清失效在途单进场清零防虚占；② 死区时间窗 $|\Delta t| \le \delta_{\text{damp}}$ 内微小波动静默吸收免发催单；③ 供方未书面回签确认拉快前严守原定到货日对外承诺；④ 加急空运仅在增量挽回毛利大于加急费（$\Delta \text{GM} - C_{\text{air}} > 0$）时触发；⑤ 全程输出双引擎一致性对账单。
+
+---
+
+## 12. 多层 FIFO 批次消纳与产品滚动成本预测（`Cost Forecast`，`V09 / Tab 13`）
+
+沿供需配平血缘对每一需求订单穿透多层 BOM 所绑定的三源供给批次——① 在手老库存批次（单价 $p_{\text{stock}}$）、② 已锁定在途采购批次（单价 $p_{\text{po}}$）、③ 新增计划采购批次（最新合同/市价 $p_{\text{new}}$）——按先进先出（FIFO）实绑定量精确汇总订单事前单位物料成本与周度滚动毛利：
+
+$$C_{\text{unit}}(d) = \sum_{m \in \text{BOM}(d)} \frac{q_{d,m}^{\text{stock}} p_{m,\text{stock}} + q_{d,m}^{\text{po}} p_{m,\text{po}} + q_{d,m}^{\text{new}} p_{m,\text{new}}}{Q_d}$$
+
+在采购涨价发生但尚未关账前，提前数周按真实物理血缘预警毛利拐点与价差来源。
+
+---
+
+## 13. 无需求休眠节点展开前剪枝、二次冷跑确定性哈希与局部在线试算（`v2.4`）
+
+1. **休眠节点零空跑剪枝**：正向有效需求可达集之外的休眠物料（$v \notin \text{Reach}(D_{>0})$）在拓扑消纳前一步跳过，确保新增计划单恒为 `0`（20 万休眠料对照实测 `PO = 0`）。
+2. **复跑确定性位级一致**：同一输入快照连续两次独立冷启动推演的计划输出状态哈希严格相等（$H(S_{\text{run1}}) \equiv H(S_{\text{run2}})$），并在 220 万节点图上支持毫秒级局部 What-If 增量重算。

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>V01–V16 十六集真机实操在线播映室 & 十行数据早会验真试金表 | Grit Meng</title>
+<meta name="description" content="免下载附件，直接在浏览器与手机微信流式点播 V01–V16 全部 16 集 1080p 真机原声演示（含最新 V15/V16 工业级 AI 原生双连击），同屏联动改数沙盘与在线十行试金表。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="V01–V16 十六集真机实操在线看片 + 早会十行数据试金表"/>
+<meta property="og:description" content="上看 2 分钟 1080p 实机原声操作，下改十行试金题数字当场验守恒（含最新 V15/V16 AI 原生决策舱与动态拼表）。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/videos/"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/ipc_v01_v16_showcase_grid.png"/>
+<style>
+body { margin:0; padding:0; background:#F4F6F9; color:#1A222C; font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; }
+.subbar { background:#18222E; color:#F5F2EA; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.subbar h1 { margin:0; font-size:19px; }
+.mode-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+.m-btn { background:#283545; color:#D4DCE6; border:1px solid #3E5066; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; }
+.m-btn.active { background:#D6A862; color:#121922; border-color:#D6A862; }
+.wrap { max-width:1420px; margin:0 auto; padding:18px 20px 48px 20px; }
+.theater { display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:start; }
+@media (max-width: 960px) { .theater { grid-template-columns:1fr; } }
+.ep-list { background:#FFF; border:1px solid #D5DEE8; border-radius:10px; max-height:760px; overflow-y:auto; padding:8px; }
+.ep-item { padding:9px 11px; border-radius:7px; cursor:pointer; border:1px solid transparent; margin-bottom:5px; transition:all 0.12s; }
+.ep-item:hover { background:#F1F5F9; }
+.ep-item.active { background:#EFF6FF; border-color:#0E3A63; }
+.ep-code { font-size:11.5px; font-weight:700; color:#0E3A63; }
+.ep-code.new { color:#B82E28; }
+.ep-name { font-size:13px; font-weight:600; color:#1E293B; margin-top:2px; line-height:1.45; }
+.stage-card { background:#FFF; border:1px solid #D5DEE8; border-radius:10px; padding:18px 20px; }
+.player-box { background:#0B1118; border-radius:9px; overflow:hidden; position:relative; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; }
+.player-box video { width:100%; height:100%; display:block; }
+.act-bar { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn-a { padding:8px 14px; border-radius:7px; font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid #0E3A63; background:#0E3A63; color:#FFF; }
+.btn-a.sec { background:#F0FDF4; color:#0F5E54; border-color:#146C60; }
+.btn-a.out { background:#FFF; color:#0E3A63; }
+.quiz-card { background:#FFF; border:1px solid #D5DEE8; border-radius:10px; padding:20px; margin-bottom:16px; }
+.q-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:12px 0; }
+.inp-box { background:#FFFBEB; border:1px solid #F59E0B; border-radius:7px; padding:10px 12px; }
+.inp-box label { display:block; font-size:12px; font-weight:700; color:#92400E; margin-bottom:4px; }
+.inp-box input { width:100%; font-size:15px; font-weight:700; padding:5px 8px; border:1px solid #D97706; border-radius:5px; }
+.cmp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:12px; }
+.cmp-old { background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:13px 15px; }
+.cmp-ipc { background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:13px 15px; }
+</style>
+</head>
+<body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item" href="../map/">母拓扑导览</a><a class="vcp-nav-item" href="../atlas/">五大对照表</a><a class="vcp-nav-item" href="../3d/">3D 交互馆</a><a class="vcp-nav-item active" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
+<div class="subbar">
+  <h1>V01–V16 十六集 1080p 真机实操在线播映室 & 早会十行数据验真表</h1>
+  <div class="mode-tabs">
+    <button class="m-btn active" id="m-video" onclick="switchMode('video')">1. 在线点播 16 集真机演示 (V01–V16)</button>
+    <button class="m-btn" id="m-quiz" onclick="switchMode('quiz')">2. 免下载在线算：《十行数据早会验真试金题》</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- MODE 1: 16-EPISODE STREAMING THEATER -->
+  <div id="sec-video">
+    <div class="theater">
+      <div class="ep-list" id="epList"></div>
+      <div class="stage-card" id="epStage"></div>
+    </div>
+    <div style="margin-top:20px;background:#FFF;border:1px solid #D5DEE8;border-radius:10px;padding:16px;">
+      <div style="font-size:14.5px;font-weight:700;color:#0E3A63;margin-bottom:10px;">V01–V16 十六集工业闭环场景全景墙（点击上方列表任一集即可直接在线播放）</div>
+      <img src="../images/ipc_v01_v16_showcase_grid.png" alt="V01-V16十六集全景墙" style="width:100%;border-radius:8px;border:1px solid #CBD5E1;display:block;" loading="lazy"/>
+    </div>
+  </div>
+
+  <!-- MODE 2: ONLINE 10-ROW MORNING MEETING TEST TABLE -->
+  <div id="sec-quiz" style="display:none;">
+    <div class="quiz-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0 0 4px 0;font-size:19px;color:#0E3A63;">《十行数据早会验真试金题》网页免下载互动版（浅黄格随便改数，当场验真）</h2>
+          <div style="font-size:13px;color:#546274;">不点名评判任何软件——直接拿这三道最朴素的十行小账在早会上输入现有 ERP / APS，5 秒钟立见分晓。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-a" href="../demo/IPC_十行数据早会验真试金题_带公式版.xlsx">下载完整 6 工作表带公式 Excel (.xlsx)</a>
+          <button class="btn-a out" onclick="vcpCopyShareUrl('#quiz')">复制本试金表发群链接</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ 1: 200 SETS -->
+    <div class="quiz-card">
+      <h3 style="margin:0 0 6px 0;color:#0E3A63;">试金题一｜共用件跨期错配反例（对应 V01 · 改动黄格库存或交期实时重算）</h3>
+      <div style="font-size:13px;color:#475569;">场景：大客户高优单 D1（要得晚，且自身专属件 M1 晚到）与常规急单 D2（要得早，自身专属件 M3 已齐）共用通用件 M2。</div>
+      <div class="q-grid">
+        <div class="inp-box"><label>订单需求套数（D1 与 D2 各需）</label><input type="number" id="q1_qty" value="200" min="10" step="10" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>高优单 D1 专属慢件 M1 到货日 (Day)</label><input type="number" id="q1_m1" value="4" min="2" max="20" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>常规急单 D2 承诺交货日 (Day)</label><input type="number" id="q1_d2" value="2" min="1" max="10" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>通用件 M2 第二批在途到货日 (Day)</label><input type="number" id="q1_m2" value="3" min="2" max="15" oninput="calcQuiz()"/></div>
+      </div>
+      <div class="cmp-grid" id="q1_out"></div>
+    </div>
+
+    <!-- QUIZ 2: 110W SUNK COST -->
+    <div class="quiz-card">
+      <h3 style="margin:0 0 6px 0;color:#0E3A63;">试金题二｜成套组替代沉没长板激活（对应 V03 · CFO 现金流守恒真账）</h3>
+      <div style="font-size:13px;color:#475569;">场景：旧替代组 G1 库里已有高价值主芯片现货（沉没成本），只缺低价配角小料；新替代组 G2 需全套新掏现金采购。</div>
+      <div class="q-grid">
+        <div class="inp-box"><label>G1 库内已有老主芯片账面价值 (万元)</label><input type="number" id="q2_sunk" value="110" min="1" step="5" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>G1 补齐短板配角小料需新掏现金 (万元)</label><input type="number" id="q2_short" value="10" min="1" step="1" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>G2 整套重新外购需新掏现金 (万元)</label><input type="number" id="q2_new" value="120" min="5" step="5" oninput="calcQuiz()"/></div>
+      </div>
+      <div class="cmp-grid" id="q2_out"></div>
+    </div>
+
+    <!-- QUIZ 3: 30% CAP -->
+    <div class="quiz-card">
+      <h3 style="margin:0 0 6px 0;color:#0E3A63;">试金题三｜不完全替代掺用比例红线（对应 V04 · 防主料缺货时分母坍缩越线）</h3>
+      <div class="q-grid">
+        <div class="inp-box"><label>订单总需求毛量 D_gross (颗)</label><input type="number" id="q3_gross" value="1000" min="100" step="50" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>主料实际在手可用量 Q_main (颗)</label><input type="number" id="q3_main" value="500" min="50" step="50" oninput="calcQuiz()"/></div>
+        <div class="inp-box"><label>工艺/品质允许副料最高占比上限 (%)</label><input type="number" id="q3_cap" value="30" min="5" max="80" oninput="calcQuiz()"/></div>
+      </div>
+      <div class="cmp-grid" id="q3_out"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EPS = [{"id": "v01", "code": "V01", "title": "200 套通用件五秒反例：预测 100% 准，为何按级别抢现货反把急单拖违约？", "desc": "大客户晚单（D4）自动匹配 D3 在途、把 D0 现货先让给已齐套的 D2 急单：不多买一颗料，两笔订单 100% 按时交货（C++20 与 SQL 双引擎偏差 = 0）。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V01_DEMO01_200sets_5sec_counterexample.mp4", "gif": "", "sandbox": "../demo/#tab1", "quiz": "题 1"}, {"id": "v02", "code": "V02", "title": "取消滑窗“预测冲减”与三大区配额防波堤：紧缺料怎么不互抢、不浪费？", "desc": "北美 3,525 : 拉美 2,100 : 欧洲 375 独立守住配额互不挤占，截单日 400 颗备池自动释出救急，既保重点市场又零余料闲置。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V02_DEMO02_zero_forecast_consumption_quota.mp4", "gif": "", "sandbox": "../demo/#tab4", "quiz": "题 4"}, {"id": "v03", "code": "V03", "title": "成套替代沉没长板盘活：库里躺着 110 万老主芯片、只缺 10 万配角小料怎么选？", "desc": "已入库老料沉没成本记 0，只比增量新掏现金：花 10 万补齐短板小料救活 110 万老主芯片，单批净省 110 万真现金。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V03_DEMO03_group_sub_sunk_cost_rescue.mp4", "gif": "", "sandbox": "../demo/#tab2", "quiz": "题 2"}, {"id": "v04", "code": "V04", "title": "副料最多掺 30% 硬红线与跨单余料对调凑纯组整套", "desc": "主料仅够 500 套时严控副料 214 颗（29.97% <= 30%）防分母坍缩越线；借兼容订单一步原子对调孤腿余料，当场盘活 100 套纯组整机。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V04_DEMO04_sub_30pct_cap_and_pure_set_swap.mp4", "gif": "", "sandbox": "../demo/#tab6", "quiz": "题 3"}, {"id": "v05", "code": "V05", "title": "有限产能齐套窗内左移让位与同族合批省换线", "desc": "宽裕单仅在自身已齐套缓冲窗内提前生产并顺手同款合批省换线工时，腾出瓶颈日产线给急单，0 超载且原承诺 100% 兑现。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V05_DEMO05_finite_capacity_leftshift_swap.mp4", "gif": "", "sandbox": "../demo/#tab12", "quiz": ""}, {"id": "v06", "code": "V06", "title": "20 万无需求休眠料 0 空跑剪枝与多供方 300 颗/盘动态重归一化", "desc": "休眠料展开前直接跳过（PO=0）；1,000 颗需求按 50:30:20 与 300/盘动态重算剩余比例，精准买回 1,000 颗（消除 200 颗超买）。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V06_DEMO06_dormant_pruning_and_multisite_sync.mp4", "gif": "", "sandbox": "../demo/#tab5", "quiz": "题 4"}, {"id": "v07", "code": "V07", "title": "供应商在途五道门防抖与未回签不虚诺", "desc": "逾期失效在途单进场清零防虚占；微小波动死区静默过滤免折腾供方；供方未回签前严守原交期，加急先算净赚 +3.76 万。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V07_DEMO07_supplier_5gate_dampening.mp4", "gif": "", "sandbox": "../demo/#tab12", "quiz": ""}, {"id": "v08", "code": "V08", "title": "大型工程（ETO）多项目共抢船坞与测试台架排期", "desc": "项目专料独立保护不乱挪；共用稀缺船坞/台架冲突时按优先级与违约成本自动重排，提前算准并行项目顺延天数。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V08_DEMO08_eto_shared_dock_rcpsp.mp4", "gif": "", "sandbox": "../demo/#tab11", "quiz": ""}, {"id": "v09", "code": "V09", "title": "集团 26 周滚动现金流吸收壁与多层 FIFO 产品滚动成本预测", "desc": "按回款/付款账期与授信逐周推演，提前标出 8 个资金缺口周与源头采购单，并按老料→在途→新购穿透每周真实毛利。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V09_DEMO09_treasury_26week_cash_barrier.mp4", "gif": "", "sandbox": "../demo/#tab13", "quiz": "题 5"}, {"id": "v10", "code": "V10", "title": "研发改图（ECN）签字拍板前先算清四笔连环账", "desc": "签字前同屏算清老料报废、旧模未摊销、新开模费与占测试台架拖慢邻单罚金（全集实测 101.2 万；沙盘软切 54 万 vs 硬切 65 万）。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V10_DEMO10_ecn_4bill_predecision_cost.mp4", "gif": "", "sandbox": "../demo/#tab11", "quiz": "题 5"}, {"id": "v11", "code": "V11", "title": "一套五维底座同时跑通五大工业业态（离散/芯片分档/化工效期/ETO/海运拼柜）", "desc": "同一套三态数据底座与统一计算核同时覆盖 5 类业态（含沙漏腰部通用半成品共池省 62.5% 安全库存资金）。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V11_DEMO11_five_industries_unified_foundation.mp4", "gif": "", "sandbox": "../demo/#tab3", "quiz": ""}, {"id": "v12", "code": "V12", "title": "企业引入 AI 的读写隔离护栏与防幻觉改账安全风控", "desc": "AI 仅允许只读查数与调用隔离沙箱试算，硬性拦住 8 类越权写库操作；改业务规则必须自然人三方签字留痕。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V12_DEMO12_ai_permission_guard_and_audit.mp4", "gif": "", "sandbox": "../demo/#tab11", "quiz": ""}, {"id": "v13", "code": "V13", "title": "全链路一盘棋连受 3 次突发冲击（插急单 + 研发改图 + 集团卡资金红线）", "desc": "销售配额、成套替代、研发改图、共用台架与周资金池同源实时传导，几秒内算清全局连锁损益，双引擎零偏差。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V13_TierB_coupled_oneplan_3shocks.mp4", "gif": "", "sandbox": "../demo/#tab11", "quiz": ""}, {"id": "v14", "code": "V14", "title": "超大规模极限压测：50 万需求 × 20 层 BOM × 220 万物料节点单机实跑", "desc": "单台普通商用笔记本（零 GPU）全网核心计算与常规落盘不到 5 分钟（纯内存核心不到 1 分钟），在线插单局部试算 11 毫秒，二次冷跑哈希完全一致。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.4-video-demos/V14_2M_SKU_500K_orders_20level_benchmark.mp4", "gif": "", "sandbox": "../demo/#tab8", "quiz": ""}, {"id": "v15", "code": "V15 [新增·AI原生一阶]", "title": "工业级 AI 原生决策舱与四层因果透视：大模型语义问询 × 确定性内核实算", "desc": "真大模型现场调用受控 MCP 只读护栏工具链，穿透“经营指标→订单缺口→共享短板料→替代/调拨方案”四层因果血缘，零硬编码假数。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.5-video-demos/V15_DEMO15_ai_native_4layer_cockpit.mp4", "gif": "../images/v15_ai_native_preview.gif", "sandbox": "../demo/#tab11", "quiz": ""}, {"id": "v16", "code": "V16 [新增·AI原生二阶]", "title": "早会一句话动态拼表与多维策略沙盘：自然语言提诉求 × 秒级零脏写对比", "desc": "高管早会用自然语言临时提出跨表组合视角与多方案对比，外层 AI 自动编排只读查询与沙盘对比表，底层确定性核严守 SHA-256 账本零污染。", "mp4": "https://github.com/GritMeng/Value-Chain-Physics/releases/download/v2.5-video-demos/V16_DEMO16_ai_native_dynamic_pivot_sandbox.mp4", "gif": "../images/v16_ai_native_preview.gif", "sandbox": "../demo/#tab13", "quiz": ""}];
+let curEp = "v01";
+
+function switchMode(m) {
+  document.getElementById("m-video").classList.toggle("active", m === "video");
+  document.getElementById("m-quiz").classList.toggle("active", m === "quiz");
+  document.getElementById("sec-video").style.display = (m === "video") ? "" : "none";
+  document.getElementById("sec-quiz").style.display = (m === "quiz") ? "" : "none";
+  history.replaceState(null, "", m === "quiz" ? "#quiz" : ("#" + curEp));
+}
+
+function renderTheater() {
+  document.getElementById("epList").innerHTML = EPS.map(e => `
+    <div class="ep-item ${e.id === curEp ? 'active' : ''}" onclick="pickEp('${e.id}')">
+      <div class="ep-code ${e.gif ? 'new' : ''}">${e.code} ${e.quiz ? '· 对应早会' + e.quiz : ''}</div>
+      <div class="ep-name">${e.title}</div>
+    </div>
+  `).join("");
+
+  const e = EPS.find(x => x.id === curEp) || EPS[0];
+  const gifBanner = e.gif ? `
+    <div id="gifFallbackBox" style="display:none;width:100%;height:100%;background:#0B1118;text-align:center;">
+      <img src="${e.gif}" alt="${e.code}" style="width:100%;height:100%;object-fit:contain;"/>
+    </div>` : "";
+
+  document.getElementById("epStage").innerHTML = `
+    <div style="font-size:12.5px;font-weight:700;color:#146C60;margin-bottom:4px;">${e.code} · 1080p 真机原声在线流式播放（无需先下载整个附件）</div>
+    <h2 style="margin:0 0 12px 0;font-size:18.5px;color:#1A222C;line-height:1.4;">${e.title}</h2>
+    <div class="player-box">
+      <video id="mainVid" controls playsinline preload="metadata" ${e.gif ? `poster="${e.gif}"` : ""} src="${e.mp4}" onerror="if(document.getElementById('gifFallbackBox')){this.style.display='none';document.getElementById('gifFallbackBox').style.display='block';}"></video>
+      ${gifBanner}
+    </div>
+    <div style="margin-top:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;font-size:13.5px;line-height:1.68;color:#26313E;">
+      <b>实测对账结论：</b>${e.desc}
+    </div>
+    <div class="act-bar">
+      <a class="btn-a sec" href="${e.sandbox}">打开本集对应免安装改数沙盘 →</a>
+      <button class="btn-a" onclick="vcpCopyShareUrl('#${e.id}')">复制本集专属发群短链 (#${e.id})</button>
+      <a class="btn-a out" href="${e.mp4}" target="_blank" rel="noopener">下载 1080p MP4 原片</a>
+      ${e.quiz ? `<button class="btn-a out" onclick="switchMode('quiz')">查看配套早会${e.quiz}</button>` : ""}
+    </div>
+  `;
+}
+
+function pickEp(id) {
+  curEp = id;
+  history.replaceState(null, "", "#" + id);
+  renderTheater();
+}
+
+function calcQuiz() {
+  const qty = Math.max(1, +document.getElementById("q1_qty").value || 200);
+  const tM1 = Math.max(2, +document.getElementById("q1_m1").value || 4);
+  const tD2 = Math.max(1, +document.getElementById("q1_d2").value || 2);
+  const tM2 = Math.max(2, +document.getElementById("q1_m2").value || 3);
+  const oldD2Deliver = Math.max(tD2, tM2);
+  const oldLate = oldD2Deliver > tD2;
+  const ipcCanSave = (tM2 <= tM1);
+  document.getElementById("q1_out").innerHTML = `
+    <div class="cmp-old">
+      <b style="color:#991B1B;">传统静态优先级抢锁结果：</b><br/>
+      高优单 D1 在 Day 1 提前霸占 ${qty} 套通用现货闲置干等 Day ${tM1} 的专属件 M1（闲置锁库 ${tM1 - 1} 天）；导致已齐套急单 D2 被迫等 Day ${tM2} 在途，于 Day ${oldD2Deliver} 交货 —— <b>${oldLate ? '急单 D2 无故违约延期 ' + (oldD2Deliver - tD2) + ' 天！' : '虽未超期但产生锁库积压'}</b>
+    </div>
+    <div class="cmp-ipc">
+      <b style="color:#065F46;">IPC 两阶段正交解耦结果（守恒差值 = 0）：</b><br/>
+      ${ipcCanSave
+        ? `识别出 D1 物理最早齐套日为 Day ${tM1} >= 在途到货日 Day ${tM2}，自动将 Day 1 现货配给急单 D2（<b>Day ${tD2} 100% 准时交货</b>），Day ${tM2} 在途精准衔接 D1（<b>Day ${tM1} 100% 准时交货</b>），零多买料、零违约！`
+        : `在途到货日 Day ${tM2} 晚于 D1 齐套日 Day ${tM1}，此时两单存在真实物理冲突，引擎诚实上报真残差交管理者裁决！`}
+    </div>
+  `;
+
+  const vSunk = Math.max(0, +document.getElementById("q2_sunk").value || 110);
+  const cShort = Math.max(0, +document.getElementById("q2_short").value || 10);
+  const cNew = Math.max(0, +document.getElementById("q2_new").value || 120);
+  const pickOldGrp = (cShort < cNew);
+  document.getElementById("q2_out").innerHTML = `
+    <div class="cmp-old">
+      <b style="color:#991B1B;">传统系统跳过缺料旧组、直采新组 G2：</b><br/>
+      新掏采购现金 <b>${cNew} 万</b> + 库内 <b>${vSunk} 万</b> 老主芯片沦为呆滞跌价，合并账面总代价 <b>${cNew + vSunk} 万</b>。
+    </div>
+    <div class="cmp-ipc">
+      <b style="color:#065F46;">IPC 增量现金流裁决（沉没老料增量现金记 0）：</b><br/>
+      ${pickOldGrp
+        ? `因补短板现金 ${cShort} 万 &lt; 整购新组 ${cNew} 万，定向花 <b>${cShort} 万</b> 激活库内 ${vSunk} 万老主芯片（呆滞清零），当场净省真现金 <b>${cNew - cShort} 万元</b>！`
+        : `因补短板现金 ${cShort} 万 &gt;= 整购新组 ${cNew} 万，理性切换采购新组 G2（仅掏 ${cNew} 万）。`}
+    </div>
+  `;
+
+  const gross = Math.max(10, +document.getElementById("q3_gross").value || 1000);
+  const qMain = Math.min(gross, Math.max(1, +document.getElementById("q3_main").value || 500));
+  const capPct = Math.min(95, Math.max(1, +document.getElementById("q3_cap").value || 30)) / 100.0;
+  const naiveSub = Math.min(gross - qMain, Math.floor(gross * capPct));
+  const naiveRatio = (naiveSub / (qMain + naiveSub) * 100).toFixed(2);
+  const ipcSub = Math.min(gross - qMain, Math.floor(gross * capPct), Math.floor((capPct / (1 - capPct)) * qMain));
+  const ipcRatio = (ipcSub / (qMain + ipcSub) * 100).toFixed(2);
+  document.getElementById("q3_out").innerHTML = `
+    <div class="cmp-old">
+      <b style="color:#991B1B;">传统按订单毛需求直乘 ${Math.round(capPct*100)}%：</b><br/>
+      误放行副料 <b>${naiveSub} 颗</b>，实际成品批次掺用占比高达 <b>${naiveRatio}%</b> ${+naiveRatio > capPct*100 ? '（严重击穿品质红线！）' : ''}
+    </div>
+    <div class="cmp-ipc">
+      <b style="color:#065F46;">IPC 主料锚定封顶不等式：</b><br/>
+      严格锁定副料上限为 <b>${ipcSub} 颗</b>，实际产出总成 <b>${qMain + ipcSub} 套</b>，真实副料占比 <b>${ipcRatio}% &lt;= ${Math.round(capPct*100)}%</b>，零品质越界！
+    </div>
+  `;
+}
+
+(function init() {
+  const h = (window.location.hash || "").replace("#", "").toLowerCase();
+  if (h === "quiz") { switchMode("quiz"); }
+  else if (/^v\d\d$/.test(h)) { curEp = h; }
+  renderTheater();
+  calcQuiz();
+})();
+</script>
+</body>
+</html>

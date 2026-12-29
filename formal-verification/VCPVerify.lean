@@ -5,10 +5,10 @@ import VCPVerify.Law3_CognitiveCancellation
 import VCPVerify.Law4_OrthogonalPruning
 import VCPVerify.Law5_CausalResidual
 import VCPVerify.Law6_ConscienceBraking
-import VCPVerify.Law3_Law6_CoreTheorems
 import VCPVerify.Treatise7_ValueChainPhysics
 import VCPVerify.Treatise8_OCGSIsomorphism
 import VCPVerify.Treatise9_LivingExpression
 import VCPVerify.Treatise10_5DMindModel
 import VCPVerify.Treatise11_OrderPrinciples
 import VCPVerify.Treatise12_SecondRenaissance
+import VCPVerify.PhaseSpectrum_PhyNonIID

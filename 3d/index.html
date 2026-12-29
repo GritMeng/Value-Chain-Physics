@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>四大免安装 3D 与机理交互体验馆 · 当场制造高阶强耦合真同构体验 | Grit Meng</title>
+<meta name="description" content="零外部依赖、浏览器点开即玩的 4 款 3D 强耦合交互沙盘与 5 支 1080p 纯拓扑机理短片，支持手机触屏 360° 旋转与滑块实测。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="四大免安装 3D 交互体验馆 · 价值链物理学与复杂系统"/>
+<meta property="og:description" content="日常没见过第 7 阶强耦合网？点开手指转一转四层时空立体网、拖一下芯片水位滑块，15 秒当场获得真同构体验。"/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/3d/"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/spatio_temporal_3d_loop.gif"/>
+<style>
+body { margin:0; padding:0; background:#0F1722; color:#F1F5F9; font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif; }
+.wrap { max-width:1360px; margin:0 auto; padding:24px 20px 56px 20px; }
+.hero { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:22px; align-items:center; background:#172231; border:1px solid #2A3B52; border-radius:14px; padding:22px; margin-bottom:26px; }
+.hero h1 { margin:0 0 10px 0; font-size:23px; color:#FFFFFF; }
+.hero p { margin:0 0 14px 0; font-size:14px; line-height:1.7; color:#CBD5E1; }
+.hero img { width:100%; border-radius:10px; border:1px solid #334155; display:block; }
+.grid4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(295px, 1fr)); gap:16px; margin-bottom:34px; }
+.sb-card { background:#182434; border:1px solid #2D3F58; border-radius:12px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+.sb-tag { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:4px; background:#1E3A5F; color:#93C5FD; margin-bottom:10px; }
+.sb-card h2 { margin:0 0 8px 0; font-size:17px; color:#FFFFFF; line-height:1.4; }
+.sb-card p { margin:0 0 16px 0; font-size:13.2px; color:#B8C4D4; line-height:1.65; }
+.btn-row { display:flex; gap:8px; flex-wrap:wrap; }
+.go-btn { flex:1; text-align:center; background:#D6A862; color:#121922; text-decoration:none; font-weight:700; font-size:13px; padding:9px 12px; border-radius:7px; }
+.go-btn:hover { background:#E5BA75; }
+.cp-btn { background:#233246; color:#E2E8F0; border:1px solid #3B4F6B; border-radius:7px; padding:9px 11px; font-size:12px; font-weight:600; cursor:pointer; }
+.sec-title { font-size:19px; font-weight:700; margin:0 0 14px 0; color:#FDE68A; border-left:4px solid #D6A862; padding-left:11px; }
+.film-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; }
+.film-card { background:#182434; border:1px solid #2D3F58; border-radius:10px; overflow:hidden; }
+.film-card video { width:100%; display:block; background:#000; aspect-ratio:16/9; }
+.film-body { padding:12px 15px; }
+.film-body h3 { margin:0 0 5px 0; font-size:14.5px; color:#FFF; }
+.film-body p { margin:0; font-size:12.5px; color:#94A3B8; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item" href="../map/">母拓扑导览</a><a class="vcp-nav-item" href="../atlas/">五大对照表</a><a class="vcp-nav-item active" href="../3d/">3D 交互馆</a><a class="vcp-nav-item" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>四大免安装 3D 与机理交互体验馆</h1>
+      <p>第 7 阶以上的多层时空强耦合网，普通人日常生活里几乎遇不到同构体验——单靠文字辩论很难在脑中凭空想出几十万节点怎么咬合。这里提供 <b>4 个零外部依赖纯前端 3D / 同构交互沙盘</b> 与 <b>5 支在线直播拓扑短片</b>，手机微信或电脑点开就能亲手旋转、拖水位滑块，15 秒当场建立直观体感。</p>
+      <div class="btn-row" style="max-width:460px;">
+        <a class="go-btn" href="spatio-temporal-net.html">立即进入：四层时空立体网 3D 沙盘 →</a>
+        <a class="go-btn" style="background:#146C60;color:#FFF;" href="phase-spectrum.html">进入：五维相态滑块 3D 沙盘 →</a>
+      </div>
+    </div>
+    <div>
+      <a href="spatio-temporal-net.html"><img src="../images/spatio_temporal_3d_loop.gif" alt="四层时空多层立体网3D动态预览"/></a>
+    </div>
+  </div>
+
+  <div class="sec-title">一、浏览器点开即玩：四款零依赖单页交互沙盘（支持单独复制短链发群）</div>
+  <div class="grid4">
+    <div class="sb-card">
+      <div>
+        <span class="sb-tag">3D 自由旋转 · 支持手机触屏</span>
+        <h2>1. 从独立树到四层时空立体强耦合网</h2>
+        <p>把订单、物料 BOM、过点即废的机台产能、多仓物流沿连续三天（t₁→t₂→t₃）立体展开：一键对比稳态基线、无序抢占跨期红波穿刺与 IPC 确定性统御绿流。</p>
+      </div>
+      <div class="btn-row">
+        <a class="go-btn" href="spatio-temporal-net.html">打开 3D 沙盘</a>
+        <button class="cp-btn" onclick="copy3d('spatio-temporal-net.html', this)">复制短链</button>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div>
+        <span class="sb-tag">水位相变滑块 · 5 开关 32 态布尔格</span>
+        <h2>2. 物理强耦合 Non-IID 与五维相态 3D 沙盘</h2>
+        <p>亲手拖动共享芯片池水位滑块与 5 个正交物理开关：复验 C &lt; d₁+d₂ 瞬时相变死锁（ΔW=2）、零增料统御翻绿（ΔW=0）、空集诚实停机 Φ 破界与 Q3 降维遗传。</p>
+      </div>
+      <div class="btn-row">
+        <a class="go-btn" href="phase-spectrum.html">打开相态沙盘</a>
+        <button class="cp-btn" onclick="copy3d('phase-spectrum.html', this)">复制短链</button>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div>
+        <span class="sb-tag">跨行业破壁 · 1:1 严格同构</span>
+        <h2>3. 医院手术排班 ↔ 制造车间 ↔ 纯拓扑网沙盘</h2>
+        <p>在“三甲医院抢手术间与重症床 [H]”、“多品种制造抢共用芯片与产线 [M]”、“纯数学排他有向超图 [T]”三种外壳间无缝切换，一眼看清跨行业同构骨架。</p>
+      </div>
+      <div class="btn-row">
+        <a class="go-btn" href="hospital-factory.html">打开同构沙盘</a>
+        <button class="cp-btn" onclick="copy3d('hospital-factory.html', this)">复制短链</button>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div>
+        <span class="sb-tag">六步剥壳推演 · 3 需求 × 300 共用料</span>
+        <h2>4. 树状可积分系统 vs 高共用强耦合网六步演示</h2>
+        <p>逐步推演为什么互不抢资源的独立树可以拆开算总分，而一旦共享底部 300 套通用件与跨期产能，单标量打分与静态锁库立刻引发连锁违约。</p>
+      </div>
+      <div class="btn-row">
+        <a class="go-btn" href="tree-vs-coupled.html">打开六步演示</a>
+        <button class="cp-btn" onclick="copy3d('tree-vs-coupled.html', this)">复制短链</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">二、在线流式直播：五支 1080p 纯拓扑机理短片（免下载，手机点开即播）</div>
+  <div class="film-grid">
+    
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="animations/anim01_poster.png" src="animations/anim01_ocgs_3d_hypergraph.mp4"></video>
+        <div class="film-body">
+          <h3>短片 01｜开放复杂巨系统 3D 耦合超图骨架</h3>
+          <p>剥离行业名词后，多层级异质节点与共享稀缺咽喉在三维空间中的真实耦合形态。</p>
+        </div>
+      </div>
+    
+
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="animations/anim02_poster.png" src="animations/anim02_cas_emergence_healing.mp4"></video>
+        <div class="film-body">
+          <h3>短片 02｜局部抢占死锁红波 vs 确定性统御自愈翻绿</h3>
+          <p>各主体按局部最优抢占现货引爆全局红锁，切换统御排序后零增料恢复稳态。</p>
+        </div>
+      </div>
+    
+
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="animations/anim03_poster.png" src="animations/anim03_two_wave_lattice_strip.mp4"></video>
+        <div class="film-body">
+          <h3>短片 03｜跨期存量结转与当期过时作废产能双波解耦</h3>
+          <p>揭示可结转物料（MaterialQty）与过点即废工时（SlotCount）两阶段正交消纳机理。</p>
+        </div>
+      </div>
+    
+
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="animations/anim04_poster.png" src="animations/anim04_boundary_relocation.mp4"></video>
+        <div class="film-body">
+          <h3>短片 04｜一阶可行集为空诚实刹停与环外活人 Φ 二阶破界</h3>
+          <p>旧边界内物理无解时不编假数，顺带血缘残差 ΔX 交担责活人重划边界重建可行域。</p>
+        </div>
+      </div>
+    
+
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="animations/anim06_poster.png" src="animations/anim06_phase_spectrum_3d.mp4"></video>
+        <div class="film-body">
+          <h3>短片 05｜五维相态四幕 20 秒全实录（水位相变·统御·破界·降维遗传）</h3>
+          <p>从充裕退耦到稀缺死锁、零增料翻绿、空集破界及关闭异质开关退化 Q3 晶格验证降维遗传。</p>
+        </div>
+      </div>
+    
+  </div>
+</div>
+<script>
+function copy3d(file, btn) {
+  var u = "https://gritmeng.github.io/Value-Chain-Physics/3d/" + file;
+  if (navigator.clipboard) navigator.clipboard.writeText(u);
+  var old = btn.textContent; btn.textContent = "✓ 已复制";
+  setTimeout(function(){ btn.textContent = old; }, 1800);
+}
+</script>
+</body>
+</html>

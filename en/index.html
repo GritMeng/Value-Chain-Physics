@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Systems & Complexity Science · Value Chain Physics | Deterministic Orchestration Computing — Grit Meng</title>
+<meta name="description" content="Axiomatic foundations, Six Foundational Laws, Lean 4 (167 machine-checked theorems, 0 sorry) & Z3 formal verification, C++17 reproducible benchmarks, and 18-year industrial closed-loop validation for Non-IID Open Complex Giant Systems."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Value Chain Physics & Deterministic Orchestration Computing | Grit Meng"/>
+<meta property="og:description" content="Six Foundational Laws, 12 SSRN Preprints, 167-Theorem Lean 4 & Z3 Proofs, Interactive 3D Sandboxes, and C++17 Reproducible Benchmarks."/>
+<meta property="og:url" content="https://gritmeng.github.io/Value-Chain-Physics/en/"/>
+<meta property="og:image" content="https://gritmeng.github.io/Value-Chain-Physics/images/ipc_vs_apics_blueprint.png"/>
+<style>
+body { margin:0; padding:0; background:#F5F7FA; color:#1A222C; font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
+.wrap { max-width:1260px; margin:0 auto; padding:28px 22px 60px 22px; }
+.hero { background:#131D29; color:#F8FAFC; border-radius:14px; padding:28px 32px; border:1px solid #28384D; margin-bottom:24px; }
+.hero h1 { margin:0 0 8px 0; font-size:26px; line-height:1.3; color:#FFFFFF; }
+.hero .sub { font-size:15.5px; color:#FDE68A; font-weight:600; margin-bottom:12px; }
+.hero p { margin:0 0 16px 0; font-size:14.2px; color:#CBD5E1; max-width:980px; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.bdg { font-size:12px; font-weight:700; padding:4px 10px; border-radius:5px; background:#1E2F44; color:#E2E8F0; border:1px solid #354D6B; }
+.cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { padding:9px 16px; border-radius:7px; font-size:13.5px; font-weight:700; text-decoration:none; background:#D6A862; color:#121922; }
+.btn.alt { background:#146C60; color:#FFFFFF; }
+.btn.ghost { background:transparent; color:#F8FAFC; border:1px solid #475569; }
+.card { background:#FFFFFF; border:1px solid #D5DEE8; border-radius:12px; padding:22px 24px; margin-bottom:20px; }
+.card h2 { margin:0 0 10px 0; font-size:19.5px; color:#0E3A63; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:12px; }
+.mini { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:9px; padding:15px 17px; }
+.mini h3 { margin:0 0 6px 0; font-size:15px; color:#0E3A63; }
+.mini p { margin:0; font-size:13.2px; color:#334155; }
+.tbl-wrap { overflow-x:auto; border:1px solid #D5DEE8; border-radius:8px; margin-top:12px; }
+table { width:100%; border-collapse:collapse; font-size:13.3px; background:#FFF; }
+th { background:#142F4D; color:#FFF; padding:10px 12px; text-align:left; }
+td { padding:10px 12px; border:1px solid #E2E8F0; vertical-align:top; }
+tr:nth-child(even) { background:#F8FAFC; }
+.pdf-pill { display:inline-block; padding:4px 10px; border-radius:5px; background:#EFF6FF; color:#0E3A63; font-weight:700; text-decoration:none; border:1px solid #BFDBFE; white-space:nowrap; }
+code { background:#F1F5F9; padding:2px 5px; border-radius:4px; font-size:12.5px; }
+</style>
+</head>
+<body>
+
+<style>
+.vcp-topbar {
+  background: #121922; color: #F4F1EA; padding: 0 16px; min-height: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 2px solid #D6A862; font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box;
+}
+.vcp-topbar-brand {
+  font-size: 13.5px; font-weight: 700; color: #F4F1EA; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.vcp-topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6A862; display: inline-block; }
+.vcp-topbar-links {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; padding: 5px 0;
+}
+.vcp-topbar-links::-webkit-scrollbar { display: none; }
+.vcp-nav-item {
+  color: #C2CCD8; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 5px; transition: all 0.14s; border: 1px solid transparent;
+}
+.vcp-nav-item:hover { background: #222E3C; color: #FFFFFF; }
+.vcp-nav-item.active { background: #D6A862; color: #121922; font-weight: 700; }
+.vcp-share-btn {
+  background: #173F38; color: #A7F3D0; border: 1px solid #2A6F62;
+  padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.14s;
+}
+.vcp-share-btn:hover { background: #1E5249; color: #FFFFFF; }
+.vcp-toast {
+  position: fixed; bottom: 22px; right: 22px; background: #114238; color: #ECFDF5;
+  border: 1px solid #34D399; padding: 9px 16px; border-radius: 7px; font-size: 13px;
+  font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 10000;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.vcp-toast.show { opacity: 1; }
+</style>
+<div class="vcp-topbar">
+  <a class="vcp-topbar-brand" href="../"><span class="vcp-topbar-dot"></span>系统与复杂性科学 · 价值链物理学</a>
+  <div class="vcp-topbar-links"><a class="vcp-nav-item" href="../">首页总览</a><a class="vcp-nav-item" href="../map/">母拓扑导览</a><a class="vcp-nav-item" href="../atlas/">五大对照表</a><a class="vcp-nav-item" href="../3d/">3D 交互馆</a><a class="vcp-nav-item" href="../videos/">16集看片+试金表</a><a class="vcp-nav-item" href="../demo/">13大改数沙盘</a><a class="vcp-nav-item" href="https://gritmeng.github.io/systems-cross-domain-map/" target="_blank" rel="noopener">455条跨学科同构库 ↗</a><a class="vcp-nav-item active" href="../en/">English</a></div>
+  <button class="vcp-share-btn" onclick="vcpCopyShareUrl()">复制本页发群链接</button>
+</div>
+<div class="vcp-toast" id="vcpToast">✓ 已复制当前页分享链接，可直接粘贴至微信群</div>
+<script>
+function vcpCopyShareUrl(customHash) {
+  var base = "https://gritmeng.github.io/Value-Chain-Physics/" + window.location.pathname.replace(/^\/+/, "").replace(/^Value-Chain-Physics\/?/, "");
+  if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
+  var h = (typeof customHash === "string") ? customHash : (window.location.hash || "");
+  var url = base + h;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  var t = document.getElementById("vcpToast");
+  if (t) {
+    t.textContent = "✓ 已复制短链：" + url;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+}
+</script>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="sub">Systems & Complexity Science · Value Chain Physics · Deterministic Orchestration Computing</div>
+    <h1>The Generation, Persistence, and Evolution of Order in Open Complex Giant Systems</h1>
+    <p>
+      <strong>Grit Meng (Fanchun Meng)</strong> — Independent Scholar in Value Chain Physics and Systems & Complexity Science |
+      Creator of the <strong>IPC Deterministic Orchestration Compute Engine</strong> |
+      Former Head & Chief Architect, Integrated Planning Solution (IPS), Lenovo Global Supply Chain (ORCID: <a href="https://orcid.org/0009-0003-8603-119X" style="color:#93C5FD;" target="_blank" rel="noopener">0009-0003-8603-119X</a>).
+    </p>
+    <div class="badges">
+      <span class="bdg">12 Elsevier SSRN Preprints</span>
+      <span class="bdg">Lean 4 v4.36.0: 14 Modules · 167 Theorems · 0 sorry</span>
+      <span class="bdg">Z3 SMT & Hilbert Independence Verified</span>
+      <span class="bdg">C++17 8-Suite Clean-Room Benchmark + 15/15 Python Cross-Checks</span>
+      <span class="bdg">18-Year >95% HOOTL Closed-Loop Empirical Baseline</span>
+      <span class="bdg">20 Coupled Invention Patent Filings (No Patent Grant)</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/formal-verification" target="_blank" rel="noopener">Lean 4 + Z3 Verification Suite →</a>
+      <a class="btn alt" href="https://github.com/GritMeng/Value-Chain-Physics/tree/main/ipc-core-benchmark" target="_blank" rel="noopener">C++17 Reproducible Benchmarks →</a>
+      <a class="btn ghost" href="../3d/">Interactive 3D Sandboxes</a>
+      <a class="btn ghost" href="../demo/">13 Web Calculation Sandboxes</a>
+      <a class="btn ghost" href="../GritMeng_Research_Outputs.bib" target="_blank" rel="noopener">Download 12-Paper BibTeX</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Formal Scope: Physical Strongly Coupled Non-IID Domain (D_PC-NonIID ⊊ D_Non-IID)</h2>
+    <p style="font-size:13.8px;color:#334155;margin:0;">
+      Rather than claiming a universal "theory of everything," this research strictly demarcates man-made, contract-bound, resource-conserving Open Complex Giant Systems via three Hilbert-independent physical predicates within Longbing Cao's statistical Non-IID space:
+    </p>
+    <div class="grid3">
+      <div class="mini">
+        <h3>(C1) Exclusive Causal Network</h3>
+        <p>Joint feasible space fails Cartesian factorization (<code>Ω_feas ⊊ ∏ Ω_i</code>) under Pearl's physical intervention <code>do(·)</code> across shared scarce stocks and all-or-nothing kitting gates (eliminating pure common-cause statistical co-movement and disjoint trees).</p>
+      </div>
+      <div class="mini">
+        <h3>(C2) Incommensurable Multi-Aspect</h3>
+        <p>Compile-time type separation between carry-over stock (<code>MaterialQty</code>) and perishable capacity (<code>SlotCount</code>), where delivery, capacity utilization, inventory turnover, and cash lack any invariant physical scalar exchange rate <code>min J(x) ∈ ℝ¹</code>.</p>
+      </div>
+      <div class="mini">
+        <h3>(C3) Non-Commutative Real-Time Window</h3>
+        <p>Discrete-epoch allocation order strictly alters terminal physical states (<code>T_B ∘ T_A ≠ T_A ∘ T_B</code> iff <code>0 &lt; C &lt; ∑ d_i</code>), requiring deterministic closed-loop resolution inside a finite physical instability window <code>T_wall(N) ≤ τ_phy</code>.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px;">
+      <table>
+        <thead><tr><th>Physical Topology / Objective Structure</th><th>Single Commensurable Scalar (¬C2: J ∈ ℝ¹)</th><th>Incommensurable Multi-Aspect & Non-Compensatory (C2)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Disjoint Trees / Abundant Regime</b><br/>(<code>¬C1: Ω_feas = ∏ Ω_i</code>, <code>C ≥ ∑ d_i</code>)</td>
+            <td><b>Quadrant Q1 (Near-IID)</b>: Additively separable; classical statistics, EOQ, and standard MRP/FIFO are exact.</td>
+            <td><b>Quadrant Q2 (Weakly Coupled)</b>: Disjoint trees reach simultaneous zero-cancellation lower bounds independently of positive weights; LLMs and tree decomposition excel.</td>
+          </tr>
+          <tr>
+            <td><b>Scarce Exclusive Network</b><br/>(<code>C1: Ω_feas ⊊ ∏ Ω_i</code>, <code>0 &lt; C &lt; ∑ d_i</code>)</td>
+            <td><b>Quadrant Q3 (Simple Giant Systems & Scalar OR)</b>: Ising/SOC phase transitions; <b>min-cost network flow LP is well-posed and polynomially optimal</b>; small-window single-objective MILP excels.</td>
+            <td><b>Quadrant Q4 (D_PC-NonIID Core)</b>: Global scalar MILP suffers arbitrary weight distortion within each pass and binary sequencing explosion across shared nodes; requires <b>Deterministic Orchestration Computing</b> (<code>O(K · N log N)</code>) + human meta-level boundary relocation <code>Φ</code> (local decoupled islands hand back to MILP; open semantics hand back to LLMs).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Twelve Bilingual Foundational Monographs (Elsevier SSRN & Zenodo)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:175px;">Series</th><th>English Monograph Title</th><th style="width:190px;">SSRN & Zenodo DOI</th><th style="width:120px;">Full Text</th></tr></thead>
+        <tbody><tr><td><b>Law 1 · Ontology</b></td><td>The Law of 5D Completeness: Minimal Complete Basis and Irreversible Macro-Projection Principle in OCGS</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751519" target="_blank" rel="noopener">SSRN 7751519</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24024016</span></td><td><a class="pdf-pill" href="../docs/The_Law_of_5D_Completeness.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Law 2 · Coupling</b></td><td>The Law of Sequencing Coupling: Genesis Mechanism and Orthogonal Governance of KPI Conflicts in S&OP</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640758" target="_blank" rel="noopener">SSRN 7640758</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24044353</span></td><td><a class="pdf-pill" href="../docs/The Law of Sequencing Coupling —— Genesis Mechanism and Orthogonal Governance of KPI Conflicts in S&OP.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Law 3 · Friction</b></td><td>The Law of Cognitive Cancellation: Dimension-Specific Vector Cancellation and Zero-Friction Equilibrium</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7688779" target="_blank" rel="noopener">SSRN 7688779</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24023995</span></td><td><a class="pdf-pill" href="../docs/The_Law_of_Cognitive_Cancellation.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Law 4 · Pruning</b></td><td>The Law of Orthogonal Pruning: Polynomial Computability of Carry-Over Stock and Perishable Capacity Resolution</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7704718" target="_blank" rel="noopener">SSRN 7704718</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24023963</span></td><td><a class="pdf-pill" href="../docs/The_Law_of_Orthogonal_Pruning.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Law 5 · Attribution</b></td><td>The Law of Causal Residual: Lineage-Bearing Residual Attribution and Meta-Level Rule Reconstruction</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751598" target="_blank" rel="noopener">SSRN 7751598</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24023917</span></td><td><a class="pdf-pill" href="../docs/The_Law_of_Causal_Residual.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Law 6 · Governance</b></td><td>The Law of Conscience Braking: Non-Compensatory Bottleneck of the 5D Mind and Carbon-Silicon Orthogonal Coupling</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7754781" target="_blank" rel="noopener">SSRN 7754781</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.24023941</span></td><td><a class="pdf-pill" href="../docs/The_Law_of_Conscience_Braking.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 7 · Empirical</b></td><td>Value Chain Physics: Formal Proof of Open Complex Giant Systems and Full-Domain Computability (18-Year Industrial Baseline)</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7442100" target="_blank" rel="noopener">SSRN 7442100</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.23543257</span></td><td><a class="pdf-pill" href="../docs/Value Chain Physics —— Formal Proof of Open Complex Giant Systems and Full-Domain Computability Based on Non-IID Dynamics.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 8 · Paradigm</b></td><td>The Second Renaissance: Why Systems and Complexity Science Is the 'Science of Sciences'</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7557899" target="_blank" rel="noopener">SSRN 7557899</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.23543444</span></td><td><a class="pdf-pill" href="../docs/The Second Renaissance —— Why Systems and Complexity Science Is the 'Science of Sciences'.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 9 · Axioms</b></td><td>Systems and Complexity Science: The Generation, Persistence, and Evolution of Order in OCGS</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7251098" target="_blank" rel="noopener">SSRN 7251098</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.22033928</span></td><td><a class="pdf-pill" href="../docs/Systems and Complexity Science —— The Generation, Persistence, and Evolution of Order — The Governing Principles of Open Complex Giant Systems.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 10 · Dynamics</b></td><td>Formal Proof of 'Living Expression' and 'Self-Consistent Computability' in Open Complex Giant Systems</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7557878" target="_blank" rel="noopener">SSRN 7557878</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.23543497</span></td><td><a class="pdf-pill" href="../docs/Formal Proof of 'Living Expression' and 'Self-Consistent Computability' in Open Complex Giant Systems.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 11 · Isomorphism</b></td><td>Generation, Survival, and Evolution of OCGS: Non-IID First-Principle Deductions and Qian's OCGS Isomorphism</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7496118" target="_blank" rel="noopener">SSRN 7496118</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.23545543</span></td><td><a class="pdf-pill" href="../docs/Generation, Survival, and Evolution of Open Complex Giant Systems —— Inference Deductions and Isomorphic Proof of OCGS Based on the Non-IID First Principle.pdf" target="_blank" rel="noopener">English PDF</a></td></tr>
+<tr><td><b>Treatise 12 · Mind</b></td><td>Conscience-Driven Five-Dimensional Mind Model: Second-Order Problem Redefinition and Cognitive Extrapolation</td><td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7451920" target="_blank" rel="noopener">SSRN 7451920</a><br/><span style="font-size:11.5px;color:#64748B;">10.5281/zenodo.23592701</span></td><td><a class="pdf-pill" href="../docs/Conscience-Driven Five-Dimensional Mind Model —— Problem Redefinition and Cognitive Extrapolation in Open Complex Giant Systems.pdf" target="_blank" rel="noopener">English PDF</a></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Reproducible Engineering & Interactive Artifacts</h2>
+    <div class="grid3">
+      <div class="mini">
+        <h3>Lean 4 + Z3 Formal Kernel</h3>
+        <p>14 pure Lean 4 modules (<code>VCPCore</code> + <code>Law1–6</code> + <code>Treatise7–12</code> + <code>PhaseSpectrum_PhyNonIID</code>) with 167 machine-checked theorems (<code>0 sorry</code>, <code>0</code> custom axioms) plus zero-randomness Z3 SMT counterexample hunting across <code>2^25</code> bipartite graphs and all 31 subsets of the <code>{0,1}^5</code> complexity lattice.</p>
+      </div>
+      <div class="mini">
+        <h3>C++17 Clean-Room Benchmarks (v2.4)</h3>
+        <p>8 reproducible C++17 benchmark executables + 15 independent Python cross-checks: CSR zero-heap watermark rollback, 500K-order flat firewall (<code>~45 ms</code>), 200K dormant-node pruning, deterministic cold-run hashing, and 2.2M-node incremental shock evaluation.</p>
+      </div>
+      <div class="mini">
+        <h3>License & Patent Reservation</h3>
+        <p>Public preprints & cross-domain maps are licensed under <b>CC BY 4.0</b> (excluding patent rights per Sec. 2(b)(2)); benchmark code is provided strictly for <b>non-commercial academic reproduction & internal evaluation</b> with <b>NO PATENT LICENSE</b> (20 invention patent filings held by IPC Tech (Beijing) Co., Ltd.).</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

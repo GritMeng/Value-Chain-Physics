@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "================================================================"
-echo "  IPC Core Open Benchmarks v2.3 - POSIX Build & Verify (8 Suites)"
+echo "  IPC Core Open Benchmarks v2.4 - POSIX Build & Verify (8 Suites)"
 echo "================================================================"
 
 CXX_BIN="${CXX:-}"
@@ -57,6 +57,6 @@ command -v python3 >/dev/null 2>&1 || PYTHON_BIN="python"
 "$PYTHON_BIN" verifier/cross_validator.py
 
 echo "================================================================"
-echo "  [ALL PASSED] 8 C++17 Suites + 13/13 Python Cross-Checks Verified."
+echo "  [ALL PASSED] 8 C++17 Suites + 15/15 Python Cross-Checks Verified."
 echo "================================================================"
 
